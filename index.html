@@ -1,0 +1,3689 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="modern-spiritual">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mira · Tarot for Reflection</title>
+  <style>
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --radius: 16px;
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Theme 1: Dark Mystical (深黑紫复古金) */
+    [data-theme="dark-mystical"] {
+      --bg: #0d0a14;
+      --bg-elevated: #171224;
+      --bg-subtle: #211a33;
+      --text: #f4efe6;
+      --text-muted: #b3a8c9;
+      --accent: #d4af37;
+      --accent-soft: rgba(212, 175, 55, 0.14);
+      --accent-text: #120d1d;
+      --border: rgba(212, 175, 55, 0.25);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      --card-back-1: #1b132d;
+      --card-back-2: #0f0a1a;
+      --card-line: #d4af37;
+    }
+
+    /* Theme 2: Ethereal Moonlight (雾蓝淡紫) */
+    [data-theme="ethereal-moonlight"] {
+      --bg: #131b2e;
+      --bg-elevated: #1c2842;
+      --bg-subtle: #263557;
+      --text: #eef2ff;
+      --text-muted: #a5b4cf;
+      --accent: #c4b5fd;
+      --accent-soft: rgba(196, 181, 253, 0.16);
+      --accent-text: #111827;
+      --border: rgba(196, 181, 253, 0.28);
+      --shadow: 0 14px 36px rgba(8, 13, 26, 0.48);
+      --card-back-1: #233252;
+      --card-back-2: #151e34;
+      --card-line: #c4b5fd;
+    }
+
+    [data-theme="modern-spiritual"] {
+      --bg: #1d202d;
+      --bg-elevated: #302833;
+      --bg-subtle: #382f3b;
+      --text: #fff0dd;
+      --text-muted: #d8bfc3;
+      --accent: #e1ad96;
+      --accent-soft: rgba(225, 173, 150, 0.13);
+      --accent-text: #281e27;
+      --border: rgba(225, 173, 150, 0.38);
+      --shadow: 0 12px 30px rgba(16, 13, 23, 0.36);
+      --card-back-1: #51404f;
+      --card-back-2: #292b3d;
+      --card-line: #eac29d;
+    }
+
+    [data-theme="modern-spiritual"] body {
+      background:
+        radial-gradient(ellipse at 10% 58%, rgba(168, 104, 70, 0.24), transparent 46%),
+        radial-gradient(ellipse at 88% 65%, rgba(153, 84, 94, 0.26), transparent 45%),
+        linear-gradient(154deg, #1b2030, #302631 72%, #23212e);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: background var(--transition), color var(--transition);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Prototype Theme Switcher Bar */
+    .proto-bar {
+      width: 100%;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .proto-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .theme-btn {
+      background: var(--bg-subtle);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    /* Mobile-First App Shell */
+    .app-shell {
+      width: 100%;
+      max-width: 430px;
+      padding: 20px 18px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+
+    .card-panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      line-height: 1.22;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .pill-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      flex: 1;
+      min-width: 80px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .pill.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .input-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .input-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 76px;
+      resize: vertical;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      padding: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    textarea::placeholder { color: var(--text-muted); opacity: 0.75; }
+
+    .privacy-note {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Card Selection Fan/Grid */
+    .deck-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 6px 0;
+    }
+
+    .tarot-slot {
+      aspect-ratio: 2 / 3.2;
+      perspective: 900px;
+      cursor: pointer;
+    }
+
+    .tarot-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tarot-slot.flipped .tarot-inner {
+      transform: rotateY(180deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tarot-inner { transition: none; }
+    }
+
+    .tarot-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-subtle);
+    }
+
+    .tarot-front {
+      transform: rotateY(180deg);
+      background: var(--bg-elevated);
+      flex-direction: column;
+      padding: 6px;
+      text-align: center;
+    }
+
+    /* Result View */
+    .result-card-hero {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .result-svg-box {
+      width: 110px;
+      flex-shrink: 0;
+      aspect-ratio: 2 / 3.2;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+.keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .kw {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .reflection-box {
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--accent);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .disclosure {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.45;
+      padding: 0 8px;
+    }
+
+    .hidden { display: none !important; }
+  .reading-options { display: grid; gap: 10px; }
+.reading-options .pill { min-width: 0; white-space: normal; }
+.topic-grid, .spread-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.topic-grid .pill, .spread-grid .pill { border-radius: 12px; }
+.spread-grid .pill { display: grid; justify-items: center; align-content: center; gap: 4px; text-align: center; }
+.spread-grid small, .reading-help { color: var(--text-muted); }
+.spread-grid .active small { color: inherit; }
+.mini-spread { display: grid; grid-template-columns: repeat(3, 6px); grid-auto-rows: 8px; gap: 2px; }
+.mini-spread i { border: 1px solid currentColor; border-radius: 1px; }
+.reading-options select { width: 100%; min-width: 0; padding: 10px; border-radius: 10px; color: var(--text); background: var(--bg-subtle); border: 1px solid var(--border); font: inherit; }
+.example-list { display: grid; gap: 4px; }
+.example-list button { color: var(--accent); text-align: left; background: transparent; border: 0; padding: 5px 0; font: inherit; font-size: .8rem; cursor: pointer; }
+.reading-help { font-size: .8rem; line-height: 1.45; }
+.placed-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 10px; }
+.placed-grid .position-slot { min-width: 0; display: grid; justify-items: center; gap: 5px; text-align: center; font-size: .75rem; overflow-wrap: anywhere; }
+.placed-grid .tarot-slot { width: min(100%, 100px); height: auto; aspect-ratio: 5 / 8; }
+.placed-grid .result-svg-box { width: min(100%, 86px); height: auto; aspect-ratio: 5 / 8; }
+.placed-grid .result-svg-box svg { display: block; }
+@media (min-width: 600px) { .topic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.local-preview-notice a, #reflection-prompt-box a { color: var(--accent); }
+.result-header {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 12px;
+}
+#btn-result-back-home { width: auto; white-space: nowrap; }
+@media (min-width: 900px) {
+  #view-result:not(.hidden) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-rows: max-content max-content max-content max-content 1fr;
+    column-gap: clamp(20px, 3vw, 36px);
+    row-gap: 14px;
+    align-items: start;
+  }
+  #view-result .result-header { grid-column: 1 / -1; grid-row: 1; }
+  #view-result #result-context { font-size: .9rem; }
+  #view-result #result-layout { grid-column: 1; grid-row: 2; gap: 8px; }
+  #view-result .result-svg-box { width: min(100%, 138px); }
+  #view-result #reflection-prompt-box { grid-column: 1; grid-row: 3; }
+  #view-result #result-cards-container { grid-column: 2; grid-row: 2 / 6; }
+  #view-result > div:not([id]) { grid-column: 1; grid-row: 4; }
+  #view-result #btn-new-reading { grid-column: 1; grid-row: 5; }
+  #view-result .card-analysis, #reflection-prompt-box p { font-size: 1rem; line-height: 1.65; }
+  #view-result article h2 { font-size: 1.25rem; }
+}
+
+.app-shell :is(button, a, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #d4a394;
+  outline-offset: 3px;
+}
+#view-result {
+  --reading-hairline: rgba(212, 163, 148, .28);
+  --reading-accent: #d4a394;
+  --reading-ink: #f3e9dc;
+  --reading-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+}
+#view-result #result-cards-container { display: grid; gap: 16px; }
+#view-result .result-card-hero { border-top: 1px solid var(--reading-hairline); padding: 14px 0 0; }
+#view-result .result-card-label, #view-result .reading-source {
+  margin: 0 0 5px;
+  color: var(--reading-accent);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: .75rem;
+  line-height: 1.5;
+}
+#view-result .celestial-mark { display: inline-block; color: var(--reading-accent); margin-inline-end: .48em; }
+#view-result .result-card-label .celestial-mark { margin-inline: .55em; }
+#view-result .result-card-hero h2 {
+  font: 500 clamp(1.125rem, 1.55vw, 1.32rem)/1.25 var(--reading-serif);
+  color: var(--reading-ink);
+  margin: 0 0 7px;
+}
+#view-result .card-analysis, #reflection-prompt-box p:not(.reading-source) {
+  font-size: .9375rem;
+  line-height: 1.68;
+  color: rgba(243, 233, 220, .92);
+  margin: 0;
+}
+#reflection-prompt-box {
+  border: 1px solid var(--reading-hairline);
+  padding: clamp(16px, 2.15vw, 24px);
+}
+#reflection-prompt-box h2, #reflection-prompt-box h3 {
+  font: 500 clamp(1.25rem, 2vw, 1.5rem)/1.25 var(--reading-serif);
+  color: var(--reading-ink);
+  margin: 0 0 10px;
+}
+#reflection-prompt-box h3 {
+  border-top: 1px solid var(--reading-hairline);
+  padding-top: 15px;
+  margin-top: 16px;
+  font-size: 1.125rem;
+}
+@media (min-width: 900px) {
+  #view-result:not(.hidden) { column-gap: 32px; }
+  #view-result #result-cards-container { gap: 18px; }
+  #view-result .card-analysis, #reflection-prompt-box p:not(.reading-source) { font-size: 1rem; }
+}
+
+.reading-setup, .reading-spread-settings, .reading-secondary-actions { display: contents; }
+.topic-icon { display: none; }
+
+@media (min-width: 900px) {
+  .app-shell { max-width: 1160px; padding-inline: clamp(24px, 3vw, 36px); }
+
+  #view-landing, #view-pick { padding: clamp(22px, 3vw, 32px); gap: 18px; }
+  #view-landing h1, #view-pick h1 { font-size: clamp(1.85rem, 3vw, 2.35rem); }
+  #view-landing > .subtitle, #view-pick > .subtitle { margin-top: -8px; }
+  .reading-setup {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(14px, 2.2vw, 26px);
+  }
+  .reading-topic-settings, .reading-spread-settings {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    padding: clamp(14px, 2vw, 22px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-subtle);
+  }
+  .setup-heading {
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    line-height: 1.35;
+    text-transform: none;
+    letter-spacing: .025em;
+    color: var(--accent);
+  }
+  .setup-heading #char-count { font: .75rem var(--font-sans); color: var(--text-muted); }
+  .reading-topic-settings #timeframe-wrap { display: grid; gap: 8px; }
+  .reading-topic-settings #timeframe-wrap[hidden] { display: none; }
+  .reading-topic-settings #timeframe-wrap p { margin: 0; }
+  .topic-grid .pill {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    min-height: 68px;
+    gap: 5px;
+    padding: 7px 5px;
+    text-align: center;
+  }
+  .topic-icon {
+    display: block;
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.45;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .topic-grid .active .topic-icon { stroke: currentColor; }
+  .spread-grid .pill { min-height: 96px; padding: 10px 6px; gap: 5px; }
+  .mini-spread {
+    grid-template-columns: repeat(3, 11px);
+    grid-auto-rows: 14px;
+    place-content: center;
+    height: 48px;
+    gap: 3px;
+    color: var(--accent);
+  }
+  .spread-grid .active .mini-spread { color: inherit; }
+  .mini-spread i { border-radius: 2px; }
+  .reading-spread-settings textarea { min-height: 84px; }
+  .reading-spread-settings #timeframe-hint:empty { display: none; }
+  .reading-secondary-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  #view-pick #deck-grid {
+    box-sizing: border-box;
+    width: min(100%, 720px);
+    margin: 0 auto;
+    gap: 14px;
+    padding-block: 10px;
+  }
+  #view-pick .placed-grid .tarot-slot { width: min(100%, 148px); }
+  #view-pick #deck-grid[data-card-count="5"] { width: min(100%, 550px); gap: 10px; }
+  #view-pick #deck-grid[data-card-count="5"] .tarot-slot { width: min(100%, 112px); }
+  #view-pick .position-slot { font-size: .85rem; gap: 7px; }
+  #view-pick > .btn-secondary { justify-self: start; align-self: start; }
+}
+
+.header { gap: 8px; flex-wrap: wrap; }
+#site-language {
+  min-width: 0;
+  max-width: 100%;
+  padding: 5px 7px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  font-size: .82rem;
+  color: var(--text);
+  background: var(--bg-elevated);
+}
+.language-follow { display: flex; align-items: baseline; gap: .45em; }
+.language-follow input { accent-color: var(--accent); }
+.result-card-hero, #reflection-prompt-box, .reading-help { overflow-wrap: anywhere; }
+.reading-share { display: block; margin-top: 14px; }
+
+  .tarot-front svg, .result-svg-box svg { display: block; }
+  .tarot-front.reversed .tarot-motif, .result-svg-box.reversed .tarot-motif {
+    transform-box: view-box;
+    transform-origin: 50% 130px;
+    transform: rotate(180deg);
+  }
+</style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<main class="app-shell">
+    <header class="header">
+      <div class="brand">Mira</div>
+      <span class="badge">18+ · Tarot Reflection</span>
+    </header>
+
+    <!-- STEP 1: LANDING -->
+    <section id="view-landing" class="card-panel">
+      <h1>Quiet clarity for your next step.</h1>
+      <p class="subtitle">
+        Draw a daily card or make time for a personal reading with Mira.
+      </p>
+
+
+      <div class="reading-setup">
+        <div class="reading-options reading-topic-settings">
+          <div class="input-label setup-heading" id="topic-heading">Reading Topic</div>
+          <div class="pill-group" id="category-group" aria-label="Reading category">
+            <button class="pill" data-category="specific" aria-pressed="true">Specific Questions</button>
+            <button class="pill" data-category="fortune" aria-pressed="false">Fortune Readings</button>
+          </div>
+          <div class="topic-grid" id="topic-group" aria-labelledby="topic-heading"></div>
+          <div id="timeframe-wrap">
+            <label class="input-label setup-heading" for="timeframe">Reading Timeframe</label>
+            <select id="timeframe"></select>
+            <p class="reading-help">Our tarot readings focus on the present and near future, generally within 12 months. Broader reflections may extend up to 24 months. Tarot explores possibilities rather than fixed or guaranteed outcomes.</p>
+          </div>
+          <p class="reading-help" id="fixed-timeframe" hidden></p>
+        </div>
+        <div class="reading-spread-settings">
+          <div class="reading-options">
+            <div class="input-label setup-heading" id="spread-heading">Spread</div>
+            <div class="spread-grid" id="spread-group" aria-labelledby="spread-heading"></div>
+          </div>
+      <div class="input-wrap">
+        <label class="input-label setup-heading" for="question-input">
+          <span>Optional question</span>
+          <span id="char-count">0/300</span>
+        </label>
+        <textarea id="question-input" maxlength="300" placeholder="e.g. What should I focus on in my career this week?"></textarea><div class="example-list" id="question-examples"></div><p class="reading-help" id="timeframe-hint" role="status"></p>
+        <span class="privacy-note">For personal readings, Mira shares your question and spread with Google’s AI service. Keep names, birth dates, and sensitive details out of your question.</span>
+      </div>
+
+      <p id="reading-availability" class="reading-help" role="status" hidden></p><button id="btn-start-draw" class="btn-primary">Draw Your Card</button>
+        </div>
+      </div>
+      <div class="reading-secondary-actions"><button id="btn-pick" class="btn-secondary">Pick a Card</button><button id="btn-daily-card" class="btn-secondary">Daily Tarot</button></div>
+    </section>
+
+    <!-- STEP 2: PICK & FLIP -->
+    <section id="view-pick" class="card-panel hidden">
+      <h1 id="pick-title">Select 1 card</h1>
+      <p class="subtitle" id="pick-subtitle">Tap a card below to reveal your reflection.</p>
+      <button id="btn-shuffle" class="btn-secondary">Shuffle cards</button><div class="deck-grid" id="deck-grid"></div>
+      <button id="btn-back-home" class="btn-secondary">Back to Home</button>
+    </section>
+
+    <!-- STEP 3: RESULT -->
+    <section id="view-result" class="card-panel hidden">
+      
+      <header class="result-header">
+        <button id="btn-result-back-home" class="btn-secondary" type="button">Back to Home</button>
+        <p class="reading-help" id="result-context"></p>
+      </header>
+      <div id="result-layout" class="placed-grid"></div><div id="result-cards-container"></div>
+
+      <div class="reflection-box" id="reflection-prompt-box"></div>
+
+      <div style="padding:12px;border-radius:12px;border:1px dashed var(--border);font-size:12px;color:var(--text-muted);">
+        <strong style="color:var(--text);">A Deeper Reading · $2.99 one-time</strong><br/>
+        A glimpse of what’s to come. Nothing to purchase today.
+      </div>
+
+      <button id="btn-new-reading" class="btn-primary">New Reading</button>
+    </section>
+
+    <p class="disclosure">
+      Personal readings are AI-generated. Tarot is for entertainment &amp; self-reflection only (18+). Not medical, legal, or financial advice.
+    </p>
+    <details class="reading-help">
+      <summary>Privacy &amp; beta information</summary>
+      <p>Mira is an adults-only tarot beta. Your daily card stays in your browser. For a personal reading, Mira sends your question, theme, timeframe, and cards to Google’s Gemini service. Google may use free-tier inputs and outputs to improve its products, including by human review. Please leave out names, contact details, and anything private.</p>
+      <p>Your latest reading stays in this browser until replaced or cleared. Clear site data in your browser to remove it. Mira keeps aggregate visit, draw and reading counts. For rate limits, it uses a pseudonymous browser identifier and a keyed digest derived from your IP address. Mira does not store your question or reading on its servers. Cloudflare hosts the site and processes incoming connections.</p>
+      <p><a href="https://ai.google.dev/gemini-api/terms">Google’s data-use terms</a> · <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a></p>
+    </details>
+  </main>
+
+<script type="module">
+const major = [
+  ['The Fool', 'beginnings, curiosity', 'recklessness, hesitation', 'Take a small step into unfamiliar territory.', 'Check the risks before you leap, or name the fear keeping you still.'],
+  ['The Magician', 'initiative, resourcefulness', 'manipulation, scattered effort', 'Put one tool you already have to work.', 'Notice where persuasion or distraction is getting ahead of action.'],
+  ['The High Priestess', 'intuition, mystery', 'secrecy, self-doubt', 'Make time to hear what your first impressions are telling you.', 'Check whether missing information is feeding your uncertainty.'],
+  ['The Empress', 'nurture, abundance', 'neglect, dependence', 'Give something you want to grow the care it needs today.', 'Notice where caring for others has crowded out your own needs.'],
+  ['The Emperor', 'structure, authority', 'rigidity, control', 'Set a clear boundary or create a routine that supports your goal.', 'Review a rule that has outlasted its purpose.'],
+  ['The Hierophant', 'tradition, mentorship', 'conformity, questioning', 'Learn how a trusted teacher or tradition approaches this problem.', 'Decide which inherited expectations still serve you.'],
+  ['The Lovers', 'union, values', 'discord, misalignment', 'Make a choice that reflects the values you want to share.', 'Name the disagreement or conflicting values before committing.'],
+  ['The Chariot', 'direction, resolve', 'drift, overcontrol', 'Choose one destination and direct your effort toward it.', 'Check whether pushing harder is making it harder to steer.'],
+  ['Strength', 'courage, patience', 'insecurity, reactivity', 'Try a patient response in a situation that tests your resolve.', 'Notice what triggers a defensive response and give yourself time before acting.'],
+  ['The Hermit', 'solitude, reflection', 'isolation, withdrawal', 'Set aside quiet time to consider what you need.', 'Check whether time alone is helping you reflect or cutting you off from support.'],
+  ['Wheel of Fortune', 'change, cycles', 'resistance, setbacks', 'Notice what has shifted and adapt the part of your plan you can control.', 'Look for a repeating pattern you can interrupt.'],
+  ['Justice', 'fairness, accountability', 'bias, avoidance', 'Weigh the evidence and take responsibility for your part.', 'Consider whose perspective or contribution has been overlooked.'],
+  ['The Hanged Man', 'pause, perspective', 'stalling, resistance', 'Pause long enough to see the situation from another angle.', 'Decide whether more waiting will actually change the decision.'],
+  ['Death', 'endings, transition', 'attachment, stagnation', 'Make space for change by acknowledging what has ended.', 'Name what makes an old pattern hard to release.'],
+  ['Temperance', 'balance, moderation', 'excess, friction', 'Combine competing needs in a way you can sustain.', 'Adjust one habit that has tipped too far in either direction.'],
+  ['The Devil', 'attachment, temptation', 'release, awareness', 'Identify a habit that gives short-term relief at a longer-term cost.', 'Try one practical step toward loosening a constraint.'],
+  ['The Tower', 'upheaval, revelation', 'avoidance, instability', 'Reassess an assumption that recent events have challenged.', 'Address a visible weakness before more pressure builds.'],
+  ['The Star', 'hope, renewal', 'discouragement, doubt', 'Find a small source of encouragement you can return to.', 'Choose an achievable next step while confidence rebuilds.'],
+  ['The Moon', 'uncertainty, imagination', 'clarity, fear', 'Hold several possibilities open while the facts are unclear.', 'Test one fear against something you can observe directly.'],
+  ['The Sun', 'joy, clarity', 'muted joy, overconfidence', 'Share or celebrate something that is going well.', 'Make room for a modest pleasure without demanding that everything go well.'],
+  ['Judgement', 'reckoning, renewal', 'self-criticism, reluctance', 'Use what you have learned to make a deliberate fresh choice.', 'Review a past mistake for a lesson you can act on.'],
+  ['The World', 'completion, integration', 'unfinished work, delay', 'Mark what you have completed and carry the lessons forward.', 'Find the remaining loose end and decide how to close it.'],
+];
+
+const minor = {
+  wands: [
+    ['spark, inspiration', 'false start, delay', 'Try a small experiment with an idea that excites you.', 'Check what resources or motivation the idea still needs.'],
+    ['planning, possibility', 'indecision, caution', 'Compare possible directions before committing your energy.', 'Name the uncertainty keeping you from choosing a direction.'],
+    ['expansion, foresight', 'obstacles, delays', 'Look ahead for opportunities your first steps have opened.', 'Revise an expectation that depends on factors outside your control.'],
+    ['celebration, belonging', 'tension, instability', 'Recognize a milestone with the people who helped reach it.', 'Ask what would make a shared space feel more welcoming.'],
+    ['competition, friction', 'avoidance, escalation', 'Use disagreement to uncover ideas you have overlooked.', 'Choose which conflict deserves your energy and which you can let pass.'],
+    ['recognition, progress', 'self-doubt, pressure', 'Accept recognition and acknowledge who contributed to the result.', 'Define progress in a way that does not depend on applause.'],
+    ['conviction, defense', 'overwhelm, defensiveness', 'Stand up for a priority that matters to you.', 'Check whether every challenge really needs defending against.'],
+    ['momentum, messages', 'delays, haste', 'Act promptly on the opportunity you are ready for.', 'Verify the details before responding under pressure.'],
+    ['resilience, persistence', 'fatigue, guardedness', 'Protect your energy for the final part of a difficult effort.', 'Notice where vigilance has become exhausting and ask for support.'],
+    ['burden, responsibility', 'overload, delegation', 'Take stock of what your commitments require this week.', 'Share, simplify, or drop one task you can no longer carry.'],
+    ['discovery, enthusiasm', 'distraction, uncertainty', 'Explore what interests you with a low-stakes trial.', 'Pick one idea to explore before chasing the next.'],
+    ['adventure, boldness', 'impulsivity, restlessness', 'Direct your energy toward an action you can follow through on.', 'Give an exciting impulse time to settle before committing.'],
+    ['confidence, warmth', 'insecurity, jealousy', 'Express your strengths and invite others to contribute theirs.', 'Notice where comparison is keeping you from showing up confidently.'],
+    ['vision, leadership', 'impatience, domination', 'Give people a clear direction and room to take initiative.', 'Ask whether your pace leaves others enough room to contribute.'],
+  ],
+  cups: [
+    ['openness, compassion', 'blocked feelings, depletion', 'Make space for a new feeling or connection.', 'Give yourself time to recover before offering more emotional energy.'],
+    ['partnership, reciprocity', 'imbalance, distance', 'Look for an exchange in which both people feel heard.', 'Name what each person needs for the relationship to feel more balanced.'],
+    ['friendship, celebration', 'exclusion, excess', 'Reach out to people with whom you enjoy sharing good news.', 'Notice whether a group dynamic is leaving someone outside.'],
+    ['contemplation, apathy', 'reengagement, restlessness', 'Consider what you need before accepting the next offer.', 'Revisit an opportunity you may have dismissed too quickly.'],
+    ['loss, grief', 'acceptance, recovery', 'Give yourself time to acknowledge a disappointment.', 'Notice one thing still available to you as you begin to move forward.'],
+    ['nostalgia, kindness', 'idealization, attachment', 'Recall a past kindness you can bring into the present.', 'Compare the memory with the circumstances you face today.'],
+    ['possibilities, imagination', 'confusion, focus', 'List your options and check which ones are feasible.', 'Choose one realistic possibility to investigate first.'],
+    ['departure, search', 'avoidance, indecision', 'Consider leaving a situation that no longer meets your needs.', 'Ask what is keeping you in a situation you have considered leaving.'],
+    ['satisfaction, gratitude', 'dissatisfaction, indulgence', 'Take time to enjoy something you worked to achieve.', 'Identify the need that another quick reward may leave unmet.'],
+    ['harmony, belonging', 'disconnect, expectations', 'Make time for people and practices that give you a sense of belonging.', 'Check whether expectations of harmony are suppressing a needed conversation.'],
+    ['sensitivity, creativity', 'insecurity, emotional overwhelm', 'Follow a creative impulse or share a feeling with someone you trust.', 'Give a strong feeling time to settle before you interpret it.'],
+    ['romance, invitation', 'idealization, inconsistency', 'Make an offer that reflects both your feelings and what you can deliver.', 'Check whether actions support an appealing promise.'],
+    ['empathy, intuition', 'overextension, neglect', 'Listen with care while staying aware of your own needs.', 'Set one boundary that makes care sustainable.'],
+    ['composure, compassion', 'suppression, volatility', 'Acknowledge what you feel and choose a considered response.', 'Give a recurring emotion a safe place to be expressed.'],
+  ],
+  swords: [
+    ['clarity, insight', 'confusion, miscommunication', 'State what you understand in a clear, specific sentence.', 'Check the assumptions behind a conclusion before sharing it.'],
+    ['stalemate, deliberation', 'overload, avoidance', 'Identify which missing fact would help you choose.', 'Reduce the decision to the options you can realistically act on.'],
+    ['heartache, truth', 'healing, lingering pain', 'Acknowledge a painful truth and give yourself time to respond.', 'Consider what support would help with pain that keeps returning.'],
+    ['rest, recovery', 'burnout, restlessness', 'Schedule a pause before taking on another challenge.', 'Check whether you have recovered enough to resume your usual pace.'],
+    ['conflict, hollow victory', 'resentment, reconciliation', 'Consider what winning this disagreement would cost.', 'Decide whether an honest conversation could repair lingering tension.'],
+    ['transition, passage', 'resistance, unfinished business', 'Identify the practical steps that can ease a transition.', 'Address an unresolved issue that keeps following you.'],
+    ['strategy, discretion', 'evasion, disclosure', 'Think through when discretion is appropriate and who needs to know.', 'Clarify a point you have avoided or correct a misleading impression.'],
+    ['restriction, helplessness', 'release, new perspective', 'Separate concrete constraints from assumptions about your options.', 'Test a small choice that has become available to you.'],
+    ['worry, rumination', 'relief, reaching out', 'Write down a recurring worry and identify a single action within reach.', 'Share a persistent concern with someone who can help you consider it.'],
+    ['ending, closure', 'recovery, resistance', 'Acknowledge a clear ending and give yourself room to regroup.', 'Notice which parts of the situation are already beginning to improve.'],
+    ['curiosity, vigilance', 'gossip, haste', 'Ask a precise question before forming an opinion.', 'Verify the source before you pass information along.'],
+    ['decisiveness, ambition', 'rashness, impatience', 'Use your momentum to advance a well-defined priority.', 'Slow down enough to consider who will be affected by the action.'],
+    ['discernment, candor', 'harshness, guardedness', 'State a clear boundary and explain the facts behind it.', 'Check your tone before offering criticism.'],
+    ['reason, judgment', 'rigidity, misuse of authority', 'Apply clear and consistent criteria to the decision.', 'Invite another perspective where rules or authority have hardened your judgment.'],
+  ],
+  pentacles: [
+    ['opportunity, resources', 'missed opportunity, uncertainty', 'Take one practical step to develop a promising resource.', 'Check whether the opportunity has the time, money, or support it needs.'],
+    ['adaptability, priorities', 'imbalance, overload', 'Reorder your commitments to match your available time.', 'Reduce or defer one commitment when the current load is unsustainable.'],
+    ['teamwork, craftsmanship', 'misalignment, uneven effort', 'Agree on how each contributor can use their strengths.', 'Clarify responsibilities and the standard for shared work.'],
+    ['security, conservation', 'possessiveness, scarcity', 'Decide which resources are worth holding in reserve.', 'Consider where holding on too tightly limits a worthwhile choice.'],
+    ['hardship, isolation', 'recovery, support', 'Identify someone or somewhere you can turn to for practical help.', 'Follow up on a source of support that is becoming available.'],
+    ['generosity, reciprocity', 'strings attached, imbalance', 'Offer help in a way that respects what the other person wants.', 'Ask what obligations come with an offer before accepting it.'],
+    ['patience, assessment', 'impatience, poor returns', 'Review what your effort has produced and what still needs time.', 'Decide whether continued effort is likely to improve the outcome.'],
+    ['practice, skill', 'perfectionism, repetition', 'Use focused practice to improve one part of your craft.', 'Set a clear stopping point or change how you practice.'],
+    ['independence, comfort', 'overwork, dependence', 'Enjoy a comfort your steady effort has made possible.', 'Look at what maintaining your current standard costs you.'],
+    ['legacy, stability', 'instability, obligations', 'Consider what your current decisions will pass on to others.', 'Clarify the obligations behind a shared resource or tradition.'],
+    ['study, practical goals', 'procrastination, inexperience', 'Turn something you want to learn into a concrete first exercise.', 'Make the next step small enough to start today.'],
+    ['steadiness, responsibility', 'stagnation, inflexibility', 'Keep a manageable commitment through steady work.', 'Update a routine that has stopped serving its purpose.'],
+    ['practical care, resourcefulness', 'neglect, overcommitment', 'Use available resources to make daily life more manageable.', 'Reserve time or resources for your own needs as well.'],
+    ['stability, stewardship', 'materialism, inflexibility', 'Manage what you have with long-term responsibilities in mind.', 'Review a decision where protecting resources has become the only consideration.'],
+  ],
+};
+
+const ranks = ['Ace', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight',
+  'Nine', 'Ten', 'Page', 'Knight', 'Queen', 'King'];
+
+function makeCard(arcana, suit, number, name, slug, content) {
+  const [upright, reversed, uprightMeaning, reversedMeaning] = content;
+  return Object.freeze({
+    id: `${suit}-${String(number).padStart(2, '0')}-${slug}`,
+    name,
+    arcana,
+    suit,
+    number,
+    uprightKeywords: Object.freeze(upright.split(', ')),
+    reversedKeywords: Object.freeze(reversed.split(', ')),
+    uprightMeaning,
+    reversedMeaning,
+  });
+}
+
+const DECK_78 = Object.freeze([
+  ...major.map(([name, ...content], number) =>
+    makeCard('major', 'major', number, name, name.toLowerCase().replaceAll(' ', '-'), content)),
+  ...Object.entries(minor).flatMap(([suit, cards]) => {
+    const suitName = suit[0].toUpperCase() + suit.slice(1);
+    return cards.map((content, index) => {
+      const rank = ranks[index];
+      const number = index + 1;
+      const slug = number >= 2 && number <= 10 ? String(number) : rank.toLowerCase();
+      return makeCard('minor', suit, number, `${rank} of ${suitName}`, slug, content);
+    });
+  }),
+]);
+
+const cardsById = new Map(DECK_78.map(card => [card.id, card]));
+
+function getCardById(id) {
+  return cardsById.get(id);
+}
+
+const isNonemptyString = value => typeof value === 'string' && value.trim().length > 0;
+const isKeywordList = value => Array.isArray(value) && value.length > 0 &&
+  Array.from(value).every(isNonemptyString);
+
+function validateDeck(deck) {
+  if (!Array.isArray(deck) || deck.length !== DECK_78.length) return false;
+
+  const seenIds = new Set();
+  for (const card of deck) {
+    const expected = getCardById(card?.id);
+    if (!expected || seenIds.has(card.id) ||
+        card.name !== expected.name || card.arcana !== expected.arcana ||
+        card.suit !== expected.suit || card.number !== expected.number ||
+        !isKeywordList(card.uprightKeywords) || !isKeywordList(card.reversedKeywords) ||
+        !isNonemptyString(card.uprightMeaning) || !isNonemptyString(card.reversedMeaning)) {
+      return false;
+    }
+    seenIds.add(card.id);
+  }
+  return true;
+}
+
+function drawCards({ count = 1, allowReversed = true, rng = Math.random } = {}) {
+  if (!Number.isInteger(count) || count < 1 || count > DECK_78.length) {
+    throw new RangeError(`count must be an integer between 1 and ${DECK_78.length}`);
+  }
+
+  const deck = [...DECK_78];
+  for (let index = deck.length - 1; index > 0; index--) {
+    const swapIndex = Math.floor(rng() * (index + 1));
+    [deck[index], deck[swapIndex]] = [deck[swapIndex], deck[index]];
+  }
+
+  return deck.slice(0, count).map(card => ({
+    ...card,
+    orientation: allowReversed && rng() < 0.5 ? 'reversed' : 'upright',
+  }));
+}
+
+function createSeededRng(seedString) {
+  // FNV-1a over the seed's UTF-16 code units.
+  let state = 0x811c9dc5;
+  for (let index = 0; index < seedString.length; index++) {
+    state = Math.imul(state ^ seedString.charCodeAt(index), 0x01000193);
+  }
+
+  // Mulberry32 produces a repeatable stream in [0, 1).
+  return () => {
+    state = (state + 0x6d2b79f5) | 0;
+    let mixed = Math.imul(state ^ (state >>> 15), state | 1);
+    mixed ^= mixed + Math.imul(mixed ^ (mixed >>> 7), mixed | 61);
+    return ((mixed ^ (mixed >>> 14)) >>> 0) / 0x100000000;
+  };
+}
+
+function getDailyCard({
+  dateStr = new Date().toISOString().slice(0, 10),
+  salt = 'ai-tarot-daily-v1',
+  allowReversed = true,
+} = {}) {
+  if (typeof dateStr !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+    throw new RangeError('dateStr must be a calendar date in YYYY-MM-DD format');
+  }
+  const date = new Date(`${dateStr}T00:00:00.000Z`);
+  if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== dateStr) {
+    throw new RangeError('dateStr must be a calendar date in YYYY-MM-DD format');
+  }
+
+  return drawCards({ allowReversed, rng: createSeededRng(`${salt}:${dateStr}`) })[0];
+}
+    function svgCardBack(index) {
+      return `<svg viewBox="0 0 120 192" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bgGrad${index}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--card-back-1)"/>
+            <stop offset="100%" stop-color="var(--card-back-2)"/>
+          </linearGradient>
+        </defs>
+        <rect width="120" height="192" fill="url(#bgGrad${index})"/>
+        <rect x="8" y="8" width="104" height="176" rx="6" fill="none" stroke="var(--card-line)" stroke-width="1.2" opacity="0.7"/>
+        <circle cx="60" cy="96" r="28" fill="none" stroke="var(--card-line)" stroke-width="1.2" opacity="0.85"/>
+        <polygon points="60,54 72,96 60,138 48,96" fill="none" stroke="var(--card-line)" stroke-width="1.1" opacity="0.8"/>
+        <circle cx="60" cy="96" r="5" fill="var(--card-line)" opacity="0.9"/>
+      </svg>`;
+    }
+
+const svgCardFace = (() => {
+const ink = '#e6b3a5';
+const path = d => `<path d="${d}"/>`;
+const circle = (r, x = 0, y = 0) => `<circle cx="${x}" cy="${y}" r="${r}"/>`;
+const form = (art, x = 0, y = 0, scale = 1, rotation = 0) =>
+  `<g transform="translate(${x} ${y}) rotate(${rotation}) scale(${scale})">${art}</g>`;
+
+const star = path('M0-27Q3-4 22 0Q3 4 0 27Q-3 4-22 0Q-3-4 0-27Z');
+const crescent = path('M15-32A35 35 0 1 0 15 32C-12 22-12-22 15-32Z');
+const cup = path('M-21-16H21Q18 7 0 8Q-18 7-21-16ZM-15-11Q-12 1-4 3M0 8V21M-13 23Q0 16 13 23Z');
+const sword = path('M0-27L7-14L4 13H-4L-7-14ZM0-21V11M-11 13H11M-2 15V24H2V15M-4 26H4');
+const wand = path('M-1 25L2-24M2-16Q-12-14-10-24Q0-24 2-16ZM2-8Q14-7 13-17Q4-17 2-8Z');
+const coin = circle(21) + circle(17) + path('M0-14L8 11-13-5H13L-8 11Z');
+const crown = path('M-32 10L-39-16-19-3 0-25 19-3 39-16 32 10ZM-30 16H30M-20 4L-23 1M20 4L23 1') + circle(3, 0, 1);
+const eye = path('M-35 0Q0-35 35 0Q0 35-35 0Z') + circle(12) + circle(5);
+
+function orbit(r, count, art, scale = 1) {
+  return Array.from({ length: count }, (_, i) => {
+    const angle = 360 * i / count;
+    const radians = angle * Math.PI / 180;
+    return form(art, +(r * Math.sin(radians)).toFixed(3), +(-r * Math.cos(radians)).toFixed(3), scale, angle);
+  }).join('');
+}
+
+const branch = path('M1 37C-14 16-20-10-13-40M-9 22Q-26 22-29 8Q-16 8-9 22ZM-13 8Q0 2-4-10Q-15-7-13 8ZM-16-8Q-30-9-30-24Q-18-22-16-8ZM-15-20Q-3-23-6-36Q-14-33-15-20Z');
+const vines = form(branch,-16,0) + form(branch,16,0,1,180);
+const ray = path('M0-31V-44M0-49V-53');
+const major = [
+  form(star,0,-31,.62) + path('M-57 25Q-26 5-1 30Q25 55 58 23M-57 34Q-25 20-1 41Q27 62 58 32M-18 4Q-6-2 5 6M12 14Q22 10 34 11'),
+  path('M-49 22H49V30H-49ZM-42 30L-47 55M42 30L47 55M-26-42Q-14-61 0-42Q14-23 26-42Q14-61 0-42Q-14-23-26-42Z') +
+    form(wand,-37,0,.55,-22) + form(cup,-13,-2,.55) + form(sword,13,-2,.55) + form(coin,38,-2,.48),
+  path('M-53-35H-32M-53 38H-32M-49-34V37M-36-34V37M32-35H53M32 38H53M36-34V37M49-34V37') + form(crescent,0,-20,.6) + form(eye,0,20,.64),
+  vines + form(crown,0,-29,.69) + form(star,0,38,.38),
+  form(crown,0,-17) + form(coin,0,33,.62) + path('M-49 44H49M-57 51H57'),
+  form(circle(12)+path('M0 12V56H14V48H7V40H14'),-17,-17,.9,-25) + form(circle(12)+path('M0 12V56H14V48H7V40H14'),17,-17,.9,25),
+  form(circle(25),-15) + form(circle(25),15) + form(star,0,0,.74) + form(vines,0,0,.84,90),
+  circle(40,0,14) + circle(32,0,14) + form(orbit(21,8,path('M0-7V-10')),0,14) +
+    path('M-55-3H55M-34-39L0-54 34-39 0-24ZM-39-20L0-32 39-20'),
+  path('M-44 0Q-28-23 0 0Q28 23 44 0Q28-23 0 0Q-28 23-44 0Z') + form(branch,-31,22,.65,-37) + form(branch,31,22,.65,37) + form(star,0,-32,.51),
+  path('M-15-28H15L23-16V27L14 36H-14L-23 27V-16ZM-12-28Q-12-46 0-46Q12-46 12-28ZM-16-16H16V25H-16ZM-17 42H17') + form(star,0,3,.52),
+  circle(50) + circle(42) + circle(24) + orbit(35,8,path('M0-6V6')) + form(star,0,0,.82),
+  path('M0-44V35M-26 40H26M-41-23H41M-35-23L-49 10H-21ZM35-23L21 10H49ZM-49 10Q-35 34-21 10M21 10Q35 34 49 10') + circle(5,0,-44),
+  path('M-48-40Q0-60 48-40M0-48V14M-11 25A11 11 0 1 0 11 25A11 11 0 1 0-11 25ZM0 36V49') + form(eye,0,-14,.58),
+  path('M0 50Q-7-11 40-38Q42 13 0 38Q-43 11-40-31Q-7-20 0 24M1 24L23-11M-4 23L-23-10') + form(star,0,-33,.62),
+  form(cup,-26,-24,.84,28) + form(cup,27,26,.84,-15) + path('M-17-27C21-14-20 1 20 16M-14-33C28-17-14 4 23 12'),
+  path('M-34-28Q-15-49 0-14Q15-49 34-28M-24-24Q0-30 24-24M-44 25Q-31-3-15 12L11 37Q21 56 39 39Q52 25 39 13Q31 5 22 15M-36 33Q-49 14-30 3Q-21-1-10 8'),
+  path('M-27 48L-21-25-38-39H35L24-25 27 48ZM-33 49H33M5-53L-12-12 10-18-3 19 29-24 7-19 22-53M-15 25H-6V36H-15M10 6H18V17H10'),
+  form(star,0,-10,1.65) + orbit(49,5,form(star,0,0,.45)) + path('M-41 47Q0 38 41 47M-30 53Q0 49 30 53'),
+  form(crescent,0,-12,1.14) + form(star,33,-24,.48) + path('M-50 43Q-26 19 0 41Q26 61 50 43M-49 51Q-27 29 0 48Q26 65 49 51'),
+  circle(25) + circle(18) + orbit(12,16,ray,.74) + circle(48),
+  path('M-49 0L18-15 45-29V29L18 15-49 5ZM-35 4Q-38 23-24 29Q-14 31-12 21M19-15V15M37-23V23M-42-16L-54-24M-47 20L-58 25') + form(star,2,-35,.56),
+  `<ellipse rx="36" ry="49"/><ellipse rx="30" ry="42"/>` + form(vines,0,0,1.3) + form(star,0,0,.83)
+];
+
+const suit = { wands: wand, cups: cup, swords: sword, pentacles: coin };
+
+function minorMotif(card) {
+  const motif = suit[card.suit];
+  const number = card.number;
+  if (number === 1) return form(motif,0,0,1.74) + orbit(45,8,star,.19);
+  if (number <= 10) {
+    const hasCenter = number >= 7 && number % 2 === 1;
+    const count = number - Number(hasCenter);
+    const ring = Array.from({ length: count }, (_, i) => {
+      const angle = 2 * Math.PI * i / count - Math.PI / 2;
+      return form(motif, +(41 * Math.cos(angle)).toFixed(2), +(47 * Math.sin(angle)).toFixed(2), number >= 6 ? .57 : .76);
+    }).join('');
+    return ring + form(hasCenter ? motif : star, 0, 0, .45);
+  }
+  const rank = [
+    path('M-30-49H27V-24H-30ZM-30-49Q-36-54-39-48V-25Q-36-20-30-24M27-49Q36-54 39-48V-25Q35-20 27-24M-19-38H17'),
+    path('M-28-25L-18-47 0-53 18-47 26-26 0-15ZM-17-42L-14-25M-8-46L-5-23M2-46L5-23M13-43L16-25'),
+    form(crown,0,-35,.75) + form(star,0,-11,.28),
+    form(crown,0,-34,.95) + path('M-26-17H26M-21-12H21')
+  ];
+  return rank[number - 11] + form(motif,0,25,1.13) + form(branch,-39,32,.47,12) + form(branch,39,32,.47,192);
+}
+
+const flourish = path('M0 23V12Q0 0 12 0H25M5 24V13Q5 5 13 5H25M9 24Q9 12 22 9Q15 15 19 20Q24 23 31 17M10 29Q18 24 14 18') + circle(1.9,14,14);
+const corner = `<g>${flourish}</g>`;
+
+function svgCardFace(card) {
+  const motif = card.arcana === 'major' ? major[card.number] : minorMotif(card);
+  const name = card.name.toUpperCase();
+  const safeName = name.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
+  const fontSize = name.length > 20 ? 11 : 13;
+  return `<svg viewBox="0 0 180 270" width="100%" height="100%" role="img" aria-label="${safeName}" xmlns="http://www.w3.org/2000/svg">
+    <rect width="180" height="270" fill="#080609"/>
+    <g fill="none" stroke="${ink}" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="7" y="7" width="166" height="256" rx="8"/>
+      <rect x="11" y="11" width="158" height="248" rx="6" opacity=".6"/>
+      ${form(corner, 11, 11)}${form(corner, 169, 11, 1, 90)}
+      ${form(corner, 169, 259, 1, 180)}${form(corner, 11, 259, 1, 270)}
+      ${form(star,90,47,.39)}<g class="tarot-motif">${form(motif,90,130)}</g>
+      ${form(star,90,205,.26)}
+      <path d="M35 205H72M108 205H145M41 238H139" opacity=".52"/>
+    </g>
+    <text x="90" y="228" text-anchor="middle" fill="${ink}" font-family="Georgia, serif"
+      font-size="${fontSize}" letter-spacing=".55">${safeName}</text>
+  </svg>`;
+}
+
+return svgCardFace;
+})();
+const spreads = {
+  1: { name: 'Guidance Card', positions: ['Guidance'], cells: [1] },
+  3: { name: 'Three-Card Spread', positions: ['Past', 'Present', 'Potential Future'], cells: [0, 1, 2] },
+  4: { name: 'Four-Card Spread', positions: ['Situation', 'Challenge', 'Influence', 'Advice'], cells: [0, 1, 2, 4] },
+  5: { name: 'Five-Card Spread', positions: ['Situation', 'Obstacle', 'Hidden Factor', 'Advice', 'Potential Outcome'], cells: [1, 3, 4, 5, 7] }
+};
+
+const topics = {
+  Love: ['Love & Romance', 'Connection', 'What should I understand about my current relationship?', 'What patterns should I reflect on in my love life?'],
+  Career: ['Career & Work', 'Work priorities', 'What should I focus on in my career over the next three months?', 'What should I consider before changing jobs?'],
+  Education: ['Education & Studies', 'Study habits', 'How can I improve my focus and study habits?', 'What challenges should I prepare for in my studies?'],
+  Wealth: ['Wealth & Finance', 'Financial habits', 'What should I reflect on regarding my financial habits?', 'What spending habits reflect my priorities?'],
+  Health: ['Health & Well-being', 'Self-care', 'What helps me make room for rest?', 'What support could help me feel more balanced?'],
+  Growth: ['Personal Growth', 'Growth', 'What habit could support my personal growth?', 'What belief could I examine more closely?'],
+  Relationships: ['Relationships', 'Relationship patterns', 'What boundary would support this relationship?', 'How can I communicate my needs more clearly?'],
+  Decisions: ['Life Decisions', 'Decision-making', 'What trade-off should I look at more closely?', 'How can I compare my options thoughtfully?'],
+  General: ['General', '', 'What deserves my attention right now?', 'What can I approach differently?']
+};
+
+const fortunes = {
+  daily: ['Daily Fortune', 'Today', 1, ['Today’s Guidance'], 'What deserves my attention today?', 'What small action could I try today?'],
+  weekly: ['Weekly Fortune', 'The next 7 days', 3, ['Early Week — Theme', 'Midweek — Focus', 'Late Week — Reflection'], 'What could help me make room for what matters this week?', 'What habit can I practice this week?'],
+  monthly: ['Monthly Fortune', 'This month', 4, ['Overall Energy', 'Career & Studies', 'Love & Relationships', 'Guidance'], 'What theme could I reflect on this month?', 'What priority could I revisit before the month ends?'],
+  quarter: ['Next 3 Months', 'The next 3 months', 4, ['Month 1 — Theme', 'Month 2 — Theme', 'Month 3 — Theme', 'Overall Guidance'], 'What could I learn or practice over the next three months?', 'What pattern might be worth noticing over the next three months?'],
+  half: ['Next 6 Months', 'The next 6 months', 5, ['Starting Point', 'Early Phase — Theme', 'Middle Phase — Theme', 'Later Phase — Possibilities', 'Overall Guidance'], 'What recurring theme could shape my choices over six months?', 'What long-term habit could I start exploring?'],
+  year: ['Year Ahead', 'The next 12 months', 5, ['Starting Point', 'Early Year — Theme', 'Midyear — Focus', 'Later Year — Possibilities', 'Overall Guidance'], 'What values could guide me over the coming year?', 'What area of my life could benefit from steady attention?']
+};
+
+const timeframes = [
+  ['present', 'Present situation'], ['week', 'Within 1 week'], ['month', 'Within 1 month'],
+  ['quarter', 'Within 3 months'], ['half', 'Within 6 months'], ['year', 'Within 12 months'],
+  ['overview', 'Long-term overview — Up to 24 months']
+];
+
+const alternateFortune = {
+  1: ['Guidance'], 3: ['Opening Theme', 'Focus', 'Guidance'],
+  4: ['Opening Theme', 'Developing Theme', 'Later Possibilities', 'Overall Guidance'],
+  5: ['Starting Point', 'Early Phase — Theme', 'Middle Phase — Focus', 'Later Possibilities', 'Overall Guidance']
+};
+const themedPositions = {
+  1: ['Guidance'], 3: ['Earlier Pattern', 'Current Focus', 'Possible Direction'],
+  4: ['Current Situation', 'Challenge', 'Influence', 'Practical Guidance'],
+  5: ['Current Situation', 'Obstacle', 'Overlooked Factor', 'Practical Guidance', 'Possible Direction']
+};
+
+function readingPositions(category, topic, timeframe, count) {
+  if (category === 'fortune') {
+    const [, , recommended, positions] = fortunes[topic];
+    return count === recommended ? positions : alternateFortune[count];
+  }
+  const theme = topics[topic][1];
+  if (timeframe === 'overview' && count > 1) {
+    return alternateFortune[count].map(position => theme ? theme + ' · ' + position : position);
+  }
+  if (!theme) return spreads[count].positions;
+  return themedPositions[count].map(position => theme + ' · ' + position);
+}
+
+function exceedsTimeframe(question, now = new Date()) {
+  const limitYear = now.getFullYear() + 2;
+  const numberWords = { three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+  const durations = question.matchAll(/\b(\d+(?:\.\d+)?|three|four|five|six|seven|eight|nine|ten)\s*[- ]?\s*(years?|months?|weeks?|decades?)\b/gi);
+  for (const [, quantity, unit] of durations) {
+    const amount = Number(quantity) || numberWords[quantity.toLowerCase()];
+    const months = unit.toLowerCase().startsWith('decade') ? amount * 120
+      : unit.toLowerCase().startsWith('year') ? amount * 12
+      : unit.toLowerCase().startsWith('week') ? amount * 7 / 30.44 : amount;
+    if (months > 24) return true;
+  }
+  return [...question.matchAll(/\b(?:in|by|until)\s+(20\d{2})\b/gi)].some(([, year]) => Number(year) > limitYear);
+}
+const SUPPORTED_LANGUAGES = [
+  { code: 'en', label: 'English', htmlLang: 'en' },
+  { code: 'zh-CN', label: '简体中文', htmlLang: 'zh-CN' },
+  { code: 'zh-TW', label: '繁體中文', htmlLang: 'zh-TW' },
+  { code: 'ja', label: '日本語', htmlLang: 'ja' },
+  { code: 'ko', label: '한국어', htmlLang: 'ko' },
+  { code: 'es', label: 'Español', htmlLang: 'es' },
+  { code: 'pt-BR', label: 'Português (Brasil)', htmlLang: 'pt-BR' },
+  { code: 'id', label: 'Bahasa Indonesia', htmlLang: 'id' }
+];
+
+const UI_COPY = {
+  en: {
+    brandSub: '18+ · Tarot Reflection',
+    heroTitle: 'Pause, draw a card, and see what surfaces.',
+    heroSub: 'Choose a card and make space for a fresh perspective. Free and private.',
+    categoryLabel: 'Reading Topic',
+    categorySpecific: 'Specific Questions',
+    categoryFortune: 'Fortune Readings',
+    timeframeLabel: 'Reading Timeframe',
+    timeframeHelp: 'Our tarot readings focus on the present and near future, generally within 12 months. Broader reflections may extend up to 24 months. Tarot explores possibilities rather than fixed or guaranteed outcomes.',
+    spreadLabel: 'Spread',
+    questionLabel: 'Your Question (Optional)',
+    questionPlaceholder: 'What deserves my attention right now?',
+    followQuestionLang: 'Respond in the language of my question',
+    btnStartDraw: 'Begin Reading',
+    btnPick: 'Pick a Card',
+    btnDaily: 'Daily Tarot',
+    btnShuffle: 'Shuffle cards',
+    btnBackHome: 'Back to Home',
+    btnNewReading: 'New Reading',
+    btnShare: 'Share Reading',
+    upright: 'Upright',
+    reversed: 'Reversed',
+    overallTitle: 'Overall Interpretation',
+    adviceTitle: 'Practical Reflection',
+    loadingInterpretation: 'Weaving your reading...',
+    demoNotice: 'Demo Mode · Showing local deck reflection (live AI unavailable).',
+    regionBlockedNotice: 'Personalized AI readings are not available in your region. Showing local deck guidance.',
+    privacyNotice: 'For reflection and entertainment. Your questions are not sold or used for ad targeting.',
+    generatedInLang: 'Generated in'
+  },
+  'zh-CN': {
+    brandSub: '18+ · 塔罗自我觉察',
+    heroTitle: '静下心来，抽一张牌，看见此刻的答案。',
+    heroSub: '选择你的牌阵，为自己留出一段清醒对话的空间。免费且私密。',
+    categoryLabel: '占卜主题',
+    categorySpecific: '具体问题',
+    categoryFortune: '运势指引',
+    timeframeLabel: '时间范围',
+    timeframeHelp: '塔罗解读聚焦当下与未来 12 个月内的可能走向，宏观视角可延伸至 24 个月。塔罗呈现的是趋势与启发，而非注定不变的结果。',
+    spreadLabel: '选择牌阵',
+    questionLabel: '你的问题（选填）',
+    questionPlaceholder: '此刻最值得我关注的是什么？',
+    followQuestionLang: '跟随提问语言生成解读',
+    btnStartDraw: '开始占卜',
+    btnPick: '随手抽一张',
+    btnDaily: '每日指引',
+    btnShuffle: '重新洗牌',
+    btnBackHome: '返回首页',
+    btnNewReading: '开启新占卜',
+    btnShare: '分享牌面',
+    upright: '正位',
+    reversed: '逆位',
+    overallTitle: '整体综合解读',
+    adviceTitle: '行动与觉察建议',
+    loadingInterpretation: '正在为你梳理牌面脉络…',
+    demoNotice: '演示模式 · 当前展示本地牌库基础释义（未连接实时 AI）。',
+    regionBlockedNotice: '当前所在地区暂不支持实时 AI 个性化解读，已为你展示本地牌库指引。',
+    privacyNotice: '仅供自我觉察与娱乐参考。你的提问不会被出售或用于广告追踪。',
+    generatedInLang: '解读语言：'
+  },
+  'zh-TW': {
+    brandSub: '18+ · 塔羅自我覺察',
+    heroTitle: '靜下心來，抽一張牌，看見此刻的回應。',
+    heroSub: '選擇你的牌陣，為自己留出一段清醒對話的空間。免費且私密。',
+    categoryLabel: '占卜主題',
+    categorySpecific: '具體問題',
+    categoryFortune: '運勢指引',
+    timeframeLabel: '時間範圍',
+    timeframeHelp: '塔羅解讀聚焦當下與未來 12 個月內的可能走向，宏觀視角可延伸至 24 個月。塔羅呈現的是趨勢與啟發，而非註定不變的結果。',
+    spreadLabel: '選擇牌陣',
+    questionLabel: '你的問題（選填）',
+    questionPlaceholder: '此刻最值得我關注的是什麼？',
+    followQuestionLang: '跟隨提問語言生成解讀',
+    btnStartDraw: '開始占卜',
+    btnPick: '隨手抽一張',
+    btnDaily: '每日指引',
+    btnShuffle: '重新洗牌',
+    btnBackHome: '返回首頁',
+    btnNewReading: '開啟新占卜',
+    btnShare: '分享牌面',
+    upright: '正位',
+    reversed: '逆位',
+    overallTitle: '整體綜合解讀',
+    adviceTitle: '行動與覺察建議',
+    loadingInterpretation: '正在為你梳理牌面脈絡…',
+    demoNotice: '展示模式 · 目前顯示本地牌庫基礎釋義（未連接即時 AI）。',
+    regionBlockedNotice: '目前所在地區暫不支援即時 AI 個人化解讀，已為你顯示本地牌庫指引。',
+    privacyNotice: '僅供自我覺察與娛樂參考。你的提問不會被出售或用於廣告追蹤。',
+    generatedInLang: '解讀語言：'
+  },
+  ja: {
+    brandSub: '18+ · タロット内省',
+    heroTitle: 'ひと息ついて、カードを一枚。いま浮かび上がるものを見つめましょう。',
+    heroSub: 'スプレッドを選んで、新しい視点と出会う静かな時間を。無料・プライバシー保護。',
+    categoryLabel: 'リーディングのテーマ',
+    categorySpecific: '具体的な質問',
+    categoryFortune: '運勢リーディング',
+    timeframeLabel: '対象期間',
+    timeframeHelp: 'タロットは現在から12ヶ月以内の近未来（長期視点では最大24ヶ月）に焦点を当てます。固定された未来ではなく、可能性を映し出します。',
+    spreadLabel: 'スプレッド',
+    questionLabel: '質問（任意）',
+    questionPlaceholder: 'いま私が最も意識すべきことは何ですか？',
+    followQuestionLang: '質問の言語に合わせて解説を生成する',
+    btnStartDraw: 'リーディングを始める',
+    btnPick: '1枚引く',
+    btnDaily: '今日のタロット',
+    btnShuffle: 'シャッフルする',
+    btnBackHome: 'ホームに戻る',
+    btnNewReading: '新しいリーディング',
+    btnShare: '結果をシェア',
+    upright: '正位置',
+    reversed: '逆位置',
+    overallTitle: '総合リーディング',
+    adviceTitle: '実践的なヒント',
+    loadingInterpretation: 'カードのつながりを読み解いています…',
+    demoNotice: 'デモモード · ローカルのデッキ解説を表示しています（ライブAI未接続）。',
+    regionBlockedNotice: 'お住まいの地域ではパーソナライズAI解説をご利用いただけません。ローカルガイドを表示しています。',
+    privacyNotice: '内省とエンターテインメントを目的としています。質問内容が広告や第三者に提供されることはありません。',
+    generatedInLang: '生成言語：'
+  },
+  ko: {
+    brandSub: '18+ · 타로 성찰',
+    heroTitle: '잠시 멈추고 카드를 한 장 뽑아, 지금 떠오르는 의미를 마주해 보세요.',
+    heroSub: '스프레드를 선택하고 새로운 시선을 위한 고요한 시간을 가져보세요. 무료이며 비공개입니다.',
+    categoryLabel: '리딩 주제',
+    categorySpecific: '구체적인 질문',
+    categoryFortune: '운세 리딩',
+    timeframeLabel: '기간 설정',
+    timeframeHelp: '타로는 현재와 향후 12개월 이내의 흐름(장기적 관점은 최대 24개월)에 집중합니다. 정해진 미래가 아닌 가능성을 탐색합니다.',
+    spreadLabel: '스프레드',
+    questionLabel: '질문 (선택 사항)',
+    questionPlaceholder: '지금 나에게 가장 필요한 시선은 무엇일까요?',
+    followQuestionLang: '질문한 언어로 해석 받기',
+    btnStartDraw: '리딩 시작하기',
+    btnPick: '카드 한 장 뽑기',
+    btnDaily: '오늘의 타로',
+    btnShuffle: '카드 섞기',
+    btnBackHome: '홈으로',
+    btnNewReading: '새 리딩',
+    btnShare: '결과 공유',
+    upright: '정방향',
+    reversed: '역방향',
+    overallTitle: '종합 해석',
+    adviceTitle: '실천적 성찰',
+    loadingInterpretation: '카드의 흐름을 읽어내고 있습니다…',
+    demoNotice: '데모 모드 · 로컬 덱 기본 해석을 표시합니다 (실시간 AI 미연결).',
+    regionBlockedNotice: '현재 지역에서는 맞춤형 AI 해석이 지원되지 않아 로컬 덱 가이드를 표시합니다.',
+    privacyNotice: '자기 성찰과 엔터테인먼트 목적입니다. 질문 내용은 판매되거나 광고에 사용되지 않습니다.',
+    generatedInLang: '해석 언어: '
+  },
+  es: {
+    brandSub: '18+ · Reflexión con Tarot',
+    heroTitle: 'Haz una pausa, elige una carta y observa lo que emerge.',
+    heroSub: 'Elige tu tirada y abre espacio para una nueva perspectiva. Gratis y privado.',
+    categoryLabel: 'Tema de lectura',
+    categorySpecific: 'Preguntas específicas',
+    categoryFortune: 'Lecturas de tendencia',
+    timeframeLabel: 'Horizonte temporal',
+    timeframeHelp: 'Nuestras lecturas se centran en el presente y los próximos 12 meses (hasta 24 meses en visión amplia). El tarot explora posibilidades, no destinos fijos.',
+    spreadLabel: 'Tirada',
+    questionLabel: 'Tu pregunta (opcional)',
+    questionPlaceholder: '¿Qué merece mi atención en este momento?',
+    followQuestionLang: 'Responder en el idioma de mi pregunta',
+    btnStartDraw: 'Comenzar lectura',
+    btnPick: 'Elegir una carta',
+    btnDaily: 'Tarot diario',
+    btnShuffle: 'Barajar cartas',
+    btnBackHome: 'Volver al inicio',
+    btnNewReading: 'Nueva lectura',
+    btnShare: 'Compartir lectura',
+    upright: 'Al derecho',
+    reversed: 'Invertida',
+    overallTitle: 'Interpretación general',
+    adviceTitle: 'Reflexión práctica',
+    loadingInterpretation: 'Tejiendo tu lectura…',
+    demoNotice: 'Modo demo · Mostrando interpretación local de la baraja (IA en vivo no disponible).',
+    regionBlockedNotice: 'La lectura personalizada con IA no está disponible en tu región. Mostrando guía local.',
+    privacyNotice: 'Para reflexión y entretenimiento. Tus preguntas no se venden ni se usan para publicidad.',
+    generatedInLang: 'Generado en: '
+  },
+  'pt-BR': {
+    brandSub: '18+ · Reflexão com Tarô',
+    heroTitle: 'Faça uma pausa, tire uma carta e observe o que vem à tona.',
+    heroSub: 'Escolha sua tiragem e abra espaço para uma nova perspectiva. Gratuito e privado.',
+    categoryLabel: 'Tema da leitura',
+    categorySpecific: 'Perguntas específicas',
+    categoryFortune: 'Leituras de tendência',
+    timeframeLabel: 'Período',
+    timeframeHelp: 'Nossas leituras focam no presente e nos próximos 12 meses (até 24 meses em visão ampla). O tarô explora possibilidades, não resultados fixos.',
+    spreadLabel: 'Tiragem',
+    questionLabel: 'Sua pergunta (opcional)',
+    questionPlaceholder: 'O que merece minha atenção agora?',
+    followQuestionLang: 'Responder no idioma da minha pergunta',
+    btnStartDraw: 'Iniciar leitura',
+    btnPick: 'Escolher uma carta',
+    btnDaily: 'Tarô diário',
+    btnShuffle: 'Embaralhar cartas',
+    btnBackHome: 'Voltar ao início',
+    btnNewReading: 'Nova leitura',
+    btnShare: 'Compartilhar leitura',
+    upright: 'Normal',
+    reversed: 'Invertida',
+    overallTitle: 'Interpretação geral',
+    adviceTitle: 'Reflexão prática',
+    loadingInterpretation: 'Conectando sua leitura…',
+    demoNotice: 'Modo demo · Exibindo interpretação local do baralho (IA ao vivo indisponível).',
+    regionBlockedNotice: 'A leitura personalizada por IA não está disponível na sua região. Exibindo guia local.',
+    privacyNotice: 'Para reflexão e entretenimento. Suas perguntas não são vendidas nem usadas para anúncios.',
+    generatedInLang: 'Gerado em: '
+  },
+  id: {
+    brandSub: '18+ · Refleksi Tarot',
+    heroTitle: 'Berhenti sejenak, tarik satu kartu, dan lihat apa yang muncul.',
+    heroSub: 'Pilih tebaran kartu dan beri ruang untuk sudut pandang baru. Gratis dan privat.',
+    categoryLabel: 'Topik Pembacaan',
+    categorySpecific: 'Pertanyaan Spesifik',
+    categoryFortune: 'Pembacaan Keberuntungan',
+    timeframeLabel: 'Rentang Waktu',
+    timeframeHelp: 'Pembacaan tarot kami berfokus pada masa kini hingga 12 bulan ke depan (maksimal 24 bulan untuk gambaran luas). Tarot mengeksplorasi kemungkinan, bukan kepastian mutlak.',
+    spreadLabel: 'Tebaran Kartu',
+    questionLabel: 'Pertanyaan Anda (Opsional)',
+    questionPlaceholder: 'Apa yang paling perlu saya perhatikan saat ini?',
+    followQuestionLang: 'Jawab sesuai bahasa pertanyaan saya',
+    btnStartDraw: 'Mulai Membaca',
+    btnPick: 'Pilih Satu Kartu',
+    btnDaily: 'Tarot Harian',
+    btnShuffle: 'Kocok Kartu',
+    btnBackHome: 'Kembali ke Beranda',
+    btnNewReading: 'Pembacaan Baru',
+    btnShare: 'Bagikan Hasil',
+    upright: 'Tegak',
+    reversed: 'Terbalik',
+    overallTitle: 'Interpretasi Keseluruhan',
+    adviceTitle: 'Refleksi Praktis',
+    loadingInterpretation: 'Merangkai makna kartu Anda…',
+    demoNotice: 'Mode Demo · Menampilkan interpretasi lokal dek (AI langsung tidak tersedia).',
+    regionBlockedNotice: 'Pembacaan AI personal tidak tersedia di wilayah Anda. Menampilkan panduan dek lokal.',
+    privacyNotice: 'Untuk refleksi dan hiburan. Pertanyaan Anda tidak dijual atau digunakan untuk iklan.',
+    generatedInLang: 'Dibuat dalam bahasa: '
+  }
+};
+
+function buildLanguageDirective(outputLanguage = 'en', followQuestionLanguage = false) {
+  const langMap = {
+    en: 'English',
+    'zh-CN': 'Simplified Chinese (简体中文)',
+    'zh-TW': 'Traditional Chinese (繁體中文)',
+    ja: 'Japanese (日本語)',
+    ko: 'Korean (한국어)',
+    es: 'Spanish (Español)',
+    'pt-BR': 'Brazilian Portuguese (Português do Brasil)',
+    id: 'Indonesian (Bahasa Indonesia)'
+  };
+  const target = langMap[outputLanguage] || 'English';
+  if (followQuestionLanguage) {
+    return `Detect the primary language of the user's question (even if mixed-language) and write the entire reading naturally in that language. If no question is provided or the language is ambiguous, write in ${target}. Avoid stiff literal translation; use poetic, grounded, culturally natural tarot phrasing.`;
+  }
+  return `Write the entire reading naturally in ${target}, regardless of what language the user's question is written in. Understand mixed-language questions accurately, and respond in poetic, grounded, culturally natural ${target} without stiff literal translation.`;
+}
+const { EXTRA_SHORT, DECK_NAMES, DAILY_MEANINGS } = (() => {
+const MINOR_SUITS = {
+  'zh-CN': { wands: '权杖', cups: '圣杯', swords: '宝剑', pentacles: '星币' },
+  'zh-TW': { wands: '權杖', cups: '聖杯', swords: '寶劍', pentacles: '星幣' },
+  ja: { wands: 'ワンド', cups: 'カップ', swords: 'ソード', pentacles: 'ペンタクル' },
+  ko: { wands: '완드', cups: '컵', swords: '소드', pentacles: '펜타클' },
+  es: { wands: 'Bastos', cups: 'Copas', swords: 'Espadas', pentacles: 'Oros' },
+  'pt-BR': { wands: 'Paus', cups: 'Copas', swords: 'Espadas', pentacles: 'Ouros' },
+  id: { wands: 'Tongkat', cups: 'Cawan', swords: 'Pedang', pentacles: 'Koin' }
+};
+
+const MINOR_RANKS = {
+  'zh-CN': ['王牌', '二', '三', '四', '五', '六', '七', '八', '九', '十', '侍从', '骑士', '王后', '国王'],
+  'zh-TW': ['王牌', '二', '三', '四', '五', '六', '七', '八', '九', '十', '侍從', '騎士', '王後', '國王'],
+  ja: ['エース', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'ペイジ', 'ナイト', 'クイーン', 'キング'],
+  ko: ['에이스', '2', '3', '4', '5', '6', '7', '8', '9', '10', '페이지', '나이트', '퀸', '킹'],
+  es: ['As', 'Dos', 'Tres', 'Cuatro', 'Cinco', 'Seis', 'Siete', 'Ocho', 'Nueve', 'Diez', 'Sota', 'Caballero', 'Reina', 'Rey'],
+  'pt-BR': ['Ás', 'Dois', 'Três', 'Quatro', 'Cinco', 'Seis', 'Sete', 'Oito', 'Nove', 'Dez', 'Valete', 'Cavaleiro', 'Rainha', 'Rei'],
+  id: ['As', 'Dua', 'Tiga', 'Empat', 'Lima', 'Enam', 'Tujuh', 'Delapan', 'Sembilan', 'Sepuluh', 'Page', 'Ksatria', 'Ratu', 'Raja']
+};
+
+const SLUGS = ['ace', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'page', 'knight', 'queen', 'king'];
+
+const MAJOR_NAMES = {
+  'zh-CN': {
+    'major-00-the-fool': '愚者',
+    'major-01-the-magician': '魔术师',
+    'major-02-the-high-priestess': '女祭司',
+    'major-03-the-empress': '皇后',
+    'major-04-the-emperor': '皇帝',
+    'major-05-the-hierophant': '教皇',
+    'major-06-the-lovers': '恋人',
+    'major-07-the-chariot': '战车',
+    'major-08-strength': '力量',
+    'major-09-the-hermit': '隐士',
+    'major-10-wheel-of-fortune': '命运之轮',
+    'major-11-justice': '正义',
+    'major-12-the-hanged-man': '倒吊人',
+    'major-13-death': '死神',
+    'major-14-temperance': '节制',
+    'major-15-the-devil': '恶魔',
+    'major-16-the-tower': '高塔',
+    'major-17-the-star': '星星',
+    'major-18-the-moon': '月亮',
+    'major-19-the-sun': '太阳',
+    'major-20-judgement': '审判',
+    'major-21-the-world': '世界'
+  },
+  'zh-TW': {
+    'major-00-the-fool': '愚者',
+    'major-01-the-magician': '魔術師',
+    'major-02-the-high-priestess': '女祭司',
+    'major-03-the-empress': '皇后',
+    'major-04-the-emperor': '皇帝',
+    'major-05-the-hierophant': '教皇',
+    'major-06-the-lovers': '戀人',
+    'major-07-the-chariot': '戰車',
+    'major-08-strength': '力量',
+    'major-09-the-hermit': '隱士',
+    'major-10-wheel-of-fortune': '命運之輪',
+    'major-11-justice': '正義',
+    'major-12-the-hanged-man': '倒吊人',
+    'major-13-death': '死神',
+    'major-14-temperance': '節制',
+    'major-15-the-devil': '惡魔',
+    'major-16-the-tower': '高塔',
+    'major-17-the-star': '星星',
+    'major-18-the-moon': '月亮',
+    'major-19-the-sun': '太陽',
+    'major-20-judgement': '審判',
+    'major-21-the-world': '世界'
+  },
+  ja: {
+    'major-00-the-fool': '愚者',
+    'major-01-the-magician': '魔術師',
+    'major-02-the-high-priestess': '女教皇',
+    'major-03-the-empress': '女帝',
+    'major-04-the-emperor': '皇帝',
+    'major-05-the-hierophant': '法王',
+    'major-06-the-lovers': '恋人',
+    'major-07-the-chariot': '戦車',
+    'major-08-strength': '力',
+    'major-09-the-hermit': '隠者',
+    'major-10-wheel-of-fortune': '運命の輪',
+    'major-11-justice': '正義',
+    'major-12-the-hanged-man': '吊された男',
+    'major-13-death': '死神',
+    'major-14-temperance': '節制',
+    'major-15-the-devil': '悪魔',
+    'major-16-the-tower': '塔',
+    'major-17-the-star': '星',
+    'major-18-the-moon': '月',
+    'major-19-the-sun': '太陽',
+    'major-20-judgement': '審判',
+    'major-21-the-world': '世界'
+  },
+  ko: {
+    'major-00-the-fool': '바보',
+    'major-01-the-magician': '마법사',
+    'major-02-the-high-priestess': '여사제',
+    'major-03-the-empress': '여황제',
+    'major-04-the-emperor': '황제',
+    'major-05-the-hierophant': '교황',
+    'major-06-the-lovers': '연인',
+    'major-07-the-chariot': '전차',
+    'major-08-strength': '힘',
+    'major-09-the-hermit': '은둔자',
+    'major-10-wheel-of-fortune': '운명의 수레바퀴',
+    'major-11-justice': '정의',
+    'major-12-the-hanged-man': '매달린 사람',
+    'major-13-death': '죽음',
+    'major-14-temperance': '절제',
+    'major-15-the-devil': '악마',
+    'major-16-the-tower': '탑',
+    'major-17-the-star': '별',
+    'major-18-the-moon': '달',
+    'major-19-the-sun': '태양',
+    'major-20-judgement': '심판',
+    'major-21-the-world': '세계'
+  },
+  es: {
+    'major-00-the-fool': 'El Loco',
+    'major-01-the-magician': 'El Mago',
+    'major-02-the-high-priestess': 'La Suma Sacerdotisa',
+    'major-03-the-empress': 'La Emperatriz',
+    'major-04-the-emperor': 'El Emperador',
+    'major-05-the-hierophant': 'El Sumo Sacerdote',
+    'major-06-the-lovers': 'Los Enamorados',
+    'major-07-the-chariot': 'El Carro',
+    'major-08-strength': 'La Fuerza',
+    'major-09-the-hermit': 'El Ermitaño',
+    'major-10-wheel-of-fortune': 'La Rueda de la Fortuna',
+    'major-11-justice': 'La Justicia',
+    'major-12-the-hanged-man': 'El Colgado',
+    'major-13-death': 'La Muerte',
+    'major-14-temperance': 'La Templanza',
+    'major-15-the-devil': 'El Diablo',
+    'major-16-the-tower': 'La Torre',
+    'major-17-the-star': 'La Estrella',
+    'major-18-the-moon': 'La Luna',
+    'major-19-the-sun': 'El Sol',
+    'major-20-judgement': 'El Juicio',
+    'major-21-the-world': 'El Mundo'
+  },
+  'pt-BR': {
+    'major-00-the-fool': 'O Louco',
+    'major-01-the-magician': 'O Mago',
+    'major-02-the-high-priestess': 'A Sacerdotisa',
+    'major-03-the-empress': 'A Imperatriz',
+    'major-04-the-emperor': 'O Imperador',
+    'major-05-the-hierophant': 'O Hierofante',
+    'major-06-the-lovers': 'Os Enamorados',
+    'major-07-the-chariot': 'O Carro',
+    'major-08-strength': 'A Força',
+    'major-09-the-hermit': 'O Eremita',
+    'major-10-wheel-of-fortune': 'A Roda da Fortuna',
+    'major-11-justice': 'A Justiça',
+    'major-12-the-hanged-man': 'O Enforcado',
+    'major-13-death': 'A Morte',
+    'major-14-temperance': 'A Temperança',
+    'major-15-the-devil': 'O Diabo',
+    'major-16-the-tower': 'A Torre',
+    'major-17-the-star': 'A Estrela',
+    'major-18-the-moon': 'A Lua',
+    'major-19-the-sun': 'O Sol',
+    'major-20-judgement': 'O Julgamento',
+    'major-21-the-world': 'O Mundo'
+  },
+  id: {
+    'major-00-the-fool': 'Si Bodoh',
+    'major-01-the-magician': 'Sang Pesulap',
+    'major-02-the-high-priestess': 'Pendeta Wanita',
+    'major-03-the-empress': 'Sang Permaisuri',
+    'major-04-the-emperor': 'Sang Kaisar',
+    'major-05-the-hierophant': 'Sang Hierofant',
+    'major-06-the-lovers': 'Sang Kekasih',
+    'major-07-the-chariot': 'Kereta Perang',
+    'major-08-strength': 'Kekuatan',
+    'major-09-the-hermit': 'Sang Pertapa',
+    'major-10-wheel-of-fortune': 'Roda Keberuntungan',
+    'major-11-justice': 'Keadilan',
+    'major-12-the-hanged-man': 'Orang yang Digantung',
+    'major-13-death': 'Kematian',
+    'major-14-temperance': 'Kesederhanaan',
+    'major-15-the-devil': 'Iblis',
+    'major-16-the-tower': 'Menara',
+    'major-17-the-star': 'Bintang',
+    'major-18-the-moon': 'Bulan',
+    'major-19-the-sun': 'Matahari',
+    'major-20-judgement': 'Penghakiman',
+    'major-21-the-world': 'Dunia'
+  }
+};
+
+function buildDeckNames(locale) {
+  const names = { ...MAJOR_NAMES[locale] };
+  const suits = MINOR_SUITS[locale];
+  const ranks = MINOR_RANKS[locale];
+  for (const [suit, suitLabel] of Object.entries(suits)) {
+    ranks.forEach((rankLabel, idx) => {
+      const id = `${suit}-${String(idx + 1).padStart(2, '0')}-${SLUGS[idx]}`;
+      if (locale === 'zh-CN' || locale === 'zh-TW') {
+        names[id] = `${suitLabel}${rankLabel}`;
+      } else if (locale === 'ja') {
+        names[id] = `${suitLabel}の${rankLabel}`;
+      } else if (locale === 'ko') {
+        names[id] = `${suitLabel} ${rankLabel}`;
+      } else if (locale === 'es') {
+        names[id] = `${rankLabel} de ${suitLabel}`;
+      } else if (locale === 'pt-BR') {
+        names[id] = `${rankLabel} de ${suitLabel}`;
+      } else {
+        names[id] = `${rankLabel} ${suitLabel}`;
+      }
+    });
+  }
+  return names;
+}
+
+const DECK_NAMES = {
+  'zh-CN': buildDeckNames('zh-CN'),
+  'zh-TW': buildDeckNames('zh-TW'),
+  ja: buildDeckNames('ja'),
+  ko: buildDeckNames('ko'),
+  es: buildDeckNames('es'),
+  'pt-BR': buildDeckNames('pt-BR'),
+  id: buildDeckNames('id')
+};
+
+const MEANING_KEYWORDS = {
+  'zh-CN': {
+    'major-00-the-fool': ['新的开始，保持好奇', '冲动行事，犹豫不决'],
+    'major-01-the-magician': ['主动出击，善用资源', '分散精力，刻意操控'],
+    'major-02-the-high-priestess': ['倾听直觉，洞察静默', '信息不足，自我怀疑'],
+    'major-03-the-empress': ['滋养成长，丰盛创造', '过度付出，忽略自身'],
+    'major-04-the-emperor': ['建立秩序，清晰边界', '固执僵化，过度控制'],
+    'major-05-the-hierophant': ['借鉴传统，寻求指引', '盲从旧规，自我质疑'],
+    'major-06-the-lovers': ['真诚契合，价值选择', '分歧显现，立场摇摆'],
+    'major-07-the-chariot': ['坚定方向，果断推进', '方向偏移，用力过猛'],
+    'major-08-strength': ['温柔勇气，耐心克制', '情绪起伏，缺乏自信'],
+    'major-09-the-hermit': ['独处沉淀，向内探寻', '封闭退缩，脱离支持'],
+    'major-10-wheel-of-fortune': ['顺应变化，把握周期', '抗拒转变，重复受阻'],
+    'major-11-justice': ['客观权衡，承担责任', '有失偏颇，逃避现实'],
+    'major-12-the-hanged-man': ['暂停脚步，换位思考', '拖延停滞，不愿放手'],
+    'major-13-death': ['告别旧局，迎接新生', '执着过往，停滞不前'],
+    'major-14-temperance': ['调和平衡，循序渐进', '失去节制，急躁摩擦'],
+    'major-15-the-devil': ['觉察执念，直面诱惑', '松绑束缚，重获清醒'],
+    'major-16-the-tower': ['打破幻想，直面真相', '回避危机，根基动摇'],
+    'major-17-the-star': ['重燃希望，身心修复', '信心受挫，心生疑虑'],
+    'major-18-the-moon': ['接纳未知，留意潜意识', '迷雾渐散，直面恐惧'],
+    'major-19-the-sun': ['明朗喜悦，充满活力', '光芒受阻，过度自信'],
+    'major-20-judgement': ['清醒复盘，重新出发', '自我苛责，犹豫不前'],
+    'major-21-the-world': ['圆满收官，整合经验', '尚有收尾，延迟完成']
+  },
+  'zh-TW': {
+    'major-00-the-fool': ['新的開始，保持好奇', '衝動行事，猶豫不決'],
+    'major-01-the-magician': ['主動出擊，善用資源', '分散精力，刻意操控'],
+    'major-02-the-high-priestess': ['傾聽直覺，洞察靜默', '資訊不足，自我懷疑'],
+    'major-03-the-empress': ['滋養成長，豐盛創造', '過度付出，忽略自身'],
+    'major-04-the-emperor': ['建立秩序，清晰邊界', '固執僵化，過度控制'],
+    'major-05-the-hierophant': ['借鑑傳統，尋求指引', '盲從舊規，自我質疑'],
+    'major-06-the-lovers': ['真誠契合，價值選擇', '分歧顯現，立場搖擺'],
+    'major-07-the-chariot': ['堅定方向，果斷推進', '方向偏移，用力過猛'],
+    'major-08-strength': ['溫柔勇氣，耐心克制', '情緒起伏，缺乏自信'],
+    'major-09-the-hermit': ['獨處沉澱，向內探尋', '封閉退縮，脫離支持'],
+    'major-10-wheel-of-fortune': ['順應變化，把握週期', '抗拒轉變，重複受阻'],
+    'major-11-justice': ['客觀權衡，承擔責任', '有失偏頗，逃避現實'],
+    'major-12-the-hanged-man': ['暫停腳步，換位思考', '拖延停滯，不願放手'],
+    'major-13-death': ['告別舊局，迎接新生', '執著過往，停滯不前'],
+    'major-14-temperance': ['調和平衡，循序漸進', '失去節制，急躁摩擦'],
+    'major-15-the-devil': ['覺察執念，直面誘惑', '鬆綁束縛，重獲清醒'],
+    'major-16-the-tower': ['打破幻想，直面真相', '迴避危機，根基動搖'],
+    'major-17-the-star': ['重燃希望，身心修復', '信心受挫，心生疑慮'],
+    'major-18-the-moon': ['接納未知，留意潛意識', '迷霧漸散，直面恐懼'],
+    'major-19-the-sun': ['明朗喜悅，充滿活力', '光芒受阻，過度自信'],
+    'major-20-judgement': ['清醒複盤，重新出發', '自我苛責，猶豫不前'],
+    'major-21-the-world': ['圓滿收官，整合經驗', '尚有收尾，延遲完成']
+  },
+  ja: {
+    'major-00-the-fool': ['新たな始まり、好奇心', '無謀な行動、ためらい'],
+    'major-01-the-magician': ['主導権、創意工夫', '集中力の散漫、操作'],
+    'major-02-the-high-priestess': ['直感、静かな洞察', '情報不足、自己不信'],
+    'major-03-the-empress': ['育み、豊かさ', '過保護、自己犠牲'],
+    'major-04-the-emperor': ['秩序、確かな境界', '頑固さ、過剰な統制'],
+    'major-05-the-hierophant': ['伝統、良き助言', '形式主義、疑問'],
+    'major-06-the-lovers': ['調和、価値観の選択', '不一致、迷い'],
+    'major-07-the-chariot': ['明確な目標、前進', '空回り、強引さ'],
+    'major-08-strength': ['穏やかな勇気、忍耐', '不安、衝動的な反応'],
+    'major-09-the-hermit': ['内省、静かな時間', '孤立、引きこもり'],
+    'major-10-wheel-of-fortune': ['変化、巡る好機', '抵抗、停滞'],
+    'major-11-justice': ['公平さ、責任ある判断', '偏見、現実逃避'],
+    'major-12-the-hanged-man': ['小休止、視点の転換', '先延ばし、執着'],
+    'major-13-death': ['区切り、新たな再生', '未練、変化への恐れ'],
+    'major-14-temperance': ['調和、穏やかな節度', '過剰、焦り'],
+    'major-15-the-devil': ['執着への気づき、誘惑', '解放、自覚'],
+    'major-16-the-tower': ['衝撃、真実の露呈', '問題の先送り、不安定'],
+    'major-17-the-star': ['希望、静かな回復', '落胆、迷い'],
+    'major-18-the-moon': ['不確実性、想像力', '霧の晴れ、不安との向き合い'],
+    'major-19-the-sun': ['喜び、明晰さ', '控えめな喜び、過信'],
+    'major-20-judgement': ['振り返り、新たな決断', '自己批判、ためらい'],
+    'major-21-the-world': ['完成、統合', '未完の課題、遅れ']
+  },
+  ko: {
+    'major-00-the-fool': ['새로운 시작, 호기심', '무모함, 망설임'],
+    'major-01-the-magician': ['주도권, 자원 활용', '산만함, 조종'],
+    'major-02-the-high-priestess': ['직관, 고요한 통찰', '정보 부족, 자기 의심'],
+    'major-03-the-empress': ['돌봄, 풍요로움', '방치, 의존'],
+    'major-04-the-emperor': ['질서, 분명한 경계', '경직됨, 과도한 통제'],
+    'major-05-the-hierophant': ['전통, 멘토의 조언', '순응, 의문'],
+    'major-06-the-lovers': ['조화, 가치 있는 선택', '갈등, 어긋남'],
+    'major-07-the-chariot': ['분명한 방향, 결단', '표류, 과잉 통제'],
+    'major-08-strength': ['용기, 인내심', '불안감, 예민함'],
+    'major-09-the-hermit': ['고독, 깊은 성찰', '고립, 위축'],
+    'major-10-wheel-of-fortune': ['변화, 순환의 흐름', '저항, 난관'],
+    'major-11-justice': ['공정함, 책임감', '편견, 회피'],
+    'major-12-the-hanged-man': ['잠시 멈춤, 새로운 시각', '지연, 저항'],
+    'major-13-death': ['끝맺음, 전환기', '집착, 정체'],
+    'major-14-temperance': ['균형, 절제', '과잉, 마찰'],
+    'major-15-the-devil': ['집착 자각, 유혹', '해방, 자각'],
+    'major-16-the-tower': ['급변, 진실의 드러남', '회피, 불안정'],
+    'major-17-the-star': ['희망, 회복', '낙담, 의심'],
+    'major-18-the-moon': ['불확실성, 상상력', '명료함, 두려움 직면'],
+    'major-19-the-sun': ['기쁨, 명쾌함', '가려진 기쁨, 자만'],
+    'major-20-judgement': ['성찰, 새로운 선택', '자기 비판, 주저함'],
+    'major-21-the-world': ['완성, 통합', '미완의 일, 지연']
+  },
+  es: {
+    'major-00-the-fool': ['Nuevos comienzos, curiosidad', 'Imprudencia, duda'],
+    'major-01-the-magician': ['Iniciativa, ingenio', 'Manipulación, dispersión'],
+    'major-02-the-high-priestess': ['Intuición, misterio', 'Secretismo, duda interna'],
+    'major-03-the-empress': ['Cuidado, abundancia', 'Descuido, dependencia'],
+    'major-04-the-emperor': ['Estructura, autoridad', 'Rigidez, control excesivo'],
+    'major-05-the-hierophant': ['Tradición, mentoría', 'Conformismo, cuestionamiento'],
+    'major-06-the-lovers': ['Unión, valores claros', 'Discordia, desalineación'],
+    'major-07-the-chariot': ['Dirección, determinación', 'Deriva, exceso de control'],
+    'major-08-strength': ['Coraje, paciencia', 'Inseguridad, reactividad'],
+    'major-09-the-hermit': ['Soledad, reflexión', 'Aislamiento, retiro'],
+    'major-10-wheel-of-fortune': ['Cambio, ciclos', 'Resistencia, contratiempos'],
+    'major-11-justice': ['Equidad, responsabilidad', 'Sesgo, evasión'],
+    'major-12-the-hanged-man': ['Pausa, nueva perspectiva', 'Estancamiento, resistencia'],
+    'major-13-death': ['Cierres, transición', 'Apego, estancamiento'],
+    'major-14-temperance': ['Equilibrio, moderación', 'Exceso, fricción'],
+    'major-15-the-devil': ['Apego, tentación', 'Liberación, conciencia'],
+    'major-16-the-tower': ['Sacudida, revelación', 'Evasión, inestabilidad'],
+    'major-17-the-star': ['Esperanza, renovación', 'Desánimo, duda'],
+    'major-18-the-moon': ['Incertidumbre, imaginación', 'Claridad, miedo'],
+    'major-19-the-sun': ['Alegría, claridad', 'Alegría apagada, exceso de confianza'],
+    'major-20-judgement': ['Evaluación, renovación', 'Autocrítica, reticencia'],
+    'major-21-the-world': ['Culminación, integración', 'Trabajo inconcluso, demora']
+  },
+  'pt-BR': {
+    'major-00-the-fool': ['Novos começos, curiosidade', 'Imprudência, hesitação'],
+    'major-01-the-magician': ['Iniciativa, recursos', 'Manipulação, dispersão'],
+    'major-02-the-high-priestess': ['Intuição, mistério', 'Segredo, dúvida interna'],
+    'major-03-the-empress': ['Cuidado, abundância', 'Negligência, dependência'],
+    'major-04-the-emperor': ['Estrutura, autoridade', 'Rigidez, controle'],
+    'major-05-the-hierophant': ['Tradição, mentoria', 'Conformismo, questionamento'],
+    'major-06-the-lovers': ['União, valores', 'Discórdia, desalinhamento'],
+    'major-07-the-chariot': ['Direção, determinação', 'Desvio, controle excessivo'],
+    'major-08-strength': ['Coragem, paciência', 'Insegurança, reatividade'],
+    'major-09-the-hermit': ['Solidão, reflexão', 'Isolamento, afastamento'],
+    'major-10-wheel-of-fortune': ['Mudança, ciclos', 'Resistência, contratempos'],
+    'major-11-justice': ['Justiça, responsabilidade', 'Parcialidade, evitação'],
+    'major-12-the-hanged-man': ['Pausa, nova perspectiva', 'Estagnação, resistência'],
+    'major-13-death': ['Fins, transição', 'Apego, estagnação'],
+    'major-14-temperance': ['Equilíbrio, moderação', 'Excesso, atrito'],
+    'major-15-the-devil': ['Apego, tentação', 'Liberação, consciência'],
+    'major-16-the-tower': ['Ruptura, revelação', 'Evitação, instabilidade'],
+    'major-17-the-star': ['Esperança, renovação', 'Desânimo, dúvida'],
+    'major-18-the-moon': ['Incerteza, imaginação', 'Clareza, medo'],
+    'major-19-the-sun': ['Alegria, clareza', 'Alegria contida, excesso de confiança'],
+    'major-20-judgement': ['Avaliação, renovação', 'Autocrítica, relutância'],
+    'major-21-the-world': ['Conclusão, integração', 'Pendências, atraso']
+  },
+  id: {
+    'major-00-the-fool': ['Awal baru, rasa ingin tahu', 'Ceroboh, ragu-ragu'],
+    'major-01-the-magician': ['Inisiatif, kecerdikan', 'Manipulasi, kurang fokus'],
+    'major-02-the-high-priestess': ['Intuisi, misteri', 'Keraguan diri, tertutup'],
+    'major-03-the-empress': ['Perhatian, kelimpahan', 'Abaikan diri, ketergantungan'],
+    'major-04-the-emperor': ['Struktur, otoritas', 'Kaku, terlalu mengontrol'],
+    'major-05-the-hierophant': ['Tradisi, bimbingan', 'Konformitas, mempertanyakan'],
+    'major-06-the-lovers': ['Keselarasan, nilai hidup', 'Ketidakcocokan, konflik'],
+    'major-07-the-chariot': ['Arah jelas, tekad', 'Kehilangan arah, memaksa'],
+    'major-08-strength': ['Keberanian, kesabaran', 'Rasa tidak aman, reaktif'],
+    'major-09-the-hermit': ['Kesendirian, refleksi', 'Isolasi, menarik diri'],
+    'major-10-wheel-of-fortune': ['Perubahan, siklus', 'Penolakan, hambatan'],
+    'major-11-justice': ['Keadilan, tanggung jawab', 'Bias, menghindar'],
+    'major-12-the-hanged-man': ['Jeda, sudut pandang baru', 'Menunda, menolak'],
+    'major-13-death': ['Akhir, transisi', 'Keterikatan, stagnasi'],
+    'major-14-temperance': ['Keseimbangan, moderasi', 'Berlebihan, gesekan'],
+    'major-15-the-devil': ['Keterikatan, godaan', 'Pelepasan, kesadaran'],
+    'major-16-the-tower': ['Guncangan, pencerahan', 'Menghindar, ketidakstabilan'],
+    'major-17-the-star': ['Harapan, pembaruan', 'Putus asa, keraguan'],
+    'major-18-the-moon': ['Ketidakpastian, imajinasi', 'Kejelasan, rasa takut'],
+    'major-19-the-sun': ['Kebahagiaan, kejelasan', 'Sukacita tertahan, terlalu percaya diri'],
+    'major-20-judgement': ['Evaluasi, pembaruan', 'Kritik diri, keengganan'],
+    'major-21-the-world': ['Penyelesaian, integrasi', 'Belum selesai, tertunda']
+  }
+};
+
+const MINOR_TEMPLATES = {
+  'zh-CN': {
+    wands: ['行动力与灵感推进', '节奏受阻，需调整方向'],
+    cups: ['情感流动与真诚连结', '情绪耗竭，需留白修复'],
+    swords: ['清晰思考与果断沟通', '思虑过重，需厘清事实'],
+    pentacles: ['务实积累与稳健收获', '资源失衡，需重新分配']
+  },
+  'zh-TW': {
+    wands: ['行動力與靈感推進', '節奏受阻，需調整方向'],
+    cups: ['情感流動與真誠連結', '情緒耗竭，需留白修復'],
+    swords: ['清晰思考與果斷溝通', '思慮過重，需釐清事實'],
+    pentacles: ['務實積累與穩健收穫', '資源失衡，需重新分配']
+  },
+  ja: {
+    wands: ['行動力とひらめきの前進', 'ペースの乱れ、方向の見直し'],
+    cups: ['心のつながりと素直な感情', '感情の疲れ、休息の必要'],
+    swords: ['明晰な思考と率直な対話', '考えすぎ、事実の確認'],
+    pentacles: ['着実な積み上げと実り', '資源の偏り、見直しの時']
+  },
+  ko: {
+    wands: ['실행력과 영감의 전진', '속도 저하, 방향 점검'],
+    cups: ['감정의 교류와 진심 어린 연결', '감정 소모, 회복의 시간'],
+    swords: ['명확한 사고와 솔직한 소통', '과도한 걱정, 사실 확인'],
+    pentacles: ['현실적인 축적과 안정적 결실', '자원의 불균형, 재조정 필요']
+  },
+  es: {
+    wands: ['Impulso creativo y acción', 'Falta de ritmo, ajustar dirección'],
+    cups: ['Apertura emocional y vínculo', 'Desgaste afectivo, buscar calma'],
+    swords: ['Claridad mental y diálogo', 'Sobrepensar, revisar hechos'],
+    pentacles: ['Avance práctico y estabilidad', 'Desequilibrio, reordenar recursos']
+  },
+  'pt-BR': {
+    wands: ['Impulso criativo e ação', 'Ritmo travado, ajustar direção'],
+    cups: ['Abertura emocional e vínculo', 'Desgaste afetivo, buscar calma'],
+    swords: ['Clareza mental e diálogo', 'Excesso de análise, checar fatos'],
+    pentacles: ['Avanço prático e estabilidade', 'Desequilíbrio, reorganizar recursos']
+  },
+  id: {
+    wands: ['Dorongan kreatif dan tindakan', 'Ritme terhambat, perlu penyesuaian'],
+    cups: ['Keterbukaan emosi dan koneksi', 'Kelelahan batin, perlu jeda'],
+    swords: ['Kejernihan pikiran dan komunikasi', 'Terlalu banyak berpikir, cek fakta'],
+    pentacles: ['Langkah praktis dan kestabilan', 'Ketidakseimbangan, atur ulang sumber daya']
+  }
+};
+
+function buildDailyMeanings(locale) {
+  const meanings = { ...MEANING_KEYWORDS[locale] };
+  const suits = MINOR_SUITS[locale];
+  const ranks = MINOR_RANKS[locale];
+  const templates = MINOR_TEMPLATES[locale];
+  for (const [suit, suitLabel] of Object.entries(suits)) {
+    const [up, rev] = templates[suit];
+    ranks.forEach((rankLabel, idx) => {
+      const id = `${suit}-${String(idx + 1).padStart(2, '0')}-${SLUGS[idx]}`;
+      meanings[id] = [`${suitLabel}${rankLabel}：${up}`, `${suitLabel}${rankLabel}：${rev}`];
+    });
+  }
+  return meanings;
+}
+
+const DAILY_MEANINGS = {
+  'zh-CN': buildDailyMeanings('zh-CN'),
+  'zh-TW': buildDailyMeanings('zh-TW'),
+  ja: buildDailyMeanings('ja'),
+  ko: buildDailyMeanings('ko'),
+  es: buildDailyMeanings('es'),
+  'pt-BR': buildDailyMeanings('pt-BR'),
+  id: buildDailyMeanings('id')
+};
+
+const EXTRA_SHORT = {
+  'zh-CN': {
+    Language: '语言',
+    'Select {current} of {count} cards': '已选 {current} / {count} 张牌',
+    'Reveal card': '翻开此牌',
+    Card: '张牌',
+    Cards: '张牌',
+    Recommended: '推荐',
+    'Your reading is ready.': '你的解读已就绪。',
+    'Daily Guidance': '每日指引',
+    'A Sample Reading': '示例解读',
+    'Your Reading with Mira': 'Mira 为你解读',
+    'AI-generated reflection': 'AI 生成的觉察参考',
+    'The Celestial Synthesis': '星象综合脉络',
+    'Counsel & Direction': '建议与方向',
+    'Your Reading Is Paused': '解读暂时受限',
+    'Revisit Today’s Reading': '重温今日解读',
+    'Revisit Your Saved Reading': '重温已保存的解读',
+    'Open Mira for a Personal Reading': '打开 Mira 开启专属解读',
+    'You’re browsing a sample of Mira.': '你正在浏览 Mira 示例解读。',
+    'You’re viewing a sample.': '你正在查看示例。',
+    'Making space for your reading…': '正在为你准备占卜空间…',
+    'Privacy & beta information': '隐私与测试说明',
+    'Google’s data-use terms': 'Google 数据使用条款',
+    'Cloudflare’s privacy policy': 'Cloudflare 隐私政策',
+    'A Deeper Reading · $2.99 one-time': '深度解读 · 单次 $2.99',
+    'A glimpse of what’s to come. Nothing to purchase today.': '未来功能预览，今日无需付费。',
+    'Personal readings are AI-generated. Tarot is for entertainment & self-reflection only (18+). Not medical, legal, or financial advice.': '专属解读由 AI 生成。塔罗仅限 18+ 娱乐与自我觉察参考，不构成医疗、法律或财务建议。',
+    Unknown: '未知',
+    'Local deck guidance': '本地牌库指引',
+    'Reading copied': '已复制解读内容',
+    'Couldn’t share this reading.': '暂时无法分享此解读。',
+    'Draw Guidance Card (Free)': '抽取免费指引牌',
+    'Daily Limit Reached': '今日免费解读次数已用完',
+    'Reading Unavailable in Your Region': '你所在的地区暂不支持解读',
+    'Reading Error': '解读失败',
+    'Draw Today’s Free Guidance (1 Card)': '抽取今日免费指引（1张牌）',
+    'You’ve used today’s free reading. A new one will be waiting tomorrow.': '你已使用今日免费解读次数，明天再来抽取吧。',
+    'Free readings are resting for today. Come back tomorrow, or draw a daily card.': '今日免费解读已达上限，明天再来，或先抽一张每日指引。',
+    'Personal readings are resting until next month. Your daily card is still here for you.': '本月专属解读次数已用完，下月恢复。你仍可抽取每日指引。',
+    'Try a shorter, simpler question and draw again.': '请尝试更简短清晰的问题后重新抽牌。',
+    'Give the cards a moment, then try again.': '请稍等片刻后再试。',
+    'Personal readings aren’t available in your region yet. Your daily card is still here for you.': '你所在的地区暂不支持专属解读，你仍可抽取每日指引。',
+    'Mira couldn’t prepare a reading right now. You can still draw a daily card.': 'Mira 暂时无法生成解读，你仍可抽取每日指引。',
+    'Try a timeframe of up to 24 months, or ask what you can reflect on today. This reading will use the timeframe shown above.': '请将时间范围控制在 24 个月以内，或聚焦当下可觉察的问题。本次解读将采用上方所选时间范围。',
+    'Mira is an adults-only tarot beta. Your daily card stays in your browser. For a personal reading, Mira sends your question, theme, timeframe, and cards to Google’s Gemini service. Google may use free-tier inputs and outputs to improve its products, including by human review. Please leave out names, contact details, and anything private.': 'Mira 是面向成年人的塔罗测试版应用。每日指引仅保存在你的浏览器中。进行专属解读时，Mira 会将你的问题、主题、时间范围与抽到的牌发送给 Google Gemini 服务。Google 可能会使用免费版输入与输出（含人工审核）来改进产品，请勿输入姓名、联系方式或任何隐私信息。',
+    'Your latest reading stays in this browser until replaced or cleared. Clear site data in your browser to remove it. Mira keeps aggregate visit, draw and reading counts. For rate limits, it uses a pseudonymous browser identifier and a keyed digest derived from your IP address. Mira does not store your question or reading on its servers. Cloudflare hosts the site and processes incoming connections.': '你最近一次的解读会保留在当前浏览器中，直到被替换或清除；清除浏览器站点数据即可移除。Mira 仅统计匿名的访问、抽牌与解读总数，并使用匿名浏览器标识及基于 IP 的加密摘要进行限流，不会在服务器存储你的问题或解读内容。本站由 Cloudflare 托管并处理网络请求。',
+    'For personal readings, Mira shares your question and spread with Google’s AI service. Keep names, birth dates, and sensitive details out of your question.': '进行专属解读时，Mira 会将你的问题与牌阵发送给 Google AI 服务。请勿在问题中包含姓名、生日或敏感个人信息。',
+    'Guidance Card': '单牌指引',
+    'Three-Card Spread': '三牌阵',
+    'Four-Card Spread': '四牌阵',
+    'Five-Card Spread': '五牌阵',
+    'Love & Romance': '爱情与浪漫',
+    Connection: '情感连结',
+    'Career & Work': '事业与工作',
+    'Work priorities': '工作重心',
+    'Education & Studies': '学业与进修',
+    'Study habits': '学习习惯',
+    'Wealth & Finance': '财富与财务',
+    'Financial habits': '消费习惯',
+    'Health & Well-being': '健康与身心',
+    'Self-care': '自我照顾',
+    'Personal Growth': '个人成长',
+    Growth: '成长',
+    Relationships: '人际关系',
+    'Relationship patterns': '关系模式',
+    'Life Decisions': '人生抉择',
+    'Decision-making': '决策思考',
+    General: '综合通用',
+    'Daily Fortune': '每日运势',
+    Today: '今日',
+    'Weekly Fortune': '每周运势',
+    'The next 7 days': '未来 7 天',
+    'Monthly Fortune': '每月运势',
+    'This month': '本月',
+    'Next 3 Months': '未来 3 个月',
+    'The next 3 months': '未来 3 个月',
+    'Next 6 Months': '未来 6 个月',
+    'The next 6 months': '未来 6 个月',
+    'Year Ahead': '年度运势',
+    'The next 12 months': '未来 12 个月',
+    'Present situation': '当下处境',
+    'Within 1 week': '1 周内',
+    'Within 1 month': '1 个月内',
+    'Within 3 months': '3 个月内',
+    'Within 6 months': '6 个月内',
+    'Within 12 months': '12 个月内',
+    'Long-term overview — Up to 24 months': '长期趋势概览 — 最长 24 个月',
+    Guidance: '指引',
+    Past: '过去',
+    Present: '现在',
+    'Potential Future': '未来趋势',
+    Situation: '现状',
+    Challenge: '挑战',
+    Influence: '影响因素',
+    Advice: '建议',
+    Obstacle: '阻碍',
+    'Hidden Factor': '隐藏因素',
+    'Potential Outcome': '可能结果',
+    'Today’s Guidance': '今日指引',
+    'Early Week — Theme': '周初 — 主题',
+    'Midweek — Focus': '周中 — 聚焦',
+    'Late Week — Reflection': '周末 — 反思',
+    'Overall Energy': '整体能量',
+    'Career & Studies': '事业与学业',
+    'Love & Relationships': '爱情与关系',
+    'Month 1 — Theme': '第 1 个月 — 主题',
+    'Month 2 — Theme': '第 2 个月 — 主题',
+    'Month 3 — Theme': '第 3 个月 — 主题',
+    'Overall Guidance': '整体指引',
+    'Starting Point': '起点',
+    'Early Phase — Theme': '初期 — 主题',
+    'Middle Phase — Theme': '中期 — 主题',
+    'Later Phase — Possibilities': '后期 — 可能性',
+    'Early Year — Theme': '年初 — 主题',
+    'Midyear — Focus': '年中 — 聚焦',
+    'Later Year — Possibilities': '年末 — 可能性',
+    'Opening Theme': '开端主题',
+    Focus: '核心焦点',
+    'Developing Theme': '发展脉络',
+    'Later Possibilities': '后续可能',
+    'Middle Phase — Focus': '中期 — 聚焦',
+    'Earlier Pattern': '过往模式',
+    'Current Focus': '当下焦点',
+    'Possible Direction': '可能方向',
+    'Current Situation': '当前处境',
+    'Practical Guidance': '务实指引',
+    'Overlooked Factor': '被忽略的因素',
+    'What should I understand about my current relationship?': '关于目前的感情关系，我需要理解什么？',
+    'What patterns should I reflect on in my love life?': '在感情生活中，有哪些模式值得我反思？',
+    'What should I focus on in my career over the next three months?': '未来三个月，我在事业上应该聚焦什么？',
+    'What should I consider before changing jobs?': '在换工作之前，我应该考虑哪些因素？',
+    'How can I improve my focus and study habits?': '我该如何提升专注力与学习习惯？',
+    'What challenges should I prepare for in my studies?': '在学业上，我需要为哪些挑战做好准备？',
+    'What should I reflect on regarding my financial habits?': '关于我的财务习惯，有哪些地方值得反思？',
+    'What spending habits reflect my priorities?': '哪些消费习惯体现了我的真实优先级？',
+    'What helps me make room for rest?': '什么能帮助我为自己留出休息的空间？',
+    'What support could help me feel more balanced?': '什么样的支持能让我感到更加平衡？',
+    'What habit could support my personal growth?': '什么习惯能支持我的个人成长？',
+    'What belief could I examine more closely?': '有哪些固有观念值得我更深入地审视？',
+    'What boundary would support this relationship?': '建立什么样的边界能支持这段关系？',
+    'How can I communicate my needs more clearly?': '我该如何更清晰地表达自己的需求？',
+    'What trade-off should I look at more closely?': '有哪些利弊权衡需要我更仔细地审视？',
+    'How can I compare my options thoughtfully?': '我该如何审慎地比较手中的选项？',
+    'What can I approach differently?': '有什么事情我可以换一种方式去面对？',
+    'What deserves my attention today?': '今天最值得我关注的是什么？',
+    'What small action could I try today?': '今天我可以尝试哪一个小行动？',
+    'What could help me make room for what matters this week?': '这周什么能帮我把精力留给真正重要的事？',
+    'What habit can I practice this week?': '这周我可以练习哪一个习惯？',
+    'What theme could I reflect on this month?': '这个月我可以围绕什么主题进行反思？',
+    'What priority could I revisit before the month ends?': '在月底前，我可以重新审视哪项优先级？',
+    'What could I learn or practice over the next three months?': '未来三个月，我可以学习或实践什么？',
+    'What pattern might be worth noticing over the next three months?': '未来三个月，有什么模式值得我留意？',
+    'What recurring theme could shape my choices over six months?': '未来六个月，什么反复出现的主题可能会影响我的选择？',
+    'What long-term habit could I start exploring?': '我可以开始探索哪一项长期习惯？',
+    'What values could guide me over the coming year?': '未来一年，哪些价值观可以指引我？',
+    'What area of my life could benefit from steady attention?': '我生活中的哪个领域需要持续稳定的关注？'
+  },
+  'zh-TW': {
+    Language: '語言',
+    'Select {current} of {count} cards': '已選 {current} / {count} 張牌',
+    'Reveal card': '翻開此牌',
+    Card: '張牌',
+    Cards: '張牌',
+    Recommended: '推薦',
+    'Your reading is ready.': '你的解讀已就緒。',
+    'Daily Guidance': '每日指引',
+    'A Sample Reading': '範例解讀',
+    'Your Reading with Mira': 'Mira 為你解讀',
+    'AI-generated reflection': 'AI 生成的覺察參考',
+    'The Celestial Synthesis': '星象綜合脈絡',
+    'Counsel & Direction': '建議與方向',
+    'Your Reading Is Paused': '解讀暫時受限',
+    'Revisit Today’s Reading': '重溫今日解讀',
+    'Revisit Your Saved Reading': '重溫已儲存的解讀',
+    'Open Mira for a Personal Reading': '開啟 Mira 進行專屬解讀',
+    'You’re browsing a sample of Mira.': '你正在瀏覽 Mira 範例解讀。',
+    'You’re viewing a sample.': '你正在檢視範例。',
+    'Making space for your reading…': '正在為你準備占卜空間…',
+    'Privacy & beta information': '隱私與測試說明',
+    'Google’s data-use terms': 'Google 資料使用條款',
+    'Cloudflare’s privacy policy': 'Cloudflare 隱私權政策',
+    'A Deeper Reading · $2.99 one-time': '深度解讀 · 單次 $2.99',
+    'A glimpse of what’s to come. Nothing to purchase today.': '未來功能預覽，今日無需付費。',
+    'Personal readings are AI-generated. Tarot is for entertainment & self-reflection only (18+). Not medical, legal, or financial advice.': '專屬解讀由 AI 生成。塔羅僅限 18+ 娛樂與自我覺察參考，不構成醫療、法律或財務建議。',
+    Unknown: '未知',
+    'Local deck guidance': '本地牌庫指引',
+    'Reading copied': '已複製解讀內容',
+    'Couldn’t share this reading.': '暫時無法分享此解讀。',
+    'Draw Guidance Card (Free)': '抽取免費指引牌',
+    'Daily Limit Reached': '今日免費解讀次數已用完',
+    'Reading Unavailable in Your Region': '你所在的地區暫不支援解讀',
+    'Reading Error': '解讀失敗',
+    'Draw Today’s Free Guidance (1 Card)': '抽取今日免費指引（1張牌）',
+    'You’ve used today’s free reading. A new one will be waiting tomorrow.': '你已使用今日免費解讀次數，明天再來抽取吧。',
+    'Free readings are resting for today. Come back tomorrow, or draw a daily card.': '今日免費解讀已達上限，明天再來，或先抽一張每日指引。',
+    'Personal readings are resting until next month. Your daily card is still here for you.': '本月專屬解讀次數已用完，下月恢復。你仍可抽取每日指引。',
+    'Try a shorter, simpler question and draw again.': '請嘗試更簡短清晰的問題後重新抽牌。',
+    'Give the cards a moment, then try again.': '請稍等片刻後再試。',
+    'Personal readings aren’t available in your region yet. Your daily card is still here for you.': '你所在的地區暫不支援專屬解讀，你仍可抽取每日指引。',
+    'Mira couldn’t prepare a reading right now. You can still draw a daily card.': 'Mira 暫時無法生成解讀，你仍可抽取每日指引。',
+    'Try a timeframe of up to 24 months, or ask what you can reflect on today. This reading will use the timeframe shown above.': '請將時間範圍控制在 24 個月以內，或聚焦當下可覺察的問題。本次解讀將採用上方所選時間範圍。',
+    'Mira is an adults-only tarot beta. Your daily card stays in your browser. For a personal reading, Mira sends your question, theme, timeframe, and cards to Google’s Gemini service. Google may use free-tier inputs and outputs to improve its products, including by human review. Please leave out names, contact details, and anything private.': 'Mira 是面向成年人的塔羅測試版應用。每日指引僅儲存在你的瀏覽器中。進行專屬解讀時，Mira 會將你的問題、主題、時間範圍與抽到的牌傳送給 Google Gemini 服務。Google 可能會使用免費版輸入與輸出（含人工審核）來改進產品，請勿輸入姓名、聯絡方式或任何隱私資訊。',
+    'Your latest reading stays in this browser until replaced or cleared. Clear site data in your browser to remove it. Mira keeps aggregate visit, draw and reading counts. For rate limits, it uses a pseudonymous browser identifier and a keyed digest derived from your IP address. Mira does not store your question or reading on its servers. Cloudflare hosts the site and processes incoming connections.': '你最近一次的解讀會保留在目前瀏覽器中，直到被替換或清除；清除瀏覽器網站資料即可移除。Mira 僅統計匿名的造訪、抽牌與解讀總數，並使用匿名瀏覽器識別碼及基於 IP 的加密摘要進行限流，不會在伺服器儲存你的問題或解讀內容。本站由 Cloudflare 託管並處理網路連線。',
+    'For personal readings, Mira shares your question and spread with Google’s AI service. Keep names, birth dates, and sensitive details out of your question.': '進行專屬解讀時，Mira 會將你的問題與牌陣傳送給 Google AI 服務。請勿在問題中包含姓名、生日或敏感個人資訊。',
+    'Guidance Card': '單牌指引',
+    'Three-Card Spread': '三牌陣',
+    'Four-Card Spread': '四牌陣',
+    'Five-Card Spread': '五牌陣',
+    'Love & Romance': '愛情與浪漫',
+    Connection: '情感連結',
+    'Career & Work': '事業與工作',
+    'Work priorities': '工作重心',
+    'Education & Studies': '學業與進修',
+    'Study habits': '學習習慣',
+    'Wealth & Finance': '財富與財務',
+    'Financial habits': '消費習慣',
+    'Health & Well-being': '健康與身心',
+    'Self-care': '自我照顧',
+    'Personal Growth': '個人成長',
+    Growth: '成長',
+    Relationships: '人際關係',
+    'Relationship patterns': '關係模式',
+    'Life Decisions': '人生抉擇',
+    'Decision-making': '決策思考',
+    General: '綜合通用',
+    'Daily Fortune': '每日運勢',
+    Today: '今日',
+    'Weekly Fortune': '每週運勢',
+    'The next 7 days': '未來 7 天',
+    'Monthly Fortune': '每月運勢',
+    'This month': '本月',
+    'Next 3 Months': '未來 3 個月',
+    'The next 3 months': '未來 3 個月',
+    'Next 6 Months': '未來 6 個月',
+    'The next 6 months': '未來 6 個月',
+    'Year Ahead': '年度運勢',
+    'The next 12 months': '未來 12 個月',
+    'Present situation': '當下處境',
+    'Within 1 week': '1 週內',
+    'Within 1 month': '1 個月內',
+    'Within 3 months': '3 個月內',
+    'Within 6 months': '6 個月內',
+    'Within 12 months': '12 個月內',
+    'Long-term overview — Up to 24 months': '長期趨勢概覽 — 最長 24 個月',
+    Guidance: '指引',
+    Past: '過去',
+    Present: '現在',
+    'Potential Future': '未來趨勢',
+    Situation: '現狀',
+    Challenge: '挑戰',
+    Influence: '影響因素',
+    Advice: '建議',
+    Obstacle: '阻礙',
+    'Hidden Factor': '隱藏因素',
+    'Potential Outcome': '可能結果',
+    'Today’s Guidance': '今日指引',
+    'Early Week — Theme': '週初 — 主題',
+    'Midweek — Focus': '週中 — 聚焦',
+    'Late Week — Reflection': '週末 — 反思',
+    'Overall Energy': '整體能量',
+    'Career & Studies': '事業與學業',
+    'Love & Relationships': '愛情與關係',
+    'Month 1 — Theme': '第 1 個月 — 主題',
+    'Month 2 — Theme': '第 2 個月 — 主題',
+    'Month 3 — Theme': '第 3 個月 — 主題',
+    'Overall Guidance': '整體指引',
+    'Starting Point': '起點',
+    'Early Phase — Theme': '初期 — 主題',
+    'Middle Phase — Theme': '中期 — 主題',
+    'Later Phase — Possibilities': '後期 — 可能性',
+    'Early Year — Theme': '年初 — 主題',
+    'Midyear — Focus': '年中 — 聚焦',
+    'Later Year — Possibilities': '年末 — 可能性',
+    'Opening Theme': '開端主題',
+    Focus: '核心焦點',
+    'Developing Theme': '發展脈絡',
+    'Later Possibilities': '後續可能',
+    'Middle Phase — Focus': '中期 — 聚焦',
+    'Earlier Pattern': '過往模式',
+    'Current Focus': '當下焦點',
+    'Possible Direction': '可能方向',
+    'Current Situation': '當前處境',
+    'Practical Guidance': '務實指引',
+    'Overlooked Factor': '被忽略的因素',
+    'What should I understand about my current relationship?': '關於目前的感情關係，我需要理解什麼？',
+    'What patterns should I reflect on in my love life?': '在感情生活中，有哪些模式值得我反思？',
+    'What should I focus on in my career over the next three months?': '未來三個月，我在事業上應該聚焦什麼？',
+    'What should I consider before changing jobs?': '在換工作之前，我應該考慮哪些因素？',
+    'How can I improve my focus and study habits?': '我該如何提升專注力與學習習慣？',
+    'What challenges should I prepare for in my studies?': '在學業上，我需要為哪些挑戰做好準備？',
+    'What should I reflect on regarding my financial habits?': '關於我的財務習慣，有哪些地方值得反思？',
+    'What spending habits reflect my priorities?': '哪些消費習慣體現了我的真實優先級？',
+    'What helps me make room for rest?': '什麼能幫助我為自己留出休息的空間？',
+    'What support could help me feel more balanced?': '什麼樣的支持能讓我感到更加平衡？',
+    'What habit could support my personal growth?': '什麼習慣能支持我的個人成長？',
+    'What belief could I examine more closely?': '有哪些固有觀念值得我更深入地審視？',
+    'What boundary would support this relationship?': '建立什麼樣的邊界能支持這段關係？',
+    'How can I communicate my needs more clearly?': '我該如何更清晰地表達自己的需求？',
+    'What trade-off should I look at more closely?': '有哪些利弊權衡需要我更仔細地審視？',
+    'How can I compare my options thoughtfully?': '我該如何審慎地比較手中的選項？',
+    'What can I approach differently?': '有什麼事情我可以換一種方式去面對？',
+    'What deserves my attention today?': '今天最值得我關注的是什麼？',
+    'What small action could I try today?': '今天我可以嘗試哪一個小行動？',
+    'What could help me make room for what matters this week?': '這週什麼能幫我把精力留給真正重要的事？',
+    'What habit can I practice this week?': '這週我可以練習哪一個習慣？',
+    'What theme could I reflect on this month?': '這個月我可以圍繞什麼主題進行反思？',
+    'What priority could I revisit before the month ends?': '在月底前，我可以重新審視哪項優先級？',
+    'What could I learn or practice over the next three months?': '未來三個月，我可以學習或實踐什麼？',
+    'What pattern might be worth noticing over the next three months?': '未來三個月，有什麼模式值得我留意？',
+    'What recurring theme could shape my choices over six months?': '未來六個月，什麼反覆出現的主題可能會影響我的選擇？',
+    'What long-term habit could I start exploring?': '我可以開始探索哪一項長期習慣？',
+    'What values could guide me over the coming year?': '未來一年，哪些價值觀可以指引我？',
+    'What area of my life could benefit from steady attention?': '我生活中的哪個領域需要持續穩定的關注？'
+  },
+  ja: {
+    Language: '言語',
+    'Select {current} of {count} cards': '{count} 枚中 {current} 枚目を選択',
+    'Reveal card': 'カードをめくる',
+    Card: '枚',
+    Cards: '枚',
+    Recommended: 'おすすめ',
+    'Your reading is ready.': 'リーディングの準備が整いました。',
+    'Daily Guidance': '今日のガイダンス',
+    'A Sample Reading': 'サンプルリーディング',
+    'Your Reading with Mira': 'Mira のリーディング',
+    'AI-generated reflection': 'AI によるリフレクション',
+    'The Celestial Synthesis': '全体の統合リーディング',
+    'Counsel & Direction': '助言と方向性',
+    'Your Reading Is Paused': 'リーディングは一時停止中です',
+    'Revisit Today’s Reading': '今日のリーディングを見直す',
+    'Revisit Your Saved Reading': '保存したリーディングを見直す',
+    'Open Mira for a Personal Reading': 'Mira でパーソナルリーディングを開く',
+    'You’re browsing a sample of Mira.': 'Mira のサンプルを閲覧中です。',
+    'You’re viewing a sample.': 'サンプルを表示中です。',
+    'Making space for your reading…': 'リーディングの場を整えています…',
+    'Privacy & beta information': 'プライバシーとベータ版について',
+    'Google’s data-use terms': 'Google のデータ利用規約',
+    'Cloudflare’s privacy policy': 'Cloudflare のプライバシーポリシー',
+    'A Deeper Reading · $2.99 one-time': 'ディープリーディング · 1回 $2.99',
+    'A glimpse of what’s to come. Nothing to purchase today.': '今後の機能プレビューです。本日の課金はありません。',
+    'Personal readings are AI-generated. Tarot is for entertainment & self-reflection only (18+). Not medical, legal, or financial advice.': 'パーソナルリーディングは AI により生成されます。タロットは 18 歳以上の娯楽および自己省察を目的としており、医療・法律・金融の助言ではありません。',
+    Unknown: '不明',
+    'Local deck guidance': 'ローカルデッキのガイダンス',
+    'Reading copied': 'リーディングをコピーしました',
+    'Couldn’t share this reading.': 'このリーディングを共有できませんでした。',
+    'Draw Guidance Card (Free)': '無料のガイドカードを引く',
+    'Daily Limit Reached': '本日の無料上限に達しました',
+    'Reading Unavailable in Your Region': 'お住まいの地域では利用できません',
+    'Reading Error': 'リーディングエラー',
+    'Draw Today’s Free Guidance (1 Card)': '今日の無料ガイドを引く（1枚）',
+    'You’ve used today’s free reading. A new one will be waiting tomorrow.': '本日の無料リーディングは使用済みです。明日またお試しください。',
+    'Free readings are resting for today. Come back tomorrow, or draw a daily card.': '本日の無料リーディングは終了しました。明日またお越しいただくか、今日のカードを引いてください。',
+    'Personal readings are resting until next month. Your daily card is still here for you.': '今月のパーソナルリーディングは上限に達しました。来月再開します。今日のカードは引き続きご利用いただけます。',
+    'Try a shorter, simpler question and draw again.': 'より短くシンプルな質問にして、もう一度引いてみてください。',
+    'Give the cards a moment, then try again.': '少し時間を置いてから、もう一度お試しください。',
+    'Personal readings aren’t available in your region yet. Your daily card is still here for you.': 'お住まいの地域ではパーソナルリーディングをご利用いただけません。今日のカードは引き続きご利用いただけます。',
+    'Mira couldn’t prepare a reading right now. You can still draw a daily card.': '現在リーディングを準備できませんでした。今日のカードは引き続き引けます。',
+    'Try a timeframe of up to 24 months, or ask what you can reflect on today. This reading will use the timeframe shown above.': '期間は 24 か月以内で指定するか、今日振り返りたいことを尋ねてください。このリーディングでは上に表示された期間を使用します。',
+    'Mira is an adults-only tarot beta. Your daily card stays in your browser. For a personal reading, Mira sends your question, theme, timeframe, and cards to Google’s Gemini service. Google may use free-tier inputs and outputs to improve its products, including by human review. Please leave out names, contact details, and anything private.': 'Mira は成人向けのタロットベータ版です。今日のカードはブラウザ内にのみ保存されます。パーソナルリーディングでは、質問・テーマ・期間・引いたカードが Google の Gemini サービスに送信されます。Google は無料枠の入出力を（人手による確認を含め）製品改善に利用する場合があります。氏名や連絡先などの個人情報は入力しないでください。',
+    'Your latest reading stays in this browser until replaced or cleared. Clear site data in your browser to remove it. Mira keeps aggregate visit, draw and reading counts. For rate limits, it uses a pseudonymous browser identifier and a keyed digest derived from your IP address. Mira does not store your question or reading on its servers. Cloudflare hosts the site and processes incoming connections.': '最新のリーディングは上書きまたは削除されるまでブラウザに保存されます。削除するにはブラウザのサイトデータを消去してください。Mira は訪問数・ドロー数・リーディング数の集計のみを保持し、レート制限のために仮名のブラウザ識別子と IP アドレス由来のハッシュを使用します。質問やリーディング内容をサーバーに保存することはありません。本サイトは Cloudflare でホストされています。',
+    'For personal readings, Mira shares your question and spread with Google’s AI service. Keep names, birth dates, and sensitive details out of your question.': 'パーソナルリーディングでは、質問とスプレッドが Google の AI サービスに共有されます。氏名、生年月日、機微な情報は質問に含めないでください。',
+    'Guidance Card': 'ガイダンスカード',
+    'Three-Card Spread': 'スリーカード・スプレッド',
+    'Four-Card Spread': 'フォーカード・スプレッド',
+    'Five-Card Spread': 'ファイブカード・スプレッド',
+    'Love & Romance': '恋愛・ロマンス',
+    Connection: 'つながり',
+    'Career & Work': '仕事・キャリア',
+    'Work priorities': '仕事の優先事項',
+    'Education & Studies': '学業・学び',
+    'Study habits': '学習習慣',
+    'Wealth & Finance': '金運・家計',
+    'Financial habits': 'お金の習慣',
+    'Health & Well-being': '健康・心身',
+    'Self-care': 'セルフケア',
+    'Personal Growth': '自己成長',
+    Growth: '成長',
+    Relationships: '人間関係',
+    'Relationship patterns': '関係のパターン',
+    'Life Decisions': '人生の決断',
+    'Decision-making': '意思決定',
+    General: '総合',
+    'Daily Fortune': '今日の運勢',
+    Today: '今日',
+    'Weekly Fortune': '今週の運勢',
+    'The next 7 days': '今後 7 日間',
+    'Monthly Fortune': '今月の運勢',
+    'This month': '今月',
+    'Next 3 Months': '今後 3 か月',
+    'The next 3 months': '今後 3 か月',
+    'Next 6 Months': '今後 6 か月',
+    'The next 6 months': '今後 6 か月',
+    'Year Ahead': '今後 1 年',
+    'The next 12 months': '今後 12 か月',
+    'Present situation': '現在の状況',
+    'Within 1 week': '1 週間以内',
+    'Within 1 month': '1 か月以内',
+    'Within 3 months': '3 か月以内',
+    'Within 6 months': '6 か月以内',
+    'Within 12 months': '12 か月以内',
+    'Long-term overview — Up to 24 months': '長期的な見通し — 最大 24 か月',
+    Guidance: 'ガイダンス',
+    Past: '過去',
+    Present: '現在',
+    'Potential Future': '近い未来の可能性',
+    Situation: '現状',
+    Challenge: '課題',
+    Influence: '影響',
+    Advice: 'アドバイス',
+    Obstacle: '障害',
+    'Hidden Factor': '隠れた要因',
+    'Potential Outcome': '予想される結果',
+    'Today’s Guidance': '今日のガイダンス',
+    'Early Week — Theme': '週前半 — テーマ',
+    'Midweek — Focus': '週半ば — 焦点',
+    'Late Week — Reflection': '週末 — 振り返り',
+    'Overall Energy': '全体の流れ',
+    'Career & Studies': '仕事・学業',
+    'Love & Relationships': '恋愛・人間関係',
+    'Month 1 — Theme': '1 か月目 — テーマ',
+    'Month 2 — Theme': '2 か月目 — テーマ',
+    'Month 3 — Theme': '3 か月目 — テーマ',
+    'Overall Guidance': '全体のガイダンス',
+    'Starting Point': '出発点',
+    'Early Phase — Theme': '初期 — テーマ',
+    'Middle Phase — Theme': '中期 — テーマ',
+    'Later Phase — Possibilities': '後期 — 可能性',
+    'Early Year — Theme': '年初 — テーマ',
+    'Midyear — Focus': '年央 — 焦点',
+    'Later Year — Possibilities': '年末 — 可能性',
+    'Opening Theme': '始まりのテーマ',
+    Focus: '焦点',
+    'Developing Theme': '展開するテーマ',
+    'Later Possibilities': '今後の可能性',
+    'Middle Phase — Focus': '中期 — 焦点',
+    'Earlier Pattern': 'これまでの傾向',
+    'Current Focus': '現在の焦点',
+    'Possible Direction': '考えられる方向性',
+    'Current Situation': '現在の状況',
+    'Practical Guidance': '実践的な助言',
+    'Overlooked Factor': '見落とされている要因',
+    'What should I understand about my current relationship?': '今の関係について、何を受け止めるべきですか？',
+    'What patterns should I reflect on in my love life?': '恋愛面で振り返るべきパターンは何ですか？',
+    'What should I focus on in my career over the next three months?': '今後 3 か月、仕事で何に集中すべきですか？',
+    'What should I consider before changing jobs?': '転職を考える前に、何を見直すべきですか？',
+    'How can I improve my focus and study habits?': '集中力や学習習慣をどう改善できますか？',
+    'What challenges should I prepare for in my studies?': '学業で備えておくべき課題は何ですか？',
+    'What should I reflect on regarding my financial habits?': 'お金の使い方で振り返るべき点は何ですか？',
+    'What spending habits reflect my priorities?': '自分の優先事項が表れている支出習慣はどれですか？',
+    'What helps me make room for rest?': '休息の時間をつくるために何が助けになりますか？',
+    'What support could help me feel more balanced?': '心のバランスを保つためにどんな支えが役立ちますか？',
+    'What habit could support my personal growth?': '自己成長を支える習慣は何ですか？',
+    'What belief could I examine more closely?': 'じっくり見直してみるべき思い込みは何ですか？',
+    'What boundary would support this relationship?': 'この関係を支えるために必要な境界線は何ですか？',
+    'How can I communicate my needs more clearly?': '自分のニーズをより明確に伝えるにはどうすればよいですか？',
+    'What trade-off should I look at more closely?': 'どのトレードオフをより慎重に見極めるべきですか？',
+    'How can I compare my options thoughtfully?': '選択肢を丁寧に比較するにはどうすればよいですか？',
+    'What can I approach differently?': 'これまでと違うアプローチができることは何ですか？',
+    'What deserves my attention today?': '今日、最も目を向けるべきことは何ですか？',
+    'What small action could I try today?': '今日試せる小さな一歩は何ですか？',
+    'What could help me make room for what matters this week?': '今週、大切なことのための余白をつくるには何が役立ちますか？',
+    'What habit can I practice this week?': '今週実践できる習慣は何ですか？',
+    'What theme could I reflect on this month?': '今月、振り返るべきテーマは何ですか？',
+    'What priority could I revisit before the month ends?': '月末までに優先順位を見直すべきことは何ですか？',
+    'What could I learn or practice over the next three months?': '今後 3 か月で学び、実践できることは何ですか？',
+    'What pattern might be worth noticing over the next three months?': '今後 3 か月で気づいておくとよい傾向は何ですか？',
+    'What recurring theme could shape my choices over six months?': '今後 6 か月、自分の選択を形づくる繰り返しのテーマは何ですか？',
+    'What long-term habit could I start exploring?': 'これから試してみたい長期的な習慣は何ですか？',
+    'What values could guide me over the coming year?': 'これからの 1 年、私を導く価値観は何ですか？',
+    'What area of my life could benefit from steady attention?': '生活の中で、着実に目を向け続けるとよい領域はどこですか？'
+  },
+  ko: {
+    Language: '언어',
+    'Select {current} of {count} cards': '{count}장 중 {current}번째 카드 선택',
+    'Reveal card': '카드 뒤집기',
+    Card: '장',
+    Cards: '장',
+    Recommended: '추천',
+    'Your reading is ready.': '리딩이 준비되었습니다.',
+    'Daily Guidance': '오늘의 가이던스',
+    'A Sample Reading': '샘플 리딩',
+    'Your Reading with Mira': 'Mira의 리딩',
+    'AI-generated reflection': 'AI 성찰 리딩',
+    'The Celestial Synthesis': '전체 흐름 종합',
+    'Counsel & Direction': '조언과 방향',
+    'Your Reading Is Paused': '리딩이 일시 중지되었습니다',
+    'Revisit Today’s Reading': '오늘의 리딩 다시 보기',
+    'Revisit Your Saved Reading': '저장된 리딩 다시 보기',
+    'Open Mira for a Personal Reading': 'Mira에서 개인 리딩 열기',
+    'You’re browsing a sample of Mira.': 'Mira 샘플을 둘러보고 계십니다.',
+    'You’re viewing a sample.': '샘플을 보고 계십니다.',
+    'Making space for your reading…': '리딩을 위한 공간을 준비하고 있습니다…',
+    'Privacy & beta information': '개인정보 및 베타 안내',
+    'Google’s data-use terms': 'Google 데이터 사용 약관',
+    'Cloudflare’s privacy policy': 'Cloudflare 개인정보 처리방침',
+    'A Deeper Reading · $2.99 one-time': '심층 리딩 · 1회 $2.99',
+    'A glimpse of what’s to come. Nothing to purchase today.': '앞으로 제공될 기능 미리보기입니다. 오늘은 결제되지 않습니다.',
+    'Personal readings are AI-generated. Tarot is for entertainment & self-reflection only (18+). Not medical, legal, or financial advice.': '개인 리딩은 AI로 생성됩니다. 타로는 18세 이상을 위한 엔터테인먼트 및 자기 성찰용이며, 의료·법률·금융 조언이 아닙니다.',
+    Unknown: '알 수 없음',
+    'Local deck guidance': '로컬 덱 가이던스',
+    'Reading copied': '리딩 내용이 복사되었습니다',
+    'Couldn’t share this reading.': '이 리딩을 공유할 수 없습니다.',
+    'Draw Guidance Card (Free)': '무료 가이드 카드 뽑기',
+    'Daily Limit Reached': '오늘의 무료 한도에 도달했습니다',
+    'Reading Unavailable in Your Region': '이 지역에서는 리딩을 이용할 수 없습니다',
+    'Reading Error': '리딩 오류',
+    'Draw Today’s Free Guidance (1 Card)': '오늘의 무료 가이드 뽑기 (1장)',
+    'You’ve used today’s free reading. A new one will be waiting tomorrow.': '오늘의 무료 리딩을 모두 사용했습니다. 내일 다시 이용해 주세요.',
+    'Free readings are resting for today. Come back tomorrow, or draw a daily card.': '오늘의 무료 리딩이 마감되었습니다. 내일 다시 오시거나 오늘의 카드를 뽑아보세요.',
+    'Personal readings are resting until next month. Your daily card is still here for you.': '이번 달 개인 리딩 한도를 모두 사용했습니다. 다음 달에 다시 열리며, 오늘의 카드는 계속 이용할 수 있습니다.',
+    'Try a shorter, simpler question and draw again.': '더 짧고 간단한 질문으로 다시 뽑아보세요.',
+    'Give the cards a moment, then try again.': '잠시 후 다시 시도해 주세요.',
+    'Personal readings aren’t available in your region yet. Your daily card is still here for you.': '현재 지역에서는 개인 리딩을 지원하지 않습니다. 오늘의 카드는 계속 이용할 수 있습니다.',
+    'Mira couldn’t prepare a reading right now. You can still draw a daily card.': '지금은 리딩을 준비할 수 없습니다. 오늘의 카드는 계속 뽑을 수 있습니다.',
+    'Try a timeframe of up to 24 months, or ask what you can reflect on today. This reading will use the timeframe shown above.': '기간은 최대 24개월 이내로 설정하거나 오늘 성찰할 수 있는 질문을 해보세요. 이 리딩은 위에 표시된 기간을 기준으로 합니다.',
+    'Mira is an adults-only tarot beta. Your daily card stays in your browser. For a personal reading, Mira sends your question, theme, timeframe, and cards to Google’s Gemini service. Google may use free-tier inputs and outputs to improve its products, including by human review. Please leave out names, contact details, and anything private.': 'Mira는 성인 전용 타로 베타 서비스입니다. 오늘의 카드는 브라우저에만 저장됩니다. 개인 리딩 시 질문, 주제, 기간, 뽑은 카드가 Google Gemini 서비스로 전송됩니다. Google은 무료 등급의 입출력을(인적 검토 포함) 제품 개선에 사용할 수 있으므로 이름, 연락처 등 개인정보는 입력하지 마세요.',
+    'Your latest reading stays in this browser until replaced or cleared. Clear site data in your browser to remove it. Mira keeps aggregate visit, draw and reading counts. For rate limits, it uses a pseudonymous browser identifier and a keyed digest derived from your IP address. Mira does not store your question or reading on its servers. Cloudflare hosts the site and processes incoming connections.': '최근 리딩은 덮어쓰거나 삭제하기 전까지 브라우저에 보관됩니다. 브라우저의 사이트 데이터를 지우면 삭제됩니다. Mira는 방문, 뽑기, 리딩 총계만 집계하며, 요청 제한을 위해 가명화된 브라우저 식별자와 IP 기반 해시만 사용합니다. 질문이나 리딩 내용은 서버에 저장하지 않습니다. 사이트 호스팅은 Cloudflare가 담당합니다.',
+    'For personal readings, Mira shares your question and spread with Google’s AI service. Keep names, birth dates, and sensitive details out of your question.': '개인 리딩 시 질문과 스프레드가 Google AI 서비스와 공유됩니다. 이름, 생년월일, 민감한 정보는 질문에 넣지 마세요.',
+    'Guidance Card': '가이던스 카드',
+    'Three-Card Spread': '쓰리 카드 스프레드',
+    'Four-Card Spread': '포 카드 스프레드',
+    'Five-Card Spread': '파이브 카드 스프레드',
+    'Love & Romance': '연애와 로맨스',
+    Connection: '관계의 연결',
+    'Career & Work': '커리어와 일',
+    'Work priorities': '업무 우선순위',
+    'Education & Studies': '학업과 공부',
+    'Study habits': '학습 습관',
+    'Wealth & Finance': '재물과 재정',
+    'Financial habits': '소비 습관',
+    'Health & Well-being': '건강과 웰빙',
+    'Self-care': '자기 돌봄',
+    'Personal Growth': '개인적 성장',
+    Growth: '성장',
+    Relationships: '인간관계',
+    'Relationship patterns': '관계 패턴',
+    'Life Decisions': '삶의 결정',
+    'Decision-making': '의사결정',
+    General: '일반',
+    'Daily Fortune': '오늘의 운세',
+    Today: '오늘',
+    'Weekly Fortune': '주간 운세',
+    'The next 7 days': '향후 7일',
+    'Monthly Fortune': '월간 운세',
+    'This month': '이번 달',
+    'Next 3 Months': '향후 3개월',
+    'The next 3 months': '향후 3개월',
+    'Next 6 Months': '향후 6개월',
+    'The next 6 months': '향후 6개월',
+    'Year Ahead': '올해의 운세',
+    'The next 12 months': '향후 12개월',
+    'Present situation': '현재 상황',
+    'Within 1 week': '1주 이내',
+    'Within 1 month': '1개월 이내',
+    'Within 3 months': '3개월 이내',
+    'Within 6 months': '6개월 이내',
+    'Within 12 months': '12개월 이내',
+    'Long-term overview — Up to 24 months': '장기 전망 — 최대 24개월',
+    Guidance: '가이던스',
+    Past: '과거',
+    Present: '현재',
+    'Potential Future': '다가올 가능성',
+    Situation: '상황',
+    Challenge: '도전 과제',
+    Influence: '영향 요인',
+    Advice: '조언',
+    Obstacle: '장애물',
+    'Hidden Factor': '숨겨진 요인',
+    'Potential Outcome': '예상 결과',
+    'Today’s Guidance': '오늘의 가이던스',
+    'Early Week — Theme': '주초 — 테마',
+    'Midweek — Focus': '주중 — 핵심',
+    'Late Week — Reflection': '주말 — 성찰',
+    'Overall Energy': '전체 흐름',
+    'Career & Studies': '커리어 및 학업',
+    'Love & Relationships': '연애 및 인간관계',
+    'Month 1 — Theme': '1개월 차 — 테마',
+    'Month 2 — Theme': '2개월 차 — 테마',
+    'Month 3 — Theme': '3개월 차 — 테마',
+    'Overall Guidance': '전체 가이던스',
+    'Starting Point': '출발점',
+    'Early Phase — Theme': '초기 — 테마',
+    'Middle Phase — Theme': '중기 — 테마',
+    'Later Phase — Possibilities': '후기 — 가능성',
+    'Early Year — Theme': '연초 — 테마',
+    'Midyear — Focus': '연중 — 핵심',
+    'Later Year — Possibilities': '연말 — 가능성',
+    'Opening Theme': '시작 테마',
+    Focus: '핵심 초점',
+    'Developing Theme': '전개되는 흐름',
+    'Later Possibilities': '이후 가능성',
+    'Middle Phase — Focus': '중기 — 핵심',
+    'Earlier Pattern': '이전 패턴',
+    'Current Focus': '현재 초점',
+    'Possible Direction': '가능한 방향',
+    'Current Situation': '현재 상황',
+    'Practical Guidance': '실천적 조언',
+    'Overlooked Factor': '간과된 요인',
+    'What should I understand about my current relationship?': '현재 관계에서 내가 이해해야 할 점은 무엇인가요?',
+    'What patterns should I reflect on in my love life?': '연애에서 내가 돌아보아야 할 패턴은 무엇인가요?',
+    'What should I focus on in my career over the next three months?': '향후 3개월간 커리어에서 무엇에 집중해야 할까요?',
+    'What should I consider before changing jobs?': '이직하기 전에 무엇을 고려해야 할까요?',
+    'How can I improve my focus and study habits?': '집중력과 학습 습관을 어떻게 개선할 수 있을까요?',
+    'What challenges should I prepare for in my studies?': '학업에서 어떤 도전에 대비해야 할까요?',
+    'What should I reflect on regarding my financial habits?': '나의 재정 습관 중 돌아보아야 할 점은 무엇인가요?',
+    'What spending habits reflect my priorities?': '나의 우선순위를 보여주는 소비 습관은 무엇인가요?',
+    'What helps me make room for rest?': '휴식을 위한 여유를 만드는 데 무엇이 도움이 될까요?',
+    'What support could help me feel more balanced?': '더 균형 잡힌 기분을 느끼기 위해 어떤 도움이 필요할까요?',
+    'What habit could support my personal growth?': '개인적인 성장에 도움이 될 습관은 무엇인가요?',
+    'What belief could I examine more closely?': '더 깊이 살펴보아야 할 나의 믿음은 무엇인가요?',
+    'What boundary would support this relationship?': '이 관계를 건강하게 지키는 경계는 무엇일까요?',
+    'How can I communicate my needs more clearly?': '내 필요를 어떻게 더 분명하게 전달할 수 있을까요?',
+    'What trade-off should I look at more closely?': '더 면밀히 살펴보아야 할 기회비용은 무엇인가요?',
+    'How can I compare my options thoughtfully?': '선택지들을 어떻게 신중하게 비교할 수 있을까요?',
+    'What can I approach differently?': '다르게 접근해 볼 수 있는 일은 무엇인가요?',
+    'What deserves my attention today?': '오늘 내가 가장 주의를 기울여야 할 것은 무엇인가요?',
+    'What small action could I try today?': '오늘 시도해 볼 수 있는 작은 행동은 무엇인가요?',
+    'What could help me make room for what matters this week?': '이번 주 중요한 일에 집중할 여유를 어떻게 만들 수 있을까요?',
+    'What habit can I practice this week?': '이번 주에 실천해 볼 습관은 무엇인가요?',
+    'What theme could I reflect on this month?': '이번 달에 성찰해 볼 주제는 무엇인가요?',
+    'What priority could I revisit before the month ends?': '이번 달이 끝나기 전에 다시 점검할 우선순위는 무엇인가요?',
+    'What could I learn or practice over the next three months?': '향후 3개월 동안 배우거나 실천할 수 있는 것은 무엇인가요?',
+    'What pattern might be worth noticing over the next three months?': '향후 3개월 동안 주목해 볼 만한 패턴은 무엇인가요?',
+    'What recurring theme could shape my choices over six months?': '향후 6개월간 나의 선택에 영향을 줄 반복되는 주제는 무엇인가요?',
+    'What long-term habit could I start exploring?': '새롭게 탐색해 볼 만한 장기적인 습관은 무엇인가요?',
+    'What values could guide me over the coming year?': '다가오는 한 해 동안 나를 이끌 가치는 무엇인가요?',
+    'What area of my life could benefit from steady attention?': '내 삶에서 꾸준한 관심이 필요한 영역은 어디인가요?'
+  },
+  es: {
+    Language: 'Idioma',
+    'Select {current} of {count} cards': 'Elige {current} de {count} cartas',
+    'Reveal card': 'Revelar carta',
+    Card: 'Carta',
+    Cards: 'Cartas',
+    Recommended: 'Recomendado',
+    'Your reading is ready.': 'Tu lectura está lista.',
+    'Daily Guidance': 'Guía diaria',
+    'A Sample Reading': 'Lectura de ejemplo',
+    'Your Reading with Mira': 'Tu lectura con Mira',
+    'AI-generated reflection': 'Reflexión generada por IA',
+    'The Celestial Synthesis': 'Síntesis celestial',
+    'Counsel & Direction': 'Consejo y dirección',
+    'Your Reading Is Paused': 'Tu lectura está en pausa',
+    'Revisit Today’s Reading': 'Volver a la lectura de hoy',
+    'Revisit Your Saved Reading': 'Volver a tu lectura guardada',
+    'Open Mira for a Personal Reading': 'Abrir Mira para una lectura personal',
+    'You’re browsing a sample of Mira.': 'Estás viendo un ejemplo de Mira.',
+    'You’re viewing a sample.': 'Estás viendo un ejemplo.',
+    'Making space for your reading…': 'Preparando el espacio para tu lectura…',
+    'Privacy & beta information': 'Privacidad e información beta',
+    'Google’s data-use terms': 'Condiciones de uso de datos de Google',
+    'Cloudflare’s privacy policy': 'Política de privacidad de Cloudflare',
+    'A Deeper Reading · $2.99 one-time': 'Lectura profunda · $2.99 pago único',
+    'A glimpse of what’s to come. Nothing to purchase today.': 'Un adelanto de lo que viene. Hoy no hay nada que comprar.',
+    'Personal readings are AI-generated. Tarot is for entertainment & self-reflection only (18+). Not medical, legal, or financial advice.': 'Las lecturas personales se generan con IA. El tarot es solo para entretenimiento y autorreflexión (18+). No constituye asesoramiento médico, legal ni financiero.',
+    Unknown: 'Desconocido',
+    'Local deck guidance': 'Guía del mazo local',
+    'Reading copied': 'Lectura copiada',
+    'Couldn’t share this reading.': 'No se pudo compartir esta lectura.',
+    'Draw Guidance Card (Free)': 'Sacar carta de guía (gratis)',
+    'Daily Limit Reached': 'Límite diario alcanzado',
+    'Reading Unavailable in Your Region': 'Lectura no disponible en tu región',
+    'Reading Error': 'Error de lectura',
+    'Draw Today’s Free Guidance (1 Card)': 'Sacar la guía gratuita de hoy (1 carta)',
+    'You’ve used today’s free reading. A new one will be waiting tomorrow.': 'Ya usaste tu lectura gratuita de hoy. Mañana tendrás una nueva disponible.',
+    'Free readings are resting for today. Come back tomorrow, or draw a daily card.': 'Las lecturas gratuitas descansan por hoy. Vuelve mañana o saca una carta diaria.',
+    'Personal readings are resting until next month. Your daily card is still here for you.': 'Las lecturas personales descansan hasta el próximo mes. Tu carta diaria sigue disponible.',
+    'Try a shorter, simpler question and draw again.': 'Prueba con una pregunta más corta y sencilla y vuelve a sacar.',
+    'Give the cards a moment, then try again.': 'Espera un momento y vuelve a intentarlo.',
+    'Personal readings aren’t available in your region yet. Your daily card is still here for you.': 'Las lecturas personales aún no están disponibles en tu región. Tu carta diaria sigue aquí para ti.',
+    'Mira couldn’t prepare a reading right now. You can still draw a daily card.': 'Mira no pudo preparar una lectura en este momento. Aún puedes sacar una carta diaria.',
+    'Try a timeframe of up to 24 months, or ask what you can reflect on today. This reading will use the timeframe shown above.': 'Prueba un plazo de hasta 24 meses o pregunta sobre qué puedes reflexionar hoy. Esta lectura usará el plazo mostrado arriba.',
+    'Mira is an adults-only tarot beta. Your daily card stays in your browser. For a personal reading, Mira sends your question, theme, timeframe, and cards to Google’s Gemini service. Google may use free-tier inputs and outputs to improve its products, including by human review. Please leave out names, contact details, and anything private.': 'Mira es una versión beta de tarot solo para adultos. Tu carta diaria permanece en tu navegador. Para una lectura personal, Mira envía tu pregunta, tema, plazo y cartas al servicio Gemini de Google. Google puede usar las entradas y salidas del nivel gratuito para mejorar sus productos, incluida la revisión humana. Evita incluir nombres, datos de contacto o información privada.',
+    'Your latest reading stays in this browser until replaced or cleared. Clear site data in your browser to remove it. Mira keeps aggregate visit, draw and reading counts. For rate limits, it uses a pseudonymous browser identifier and a keyed digest derived from your IP address. Mira does not store your question or reading on its servers. Cloudflare hosts the site and processes incoming connections.': 'Tu última lectura permanece en este navegador hasta que se reemplace o borre. Borra los datos del sitio en tu navegador para eliminarla. Mira solo guarda conteos agregados de visitas, tiradas y lecturas; para limitar la frecuencia usa un identificador seudónimo del navegador y un resumen cifrado de tu IP. Mira no almacena tu pregunta ni tu lectura en sus servidores. Cloudflare aloja el sitio y procesa las conexiones.',
+    'For personal readings, Mira shares your question and spread with Google’s AI service. Keep names, birth dates, and sensitive details out of your question.': 'Para lecturas personales, Mira comparte tu pregunta y tirada con el servicio de IA de Google. Mantén nombres, fechas de nacimiento y datos sensibles fuera de tu pregunta.',
+    'Guidance Card': 'Carta de guía',
+    'Three-Card Spread': 'Tirada de tres cartas',
+    'Four-Card Spread': 'Tirada de cuatro cartas',
+    'Five-Card Spread': 'Tirada de cinco cartas',
+    'Love & Romance': 'Amor y romance',
+    Connection: 'Conexión',
+    'Career & Work': 'Carrera y trabajo',
+    'Work priorities': 'Prioridades laborales',
+    'Education & Studies': 'Educación y estudios',
+    'Study habits': 'Hábitos de estudio',
+    'Wealth & Finance': 'Riqueza y finanzas',
+    'Financial habits': 'Hábitos financieros',
+    'Health & Well-being': 'Salud y bienestar',
+    'Self-care': 'Autocuidado',
+    'Personal Growth': 'Crecimiento personal',
+    Growth: 'Crecimiento',
+    Relationships: 'Relaciones',
+    'Relationship patterns': 'Patrones de relación',
+    'Life Decisions': 'Decisiones de vida',
+    'Decision-making': 'Toma de decisiones',
+    General: 'General',
+    'Daily Fortune': 'Fortuna diaria',
+    Today: 'Hoy',
+    'Weekly Fortune': 'Fortuna semanal',
+    'The next 7 days': 'Los próximos 7 días',
+    'Monthly Fortune': 'Fortuna mensual',
+    'This month': 'Este mes',
+    'Next 3 Months': 'Próximos 3 meses',
+    'The next 3 months': 'Los próximos 3 meses',
+    'Next 6 Months': 'Próximos 6 meses',
+    'The next 6 months': 'Los próximos 6 meses',
+    'Year Ahead': 'Año por delante',
+    'The next 12 months': 'Los próximos 12 meses',
+    'Present situation': 'Situación actual',
+    'Within 1 week': 'En 1 semana',
+    'Within 1 month': 'En 1 mes',
+    'Within 3 months': 'En 3 meses',
+    'Within 6 months': 'En 6 meses',
+    'Within 12 months': 'En 12 meses',
+    'Long-term overview — Up to 24 months': 'Visión a largo plazo — Hasta 24 meses',
+    Guidance: 'Guía',
+    Past: 'Pasado',
+    Present: 'Presente',
+    'Potential Future': 'Futuro potencial',
+    Situation: 'Situación',
+    Challenge: 'Desafío',
+    Influence: 'Influencia',
+    Advice: 'Consejo',
+    Obstacle: 'Obstáculo',
+    'Hidden Factor': 'Factor oculto',
+    'Potential Outcome': 'Resultado potencial',
+    'Today’s Guidance': 'Guía de hoy',
+    'Early Week — Theme': 'Inicio de semana — Tema',
+    'Midweek — Focus': 'Mitad de semana — Enfoque',
+    'Late Week — Reflection': 'Fin de semana — Reflexión',
+    'Overall Energy': 'Energía general',
+    'Career & Studies': 'Carrera y estudios',
+    'Love & Relationships': 'Amor y relaciones',
+    'Month 1 — Theme': 'Mes 1 — Tema',
+    'Month 2 — Theme': 'Mes 2 — Tema',
+    'Month 3 — Theme': 'Mes 3 — Tema',
+    'Overall Guidance': 'Guía general',
+    'Starting Point': 'Punto de partida',
+    'Early Phase — Theme': 'Fase inicial — Tema',
+    'Middle Phase — Theme': 'Fase media — Tema',
+    'Later Phase — Possibilities': 'Fase final — Posibilidades',
+    'Early Year — Theme': 'Inicio del año — Tema',
+    'Midyear — Focus': 'Mitad de año — Enfoque',
+    'Later Year — Possibilities': 'Final del año — Posibilidades',
+    'Opening Theme': 'Tema inicial',
+    Focus: 'Enfoque',
+    'Developing Theme': 'Tema en desarrollo',
+    'Later Possibilities': 'Posibilidades futuras',
+    'Middle Phase — Focus': 'Fase media — Enfoque',
+    'Earlier Pattern': 'Patrón previo',
+    'Current Focus': 'Enfoque actual',
+    'Possible Direction': 'Dirección posible',
+    'Current Situation': 'Situación actual',
+    'Practical Guidance': 'Guía práctica',
+    'Overlooked Factor': 'Factor pasado por alto',
+    'What should I understand about my current relationship?': '¿Qué debería comprender sobre mi relación actual?',
+    'What patterns should I reflect on in my love life?': '¿Sobre qué patrones debería reflexionar en mi vida amorosa?',
+    'What should I focus on in my career over the next three months?': '¿En qué debería enfocarme en mi carrera durante los próximos tres meses?',
+    'What should I consider before changing jobs?': '¿Qué debería considerar antes de cambiar de trabajo?',
+    'How can I improve my focus and study habits?': '¿Cómo puedo mejorar mi concentración y hábitos de estudio?',
+    'What challenges should I prepare for in my studies?': '¿Para qué desafíos debería prepararme en mis estudios?',
+    'What should I reflect on regarding my financial habits?': '¿Sobre qué debería reflexionar respecto a mis hábitos financieros?',
+    'What spending habits reflect my priorities?': '¿Qué hábitos de gasto reflejan mis prioridades?',
+    'What helps me make room for rest?': '¿Qué me ayuda a hacer espacio para el descanso?',
+    'What support could help me feel more balanced?': '¿Qué apoyo podría ayudarme a sentirme más equilibrado?',
+    'What habit could support my personal growth?': '¿Qué hábito podría apoyar mi crecimiento personal?',
+    'What belief could I examine more closely?': '¿Qué creencia podría examinar más de cerca?',
+    'What boundary would support this relationship?': '¿Qué límite apoyaría esta relación?',
+    'How can I communicate my needs more clearly?': '¿Cómo puedo comunicar mis necesidades con más claridad?',
+    'What trade-off should I look at more closely?': '¿Qué compromiso o intercambio debería analizar más de cerca?',
+    'How can I compare my options thoughtfully?': '¿Cómo puedo comparar mis opciones con detenimiento?',
+    'What can I approach differently?': '¿Qué puedo abordar de manera diferente?',
+    'What deserves my attention today?': '¿Qué merece mi atención hoy?',
+    'What small action could I try today?': '¿Qué pequeña acción podría intentar hoy?',
+    'What could help me make room for what matters this week?': '¿Qué podría ayudarme a hacer espacio para lo importante esta semana?',
+    'What habit can I practice this week?': '¿Qué hábito puedo practicar esta semana?',
+    'What theme could I reflect on this month?': '¿Sobre qué tema podría reflexionar este mes?',
+    'What priority could I revisit before the month ends?': '¿Qué prioridad podría revisar antes de que termine el mes?',
+    'What could I learn or practice over the next three months?': '¿Qué podría aprender o practicar durante los próximos tres meses?',
+    'What pattern might be worth noticing over the next three months?': '¿Qué patrón valdría la pena notar en los próximos tres meses?',
+    'What recurring theme could shape my choices over six months?': '¿Qué tema recurrente podría dar forma a mis decisiones en seis meses?',
+    'What long-term habit could I start exploring?': '¿Qué hábito a largo plazo podría empezar a explorar?',
+    'What values could guide me over the coming year?': '¿Qué valores podrían guiarme durante el próximo año?',
+    'What area of my life could benefit from steady attention?': '¿Qué área de mi vida se beneficiaría de una atención constante?'
+  },
+  'pt-BR': {
+    Language: 'Idioma',
+    'Select {current} of {count} cards': 'Escolha {current} de {count} cartas',
+    'Reveal card': 'Revelar carta',
+    Card: 'Carta',
+    Cards: 'Cartas',
+    Recommended: 'Recomendado',
+    'Your reading is ready.': 'Sua leitura está pronta.',
+    'Daily Guidance': 'Orientação diária',
+    'A Sample Reading': 'Leitura de exemplo',
+    'Your Reading with Mira': 'Sua leitura com Mira',
+    'AI-generated reflection': 'Reflexão gerada por IA',
+    'The Celestial Synthesis': 'Síntese celestial',
+    'Counsel & Direction': 'Conselho e direção',
+    'Your Reading Is Paused': 'Sua leitura está pausada',
+    'Revisit Today’s Reading': 'Rever a leitura de hoje',
+    'Revisit Your Saved Reading': 'Rever sua leitura salva',
+    'Open Mira for a Personal Reading': 'Abrir Mira para uma leitura pessoal',
+    'You’re browsing a sample of Mira.': 'Você está navegando por um exemplo da Mira.',
+    'You’re viewing a sample.': 'Você está vendo um exemplo.',
+    'Making space for your reading…': 'Preparando o espaço para sua leitura…',
+    'Privacy & beta information': 'Privacidade e informações do beta',
+    'Google’s data-use terms': 'Termos de uso de dados do Google',
+    'Cloudflare’s privacy policy': 'Política de privacidade da Cloudflare',
+    'A Deeper Reading · $2.99 one-time': 'Leitura profunda · $2.99 pagamento único',
+    'A glimpse of what’s to come. Nothing to purchase today.': 'Uma prévia do que está por vir. Nada a comprar hoje.',
+    'Personal readings are AI-generated. Tarot is for entertainment & self-reflection only (18+). Not medical, legal, or financial advice.': 'Leituras pessoais são geradas por IA. O tarô é apenas para entretenimento e autorreflexão (18+). Não é aconselhamento médico, jurídico ou financeiro.',
+    Unknown: 'Desconhecido',
+    'Local deck guidance': 'Orientação do baralho local',
+    'Reading copied': 'Leitura copiada',
+    'Couldn’t share this reading.': 'Não foi possível compartilhar esta leitura.',
+    'Draw Guidance Card (Free)': 'Tirar carta de orientação (grátis)',
+    'Daily Limit Reached': 'Limite diário atingido',
+    'Reading Unavailable in Your Region': 'Leitura indisponível na sua região',
+    'Reading Error': 'Erro de leitura',
+    'Draw Today’s Free Guidance (1 Card)': 'Tirar a orientação gratuita de hoje (1 carta)',
+    'You’ve used today’s free reading. A new one will be waiting tomorrow.': 'Você já usou a leitura gratuita de hoje. Uma nova estará esperando amanhã.',
+    'Free readings are resting for today. Come back tomorrow, or draw a daily card.': 'As leituras gratuitas estão descansando por hoje. Volte amanhã ou tire uma carta diária.',
+    'Personal readings are resting until next month. Your daily card is still here for you.': 'As leituras pessoais estão pausadas até o próximo mês. Sua carta diária continua disponível.',
+    'Try a shorter, simpler question and draw again.': 'Tente uma pergunta mais curta e simples e tire novamente.',
+    'Give the cards a moment, then try again.': 'Dê um momento às cartas e tente novamente.',
+    'Personal readings aren’t available in your region yet. Your daily card is still here for you.': 'Leituras pessoais ainda não estão disponíveis na sua região. Sua carta diária continua aqui.',
+    'Mira couldn’t prepare a reading right now. You can still draw a daily card.': 'A Mira não conseguiu preparar uma leitura agora. Você ainda pode tirar uma carta diária.',
+    'Try a timeframe of up to 24 months, or ask what you can reflect on today. This reading will use the timeframe shown above.': 'Tente um prazo de até 24 meses ou pergunte sobre o que refletir hoje. Esta leitura usará o prazo mostrado acima.',
+    'Mira is an adults-only tarot beta. Your daily card stays in your browser. For a personal reading, Mira sends your question, theme, timeframe, and cards to Google’s Gemini service. Google may use free-tier inputs and outputs to improve its products, including by human review. Please leave out names, contact details, and anything private.': 'Mira é um beta de tarô apenas para adultos. Sua carta diária fica no seu navegador. Para uma leitura pessoal, a Mira envia sua pergunta, tema, prazo e cartas ao serviço Gemini do Google. O Google pode usar entradas e saídas da camada gratuita para melhorar seus produtos, inclusive com revisão humana. Evite incluir nomes, contatos ou dados privados.',
+    'Your latest reading stays in this browser until replaced or cleared. Clear site data in your browser to remove it. Mira keeps aggregate visit, draw and reading counts. For rate limits, it uses a pseudonymous browser identifier and a keyed digest derived from your IP address. Mira does not store your question or reading on its servers. Cloudflare hosts the site and processes incoming connections.': 'Sua última leitura fica neste navegador até ser substituída ou limpa. Limpe os dados do site no navegador para removê-la. A Mira mantém apenas contagens agregadas de visitas, tiragens e leituras; para limites de taxa, usa um identificador pseudônimo do navegador e um resumo criptográfico do seu IP. A Mira não armazena sua pergunta ou leitura nos servidores. A Cloudflare hospeda o site e processa as conexões.',
+    'For personal readings, Mira shares your question and spread with Google’s AI service. Keep names, birth dates, and sensitive details out of your question.': 'Para leituras pessoais, a Mira compartilha sua pergunta e tiragem com o serviço de IA do Google. Deixe nomes, datas de nascimento e detalhes sensíveis fora da pergunta.',
+    'Guidance Card': 'Carta de orientação',
+    'Three-Card Spread': 'Tiragem de três cartas',
+    'Four-Card Spread': 'Tiragem de quatro cartas',
+    'Five-Card Spread': 'Tiragem de cinco cartas',
+    'Love & Romance': 'Amor e romance',
+    Connection: 'Conexão',
+    'Career & Work': 'Carreira e trabalho',
+    'Work priorities': 'Prioridades de trabalho',
+    'Education & Studies': 'Educação e estudos',
+    'Study habits': 'Hábitos de estudo',
+    'Wealth & Finance': 'Riqueza e finanças',
+    'Financial habits': 'Hábitos financeiros',
+    'Health & Well-being': 'Saúde e bem-estar',
+    'Self-care': 'Autocuidado',
+    'Personal Growth': 'Crescimento pessoal',
+    Growth: 'Crescimento',
+    Relationships: 'Relacionamentos',
+    'Relationship patterns': 'Padrões de relacionamento',
+    'Life Decisions': 'Decisões de vida',
+    'Decision-making': 'Tomada de decisão',
+    General: 'Geral',
+    'Daily Fortune': 'Previsão diária',
+    Today: 'Hoje',
+    'Weekly Fortune': 'Previsão semanal',
+    'The next 7 days': 'Os próximos 7 dias',
+    'Monthly Fortune': 'Previsão mensal',
+    'This month': 'Este mês',
+    'Next 3 Months': 'Próximos 3 meses',
+    'The next 3 months': 'Os próximos 3 meses',
+    'Next 6 Months': 'Próximos 6 meses',
+    'The next 6 months': 'Os próximos 6 meses',
+    'Year Ahead': 'Ano pela frente',
+    'The next 12 months': 'Os próximos 12 meses',
+    'Present situation': 'Situação atual',
+    'Within 1 week': 'Em 1 semana',
+    'Within 1 month': 'Em 1 mês',
+    'Within 3 months': 'Em 3 meses',
+    'Within 6 months': 'Em 6 meses',
+    'Within 12 months': 'Em 12 meses',
+    'Long-term overview — Up to 24 months': 'Visão de longo prazo — Até 24 meses',
+    Guidance: 'Orientação',
+    Past: 'Passado',
+    Present: 'Presente',
+    'Potential Future': 'Futuro potencial',
+    Situation: 'Situação',
+    Challenge: 'Desafio',
+    Influence: 'Influência',
+    Advice: 'Conselho',
+    Obstacle: 'Obstáculo',
+    'Hidden Factor': 'Fator oculto',
+    'Potential Outcome': 'Resultado potencial',
+    'Today’s Guidance': 'Orientação de hoje',
+    'Early Week — Theme': 'Início da semana — Tema',
+    'Midweek — Focus': 'Meio da semana — Foco',
+    'Late Week — Reflection': 'Fim da semana — Reflexão',
+    'Overall Energy': 'Energia geral',
+    'Career & Studies': 'Carreira e estudos',
+    'Love & Relationships': 'Amor e relacionamentos',
+    'Month 1 — Theme': 'Mês 1 — Tema',
+    'Month 2 — Theme': 'Mês 2 — Tema',
+    'Month 3 — Theme': 'Mês 3 — Tema',
+    'Overall Guidance': 'Orientação geral',
+    'Starting Point': 'Ponto de partida',
+    'Early Phase — Theme': 'Fase inicial — Tema',
+    'Middle Phase — Theme': 'Fase média — Tema',
+    'Later Phase — Possibilities': 'Fase final — Possibilidades',
+    'Early Year — Theme': 'Início do ano — Tema',
+    'Midyear — Focus': 'Meio do ano — Foco',
+    'Later Year — Possibilities': 'Fim do ano — Possibilidades',
+    'Opening Theme': 'Tema inicial',
+    Focus: 'Foco',
+    'Developing Theme': 'Tema em desenvolvimento',
+    'Later Possibilities': 'Possibilidades futuras',
+    'Middle Phase — Focus': 'Fase média — Foco',
+    'Earlier Pattern': 'Padrão anterior',
+    'Current Focus': 'Foco atual',
+    'Possible Direction': 'Direção possível',
+    'Current Situation': 'Situação atual',
+    'Practical Guidance': 'Orientação prática',
+    'Overlooked Factor': 'Fator negligenciado',
+    'What should I understand about my current relationship?': 'O que devo compreender sobre meu relacionamento atual?',
+    'What patterns should I reflect on in my love life?': 'Sobre quais padrões devo refletir na minha vida amorosa?',
+    'What should I focus on in my career over the next three months?': 'Em que devo focar na minha carreira nos próximos três meses?',
+    'What should I consider before changing jobs?': 'O que devo considerar antes de mudar de emprego?',
+    'How can I improve my focus and study habits?': 'Como posso melhorar meu foco e hábitos de estudo?',
+    'What challenges should I prepare for in my studies?': 'Para quais desafios devo me preparar nos estudos?',
+    'What should I reflect on regarding my financial habits?': 'Sobre o que devo refletir em relação aos meus hábitos financeiros?',
+    'What spending habits reflect my priorities?': 'Quais hábitos de consumo refletem minhas prioridades?',
+    'What helps me make room for rest?': 'O que me ajuda a abrir espaço para o descanso?',
+    'What support could help me feel more balanced?': 'Que apoio pode me ajudar a me sentir mais equilibrado?',
+    'What habit could support my personal growth?': 'Qual hábito pode apoiar meu crescimento pessoal?',
+    'What belief could I examine more closely?': 'Qual crença eu poderia examinar mais de perto?',
+    'What boundary would support this relationship?': 'Qual limite apoiaria este relacionamento?',
+    'How can I communicate my needs more clearly?': 'Como posso comunicar minhas necessidades com mais clareza?',
+    'What trade-off should I look at more closely?': 'Qual escolha ou concessão devo analisar mais de perto?',
+    'How can I compare my options thoughtfully?': 'Como posso comparar minhas opções com cuidado?',
+    'What can I approach differently?': 'O que posso abordar de forma diferente?',
+    'What deserves my attention today?': 'O que merece minha atenção hoje?',
+    'What small action could I try today?': 'Qual pequena ação posso tentar hoje?',
+    'What could help me make room for what matters this week?': 'O que pode me ajudar a abrir espaço para o que importa esta semana?',
+    'What habit can I practice this week?': 'Qual hábito posso praticar esta semana?',
+    'What theme could I reflect on this month?': 'Sobre qual tema posso refletir este mês?',
+    'What priority could I revisit before the month ends?': 'Qual prioridade posso revisar antes do fim do mês?',
+    'What could I learn or practice over the next three months?': 'O que posso aprender ou praticar nos próximos três meses?',
+    'What pattern might be worth noticing over the next three months?': 'Qual padrão vale a pena observar nos próximos três meses?',
+    'What recurring theme could shape my choices over six months?': 'Qual tema recorrente pode moldar minhas escolhas em seis meses?',
+    'What long-term habit could I start exploring?': 'Qual hábito de longo prazo posso começar a explorar?',
+    'What values could guide me over the coming year?': 'Quais valores podem me guiar no próximo ano?',
+    'What area of my life could benefit from steady attention?': 'Qual área da minha vida se beneficiaria de atenção constante?'
+  },
+  id: {
+    Language: 'Bahasa',
+    'Select {current} of {count} cards': 'Pilih {current} dari {count} kartu',
+    'Reveal card': 'Buka kartu',
+    Card: 'Kartu',
+    Cards: 'Kartu',
+    Recommended: 'Direkomendasikan',
+    'Your reading is ready.': 'Bacaan Anda siap.',
+    'Daily Guidance': 'Panduan Harian',
+    'A Sample Reading': 'Contoh Bacaan',
+    'Your Reading with Mira': 'Bacaan Anda bersama Mira',
+    'AI-generated reflection': 'Refleksi yang dihasilkan AI',
+    'The Celestial Synthesis': 'Sintesis Menyeluruh',
+    'Counsel & Direction': 'Saran & Arah',
+    'Your Reading Is Paused': 'Bacaan Anda Dijeda',
+    'Revisit Today’s Reading': 'Lihat Kembali Bacaan Hari Ini',
+    'Revisit Your Saved Reading': 'Lihat Kembali Bacaan Tersimpan',
+    'Open Mira for a Personal Reading': 'Buka Mira untuk Bacaan Pribadi',
+    'You’re browsing a sample of Mira.': 'Anda sedang melihat contoh Mira.',
+    'You’re viewing a sample.': 'Anda sedang melihat contoh.',
+    'Making space for your reading…': 'Menyiapkan ruang untuk bacaan Anda…',
+    'Privacy & beta information': 'Privasi & informasi beta',
+    'Google’s data-use terms': 'Ketentuan penggunaan data Google',
+    'Cloudflare’s privacy policy': 'Kebijakan privasi Cloudflare',
+    'A Deeper Reading · $2.99 one-time': 'Bacaan Mendalam · $2.99 sekali bayar',
+    'A glimpse of what’s to come. Nothing to purchase today.': 'Sekilas tentang fitur mendatang. Tidak ada pembelian hari ini.',
+    'Personal readings are AI-generated. Tarot is for entertainment & self-reflection only (18+). Not medical, legal, or financial advice.': 'Bacaan pribadi dibuat oleh AI. Tarot hanya untuk hiburan & refleksi diri (18+). Bukan saran medis, hukum, atau keuangan.',
+    Unknown: 'Tidak diketahui',
+    'Local deck guidance': 'Panduan dek lokal',
+    'Reading copied': 'Bacaan disalin',
+    'Couldn’t share this reading.': 'Tidak dapat membagikan bacaan ini.',
+    'Draw Guidance Card (Free)': 'Tarik kartu panduan (gratis)',
+    'Daily Limit Reached': 'Batas harian tercapai',
+    'Reading Unavailable in Your Region': 'Bacaan tidak tersedia di wilayah Anda',
+    'Reading Error': 'Gagal memuat bacaan',
+    'Draw Today’s Free Guidance (1 Card)': 'Tarik panduan gratis hari ini (1 kartu)',
+    'You’ve used today’s free reading. A new one will be waiting tomorrow.': 'Anda sudah menggunakan bacaan gratis hari ini. Bacaan baru tersedia besok.',
+    'Free readings are resting for today. Come back tomorrow, or draw a daily card.': 'Bacaan gratis sedang beristirahat hari ini. Kembali besok atau tarik kartu harian.',
+    'Personal readings are resting until next month. Your daily card is still here for you.': 'Bacaan pribadi beristirahat hingga bulan depan. Kartu harian Anda tetap tersedia.',
+    'Try a shorter, simpler question and draw again.': 'Coba pertanyaan yang lebih singkat dan sederhana lalu tarik lagi.',
+    'Give the cards a moment, then try again.': 'Beri kartu waktu sejenak, lalu coba lagi.',
+    'Personal readings aren’t available in your region yet. Your daily card is still here for you.': 'Bacaan pribadi belum tersedia di wilayah Anda. Kartu harian Anda tetap tersedia.',
+    'Mira couldn’t prepare a reading right now. You can still draw a daily card.': 'Mira belum dapat menyiapkan bacaan saat ini. Anda masih bisa menarik kartu harian.',
+    'Try a timeframe of up to 24 months, or ask what you can reflect on today. This reading will use the timeframe shown above.': 'Coba rentang waktu hingga 24 bulan, atau tanyakan hal yang bisa direnungkan hari ini. Bacaan ini menggunakan rentang waktu di atas.',
+    'Mira is an adults-only tarot beta. Your daily card stays in your browser. For a personal reading, Mira sends your question, theme, timeframe, and cards to Google’s Gemini service. Google may use free-tier inputs and outputs to improve its products, including by human review. Please leave out names, contact details, and anything private.': 'Mira adalah beta tarot khusus dewasa. Kartu harian Anda tetap di browser. Untuk bacaan pribadi, Mira mengirim pertanyaan, tema, rentang waktu, dan kartu ke layanan Gemini Google. Google dapat menggunakan input dan output tingkat gratis untuk meningkatkan produknya, termasuk tinjauan manusia. Harap hindari nama, kontak, atau hal pribadi.',
+    'Your latest reading stays in this browser until replaced or cleared. Clear site data in your browser to remove it. Mira keeps aggregate visit, draw and reading counts. For rate limits, it uses a pseudonymous browser identifier and a keyed digest derived from your IP address. Mira does not store your question or reading on its servers. Cloudflare hosts the site and processes incoming connections.': 'Bacaan terbaru Anda tetap di browser ini hingga diganti atau dihapus. Hapus data situs di browser untuk menghilangkannya. Mira hanya menyimpan jumlah agregat kunjungan, tarikan, dan bacaan; untuk batas laju digunakan pengenal browser samaran dan ringkasan terenkripsi dari IP Anda. Mira tidak menyimpan pertanyaan atau bacaan di server. Cloudflare menghosting situs ini.',
+    'For personal readings, Mira shares your question and spread with Google’s AI service. Keep names, birth dates, and sensitive details out of your question.': 'Untuk bacaan pribadi, Mira membagikan pertanyaan dan tebaran Anda ke layanan AI Google. Jauhkan nama, tanggal lahir, dan detail sensitif dari pertanyaan Anda.',
+    'Guidance Card': 'Kartu Panduan',
+    'Three-Card Spread': 'Tebaran Tiga Kartu',
+    'Four-Card Spread': 'Tebaran Empat Kartu',
+    'Five-Card Spread': 'Tebaran Lima Kartu',
+    'Love & Romance': 'Cinta & Romansa',
+    Connection: 'Koneksi',
+    'Career & Work': 'Karier & Pekerjaan',
+    'Work priorities': 'Prioritas kerja',
+    'Education & Studies': 'Pendidikan & Studi',
+    'Study habits': 'Kebiasaan belajar',
+    'Wealth & Finance': 'Kekayaan & Keuangan',
+    'Financial habits': 'Kebiasaan keuangan',
+    'Health & Well-being': 'Kesehatan & Kesejahteraan',
+    'Self-care': 'Perawatan diri',
+    'Personal Growth': 'Pertumbuhan Pribadi',
+    Growth: 'Pertumbuhan',
+    Relationships: 'Hubungan',
+    'Relationship patterns': 'Pola hubungan',
+    'Life Decisions': 'Keputusan Hidup',
+    'Decision-making': 'Pengambilan keputusan',
+    General: 'Umum',
+    'Daily Fortune': 'Ramalan Harian',
+    Today: 'Hari ini',
+    'Weekly Fortune': 'Ramalan Mingguan',
+    'The next 7 days': '7 hari ke depan',
+    'Monthly Fortune': 'Ramalan Bulanan',
+    'This month': 'Bulan ini',
+    'Next 3 Months': '3 Bulan ke Depan',
+    'The next 3 months': '3 bulan ke depan',
+    'Next 6 Months': '6 Bulan ke Depan',
+    'The next 6 months': '6 bulan ke depan',
+    'Year Ahead': 'Tahun Mendatang',
+    'The next 12 months': '12 bulan ke depan',
+    'Present situation': 'Situasi saat ini',
+    'Within 1 week': 'Dalam 1 minggu',
+    'Within 1 month': 'Dalam 1 bulan',
+    'Within 3 months': 'Dalam 3 bulan',
+    'Within 6 months': 'Dalam 6 bulan',
+    'Within 12 months': 'Dalam 12 bulan',
+    'Long-term overview — Up to 24 months': 'Gambaran jangka panjang — Hingga 24 bulan',
+    Guidance: 'Panduan',
+    Past: 'Masa Lalu',
+    Present: 'Masa Kini',
+    'Potential Future': 'Potensi Masa Depan',
+    Situation: 'Situasi',
+    Challenge: 'Tantangan',
+    Influence: 'Pengaruh',
+    Advice: 'Saran',
+    Obstacle: 'Hambatan',
+    'Hidden Factor': 'Faktor Tersembunyi',
+    'Potential Outcome': 'Potensi Hasil',
+    'Today’s Guidance': 'Panduan Hari Ini',
+    'Early Week — Theme': 'Awal Minggu — Tema',
+    'Midweek — Focus': 'Pertengahan Minggu — Fokus',
+    'Late Week — Reflection': 'Akhir Minggu — Refleksi',
+    'Overall Energy': 'Energi Keseluruhan',
+    'Career & Studies': 'Karier & Studi',
+    'Love & Relationships': 'Cinta & Hubungan',
+    'Month 1 — Theme': 'Bulan 1 — Tema',
+    'Month 2 — Theme': 'Bulan 2 — Tema',
+    'Month 3 — Theme': 'Bulan 3 — Tema',
+    'Overall Guidance': 'Panduan Keseluruhan',
+    'Starting Point': 'Titik Awal',
+    'Early Phase — Theme': 'Fase Awal — Tema',
+    'Middle Phase — Theme': 'Fase Tengah — Tema',
+    'Later Phase — Possibilities': 'Fase Akhir — Kemungkinan',
+    'Early Year — Theme': 'Awal Tahun — Tema',
+    'Midyear — Focus': 'Pertengahan Tahun — Fokus',
+    'Later Year — Possibilities': 'Akhir Tahun — Kemungkinan',
+    'Opening Theme': 'Tema Pembuka',
+    Focus: 'Fokus',
+    'Developing Theme': 'Tema Berkembang',
+    'Later Possibilities': 'Kemungkinan Mendatang',
+    'Middle Phase — Focus': 'Fase Tengah — Fokus',
+    'Earlier Pattern': 'Pola Sebelumnya',
+    'Current Focus': 'Fokus Saat Ini',
+    'Possible Direction': 'Arah yang Mungkin',
+    'Current Situation': 'Situasi Saat Ini',
+    'Practical Guidance': 'Panduan Praktis',
+    'Overlooked Factor': 'Faktor yang Terlewat',
+    'What should I understand about my current relationship?': 'Apa yang perlu saya pahami tentang hubungan saya saat ini?',
+    'What patterns should I reflect on in my love life?': 'Pola apa yang perlu saya renungkan dalam kehidupan cinta saya?',
+    'What should I focus on in my career over the next three months?': 'Apa yang perlu saya fokuskan dalam karier selama tiga bulan ke depan?',
+    'What should I consider before changing jobs?': 'Apa yang perlu saya pertimbangkan sebelum berganti pekerjaan?',
+    'How can I improve my focus and study habits?': 'Bagaimana saya bisa meningkatkan fokus dan kebiasaan belajar?',
+    'What challenges should I prepare for in my studies?': 'Tantangan apa yang perlu saya siapkan dalam studi saya?',
+    'What should I reflect on regarding my financial habits?': 'Apa yang perlu saya renungkan terkait kebiasaan keuangan saya?',
+    'What spending habits reflect my priorities?': 'Kebiasaan belanja apa yang mencerminkan prioritas saya?',
+    'What helps me make room for rest?': 'Apa yang membantu saya memberi ruang untuk beristirahat?',
+    'What support could help me feel more balanced?': 'Dukungan apa yang dapat membantu saya merasa lebih seimbang?',
+    'What habit could support my personal growth?': 'Kebiasaan apa yang dapat mendukung pertumbuhan pribadi saya?',
+    'What belief could I examine more closely?': 'Keyakinan apa yang bisa saya telaah lebih dekat?',
+    'What boundary would support this relationship?': 'Batasan apa yang akan mendukung hubungan ini?',
+    'How can I communicate my needs more clearly?': 'Bagaimana saya bisa mengomunikasikan kebutuhan saya dengan lebih jelas?',
+    'What trade-off should I look at more closely?': 'Pertimbangan untung-rugi apa yang perlu saya lihat lebih dekat?',
+    'How can I compare my options thoughtfully?': 'Bagaimana saya bisa membandingkan pilihan dengan bijak?',
+    'What can I approach differently?': 'Apa yang bisa saya dekati dengan cara berbeda?',
+    'What deserves my attention today?': 'Apa yang layak mendapat perhatian saya hari ini?',
+    'What small action could I try today?': 'Tindakan kecil apa yang bisa saya coba hari ini?',
+    'What could help me make room for what matters this week?': 'Apa yang membantu saya memberi ruang bagi hal penting minggu ini?',
+    'What habit can I practice this week?': 'Kebiasaan apa yang bisa saya latih minggu ini?',
+    'What theme could I reflect on this month?': 'Tema apa yang bisa saya renungkan bulan ini?',
+    'What priority could I revisit before the month ends?': 'Prioritas apa yang bisa saya tinjau ulang sebelum bulan berakhir?',
+    'What could I learn or practice over the next three months?': 'Apa yang bisa saya pelajari atau praktikkan dalam tiga bulan ke depan?',
+    'What pattern might be worth noticing over the next three months?': 'Pola apa yang layak diperhatikan dalam tiga bulan ke depan?',
+    'What recurring theme could shape my choices over six months?': 'Tema berulang apa yang dapat membentuk pilihan saya selama enam bulan?',
+    'What long-term habit could I start exploring?': 'Kebiasaan jangka panjang apa yang bisa mulai saya jelajahi?',
+    'What values could guide me over the coming year?': 'Nilai-nilai apa yang dapat membimbing saya selama setahun mendatang?',
+    'What area of my life could benefit from steady attention?': 'Area hidup saya mana yang akan terbantu oleh perhatian yang konsisten?'
+  }
+};
+
+return { EXTRA_SHORT, DECK_NAMES, DAILY_MEANINGS };
+})();
+
+function matchLocale(tag = '') {
+  const normalized = tag.toLowerCase();
+  if (/^zh(?:-|$)/.test(normalized)) {
+    return /(?:^|-)(hant|tw|hk|mo)(?:-|$)/.test(normalized) ? 'zh-TW' : 'zh-CN';
+  }
+  const primary = normalized.split('-')[0];
+  return SUPPORTED_LANGUAGES.find(({ code }) => code.toLowerCase().split('-')[0] === primary)?.code;
+}
+
+function localizedText(locale, text) {
+  return EXTRA_SHORT[locale]?.[text] ?? text;
+}
+
+function localizedCard(locale, card) {
+  return DECK_NAMES[locale]?.[card.id] ?? card.name;
+}
+
+function localizedMeaning(locale, card) {
+  const reversed = card.orientation === 'reversed';
+  const localized = DAILY_MEANINGS[locale]?.[card.id]?.[Number(reversed)];
+  if (localized) {
+    // Minor-card snippets include a suit/rank prefix already shown in the card heading.
+    const separator = localized.indexOf('：');
+    return card.arcana === 'minor' && separator !== -1 ? localized.slice(separator + 1) : localized;
+  }
+  return reversed ? card.reversedMeaning : card.uprightMeaning;
+}
+const element = id => document.getElementById(id);
+const defaultPrimaryLabel = element('btn-start-draw').textContent;
+const questionInput = element('question-input');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const topicPrompts = {
+  Love: 'What can you ask directly or communicate more clearly?',
+  Career: 'What reversible step could help you learn more about your options?',
+  Education: 'What small change could make your next study session more focused?',
+  Wealth: 'What spending pattern could you observe or record without judgment?',
+  Health: 'Where could you make room for rest or seek trusted support?',
+  Growth: 'What small habit could you practice and revisit?',
+  Relationships: 'What boundary or conversation would help you show up more clearly?',
+  Decisions: 'What matters most to you, and what information would help you compare your options?',
+  General: 'What could you observe or try before deciding what comes next?'
+};
+const boundaries = {
+  Love: 'Use this to reflect on your own needs and observations. Ask the other person directly about their perspective.',
+  Wealth: 'Use this to reflect on habits and priorities. Financial decisions call for evidence and qualified guidance.',
+  Health: 'Use this for general self-care reflection. A qualified health professional can help with symptoms or treatment questions.'
+};
+
+const selection = { category: 'specific', topic: 'General', timeframe: 'quarter', spread: 3 };
+let session;
+let resultTimer;
+
+const hasTopic = () => selection.category === 'specific';
+const recommendation = () => hasTopic()
+  ? (['Relationships', 'Decisions'].includes(selection.topic) ? 5 : 3)
+  : fortunes[selection.topic][2];
+
+const localePreference = 'mira-ui-language';
+let storedLocale;
+try { storedLocale = localStorage.getItem(localePreference); } catch {}
+const linkedLocale = new URLSearchParams(location.search).get('lang');
+let locale = matchLocale(linkedLocale ?? '') ?? matchLocale(storedLocale ?? '') ??
+  (navigator.languages ?? [navigator.language]).map(matchLocale).find(Boolean) ?? 'en';
+const t = text => localizedText(locale, text);
+const copy = key => UI_COPY[locale][key];
+const cardName = card => localizedCard(locale, card);
+const positionName = position => position.split(' · ').map(t).join(' · ');
+const spreadName = count => t(spreads[count].name);
+function lanLabel(language) {
+  const configured = SUPPORTED_LANGUAGES.find(({ code }) => code === language);
+  if (configured) return configured.label;
+  try {
+    return language ? new Intl.DisplayNames([locale], { type: 'language' }).of(language) : t('Unknown');
+  } catch {
+    return t('Unknown');
+  }
+}
+
+function makeButton(label, action, classes = '') {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = classes;
+  button.textContent = label;
+  button.onclick = action;
+  return button;
+}
+
+function place(node, cell) {
+  node.style.gridColumn = cell % 3 + 1;
+  node.style.gridRow = Math.floor(cell / 3) + 1;
+}
+
+function markChoice(button, active) {
+  button.classList.toggle('active', active);
+  button.setAttribute('aria-pressed', String(active));
+}
+
+function chooseCategory(category) {
+  if (category === selection.category) return;
+  selection.category = category;
+  selection.topic = category === 'specific' ? 'General' : 'daily';
+  selection.spread = recommendation();
+  renderChoices();
+}
+
+const topicIcons = {
+  Love: 'M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11Z',
+  Career: 'M4 8h16v12H4z M9 8V5h6v3 M4 13q8 4 16 0 M11 14h2',
+  Education: 'm2 10 10-5 10 5-10 5-10-5Z M6 12v5q6 4 12 0v-5 M22 10v6',
+  Wealth: 'M13 9a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z M16 10a5 5 0 1 1-6 6 M8 7v4',
+  Health: 'M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11Z M5 12h4l2-3 2 5 2-2h4',
+  Growth: 'M11 3c0 5 3 8 8 8-5 0-8 3-8 8 0-5-3-8-8-8 5 0 8-3 8-8Z M18 4h4 M20 2v4',
+  Relationships: 'M10 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z M19 9a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z M2 19v-1a5 5 0 0 1 10 0v1 M14 15a5 5 0 0 1 8 4',
+  Decisions: 'M12 3v18 M6 6h12l3 3-3 3H6L3 9l3-3Z',
+  General: 'M19 16A8 8 0 0 1 8 5a8 8 0 1 0 11 11Z',
+  daily: 'M12 4v3 M4 12h3 M17 12h3 M6 18h12 M8 15a4 4 0 1 1 8 0 M6 6l2 2 M18 6l-2 2',
+  weekly: 'M4 6h16v14H4z M8 3v6 M16 3v6 M4 11h16 M8 15h3',
+  monthly: 'M4 6h16v14H4z M8 3v6 M16 3v6 M4 11h16 M8 15h2 M12 15h2 M16 15h1',
+  quarter: 'M12 3v18 M3 12h18 M19 12a7 7 0 1 1-7-7',
+  half: 'M12 4a8 8 0 1 0 0 16Z M15 6a8 8 0 0 1 0 12',
+  year: 'M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l2 2 M19 5l-2 2 M5 19l2-2 M19 19l-2-2'
+};
+
+function addTopicIcon(button, key) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.classList.add('topic-icon');
+  const outline = document.createElementNS(svg.namespaceURI, 'path');
+  outline.setAttribute('d', topicIcons[key]);
+  svg.append(outline);
+  button.prepend(svg);
+}
+
+function renderChoices() {
+  const specific = hasTopic();
+  for (const button of element('category-group').querySelectorAll('button')) {
+    markChoice(button, button.dataset.category === selection.category);
+  }
+  element('topic-group').replaceChildren(...Object.entries(specific ? topics : fortunes).map(([id, entry]) => {
+    const button = makeButton(t(entry[0]), () => {
+      selection.topic = id;
+      selection.spread = recommendation();
+      renderChoices();
+      [...element('topic-group').children].find(child => child.dataset.topic === id)?.focus();
+    }, 'pill');
+    button.dataset.topic = id;
+    addTopicIcon(button, id);
+    markChoice(button, selection.topic === id);
+    return button;
+  }));
+  element('timeframe-wrap').hidden = !specific;
+  element('fixed-timeframe').hidden = specific;
+  if (!specific) element('fixed-timeframe').textContent = t(fortunes[selection.topic][1]);
+  const examples = specific ? topics[selection.topic].slice(2) : fortunes[selection.topic].slice(4);
+  questionInput.placeholder = localizedText(locale, examples[0]) === examples[0] && locale !== 'en' ? copy('questionPlaceholder') : t(examples[0]);
+  element('question-examples').replaceChildren(...examples.map(example => makeButton(t(example), () => {
+    questionInput.value = t(example);
+    updateQuestion();
+    questionInput.focus();
+  })));
+  renderSpreads();
+}
+
+function renderSpreads() {
+  element('spread-group').replaceChildren(...Object.entries(spreads).map(([key, spread]) => {
+    const count = Number(key);
+    const button = makeButton('', () => {
+      selection.spread = count;
+      renderSpreads();
+      element('spread-group').querySelector('[data-spread="' + count + '"]').focus();
+    }, 'pill');
+    button.dataset.spread = key;
+    markChoice(button, selection.spread === count);
+    const diagram = document.createElement('span');
+    diagram.className = 'mini-spread';
+    diagram.setAttribute('aria-hidden', 'true');
+    for (const cell of spread.cells) {
+      const miniature = document.createElement('i');
+      place(miniature, cell);
+      diagram.append(miniature);
+    }
+    const label = document.createElement('span');
+    label.textContent = t(spread.name);
+    const caption = document.createElement('small');
+    caption.textContent = count + ' ' + t(count === 1 ? 'Card' : 'Cards') + (recommendation() === count ? ' · ' + t('Recommended') : '');
+    button.append(diagram, label, caption);
+    return button;
+  }));
+}
+
+function updateQuestion() {
+  element('char-count').textContent = questionInput.value.length + '/300';
+  element('timeframe-hint').textContent = exceedsTimeframe(questionInput.value)
+    ? t('Try a timeframe of up to 24 months, or ask what you can reflect on today. This reading will use the timeframe shown above.') : '';
+}
+
+function renderTimeframes() {
+  element('timeframe').replaceChildren(...timeframes.map(([value, label]) =>
+    new Option(t(label), value, false, value === selection.timeframe)));
+}
+element('timeframe').onchange = event => { selection.timeframe = event.target.value; };
+for (const button of element('category-group').querySelectorAll('button')) {
+  button.onclick = () => chooseCategory(button.dataset.category);
+}
+questionInput.addEventListener('input', updateQuestion);
+
+function showView(view, focus) {
+  for (const id of ['view-landing', 'view-pick', 'view-result']) {
+    element(id).classList.toggle('hidden', id !== view);
+  }
+  focus?.focus();
+}
+
+const readingMessages = {
+  daily_used: 'You’ve used today’s free reading. A new one will be waiting tomorrow.',
+  daily_unavailable: 'Free readings are resting for today. Come back tomorrow, or draw a daily card.',
+  monthly_unavailable: 'Personal readings are resting until next month. Your daily card is still here for you.',
+  question_unavailable: 'Try a shorter, simpler question and draw again.',
+  rate_unavailable: 'Give the cards a moment, then try again.',
+  region_unavailable: 'Personal readings aren’t available in your region yet. Your daily card is still here for you.',
+  unavailable: 'Mira couldn’t prepare a reading right now. You can still draw a daily card.'
+};
+
+const betaStorageKey = 'mira_beta_key';
+const betaUrl = new URL(location.href);
+const linkedBetaKey = betaUrl.searchParams.get('beta');
+let betaKey = linkedBetaKey === 'off' ? '' : linkedBetaKey;
+try {
+  if (linkedBetaKey === 'off') localStorage.removeItem(betaStorageKey);
+  else if (linkedBetaKey) localStorage.setItem(betaStorageKey, linkedBetaKey);
+  else betaKey = localStorage.getItem(betaStorageKey);
+} catch {}
+if (linkedBetaKey !== null) {
+  betaUrl.searchParams.delete('beta');
+  try { history.replaceState(history.state, '', betaUrl); } catch {}
+}
+
+function readingHeaders(visitor) {
+  return { 'X-Reading-Visitor': visitor, ...(betaKey ? { 'X-Beta-Key': betaKey } : {}) };
+}
+
+const quotaReached = code => code === 'daily_used' || code === 'daily_unavailable';
+const readingDay = () => new Date().toISOString().slice(0, 10);
+let quotaDay;
+let quotaCode;
+
+function guidanceOnly() {
+  return quotaDay === readingDay();
+}
+
+function updatePrimaryAction() {
+  element('btn-start-draw').textContent = guidanceOnly()
+    ? t('Draw Guidance Card (Free)') : locale === 'en' ? defaultPrimaryLabel : copy('btnStartDraw');
+}
+
+function updateQuota(code) {
+  if (quotaReached(code)) {
+    quotaDay = readingDay();
+    quotaCode = code;
+  } else if (code === undefined) {
+    quotaDay = undefined;
+    quotaCode = undefined;
+  }
+  updatePrimaryAction();
+}
+
+function readingVisitor() {
+  let visitor = localStorage.getItem('mira-reading-visitor');
+  if (!visitor) {
+    visitor = crypto.randomUUID();
+    localStorage.setItem('mira-reading-visitor', visitor);
+  }
+  return visitor;
+}
+
+let availabilityMessage;
+
+function showReadingAvailability(message) {
+  availabilityMessage = message;
+  const notice = element('reading-availability');
+  notice.hidden = !message;
+  notice.textContent = message ? t(message) : '';
+}
+
+let checkingReading = false;
+
+async function checkReading(visitor) {
+  const response = await fetch('/api/interpret', { headers: readingHeaders(visitor) });
+  const allowance = await response.json();
+  if (!response.ok || allowance.available !== true) {
+    throw Object.hasOwn(readingMessages, allowance.code) ? allowance.code : 'unavailable';
+  }
+  return allowance;
+}
+
+async function refreshHomeQuota() {
+  if (location.protocol === 'file:' || checkingReading) return;
+  checkingReading = true;
+  try {
+    const visitor = localStorage.getItem('mira-reading-visitor');
+    if (!visitor && !betaKey) return;
+    await checkReading(visitor || readingVisitor());
+    updateQuota();
+    showReadingAvailability('');
+  } catch (code) {
+    if (quotaReached(code)) {
+      updateQuota(code);
+      showReadingAvailability(readingMessages[code]);
+    }
+  } finally {
+    checkingReading = false;
+  }
+}
+
+async function start(mode, previous) {
+  if (checkingReading && mode !== 'daily') return;
+  clearTimeout(resultTimer);
+  const isReading = mode === 'reading';
+  const category = isReading ? selection.category : mode === 'daily' ? 'fortune' : 'specific';
+  const topic = isReading ? selection.topic : mode === 'daily' ? 'daily' : 'General';
+  const timeframe = isReading ? selection.timeframe : 'present';
+  const count = isReading ? selection.spread : 1;
+  const daily = mode === 'daily' || (category === 'fortune' && topic === 'daily');
+  const question = isReading ? questionInput.value.trim() : '';
+  let visitor = previous?.visitor;
+  let testing = previous?.testing;
+  if (!previous && !daily && location.protocol !== 'file:') {
+    checkingReading = true;
+    const startingSession = session;
+    showReadingAvailability('Making space for your reading…');
+    try {
+      visitor = readingVisitor();
+      const allowance = await checkReading(visitor);
+      updateQuota();
+      testing = allowance.testing === true;
+      if (session !== startingSession) return;
+    } catch (code) {
+      updateQuota(code);
+      showReadingAvailability(Object.hasOwn(readingMessages, code) ? readingMessages[code] : readingMessages.unavailable);
+      showSavedReadingButton();
+      return;
+    } finally {
+      checkingReading = false;
+    }
+  }
+  showReadingAvailability('');
+  const cards = daily && count === 1 ? [getDailyCard()] : drawCards({ count: mode === 'pick' ? 3 : count });
+  session = {
+    mode, category, topic, timeframe, count, daily, cards, selected: [], question, visitor, testing,
+    positions: readingPositions(category, topic, timeframe, count)
+  };
+  if (!previous) countBetaEvent('draw_started');
+  renderDraw(session);
+}
+
+function countBetaEvent(event) {
+  if (location.protocol !== 'https:') return;
+  fetch('/api/events?event=' + event, { method: 'POST', keepalive: true }).catch(() => {});
+}
+
+try {
+  if (!sessionStorage.getItem('mira-visit-counted')) {
+    sessionStorage.setItem('mira-visit-counted', '1');
+    countBetaEvent('visit');
+  }
+} catch {
+  // Browsing still works when session storage is restricted.
+}
+
+function renderDraw(current, refresh = false) {
+  const { cards, count, mode, positions } = current;
+  const grid = element('deck-grid');
+  grid.className = 'placed-grid';
+  grid.dataset.cardCount = cards.length;
+  grid.replaceChildren();
+  element('pick-title').textContent = current.daily ? copy('btnDaily') : mode === 'pick' ? copy('btnPick') : spreadName(count);
+  const subtitle = element('pick-subtitle');
+  subtitle.setAttribute('aria-live', 'polite');
+  const selectText = step => t('Select {current} of {count} cards').replace('{current}', step).replace('{count}', count);
+  subtitle.textContent = current.selected.length === count ? t('Your reading is ready.') : selectText(current.selected.length + 1);
+  const shuffle = element('btn-shuffle');
+  shuffle.hidden = current.daily;
+  shuffle.disabled = current.selected.length > 0;
+  const cells = mode === 'pick' ? spreads[3].cells : spreads[count].cells;
+  for (const [index, card] of cards.entries()) {
+    const position = positions[mode === 'pick' ? 0 : index];
+    const wrapper = document.createElement('div');
+    wrapper.className = 'position-slot';
+    place(wrapper, cells[index]);
+    const slot = makeButton('', () => reveal(), 'tarot-slot');
+    slot.style.padding = '0';
+    slot.setAttribute('aria-label', t('Reveal card') + ' ' + (index + 1) + ' · ' + positionName(position));
+    slot.innerHTML = '<div class="tarot-inner" aria-hidden="true"><div class="tarot-face">' + svgCardBack(index) +
+      '</div><div class="tarot-face tarot-front' + (card.orientation === 'reversed' ? ' reversed' : '') + '">' + svgCardFace({ ...card, name: cardName(card) }) + '</div></div>';
+    const label = document.createElement('span');
+    label.textContent = positionName(position);
+    const revealed = current.selected.some(item => item.card.id === card.id);
+    slot.disabled = revealed || current.selected.length === count;
+    slot.classList.toggle('flipped', revealed);
+    wrapper.append(slot, label);
+    grid.append(wrapper);
+    function reveal() {
+      if (session !== current || current.selected.length >= count || slot.disabled) return;
+      slot.disabled = true;
+      slot.classList.add('flipped');
+      shuffle.disabled = true;
+      current.selected.push({ card, index: mode === 'pick' ? 0 : index });
+      const completed = current.selected.length;
+      if (completed < count) {
+        subtitle.textContent = selectText(completed + 1);
+        grid.querySelector('button:not(:disabled)')?.focus();
+        return;
+      }
+      countBetaEvent('draw_completed');
+      subtitle.textContent = t('Your reading is ready.');
+      for (const button of grid.querySelectorAll('button')) button.disabled = true;
+      resultTimer = setTimeout(() => {
+        if (session === current) renderResult(current);
+      }, reducedMotion.matches ? 0 : 550);
+    }
+  }
+  if (!refresh) showView('view-pick', grid.querySelector('button'));
+}
+
+function keywordOf(card) {
+  return (card.orientation === 'reversed' ? card.reversedKeywords : card.uprightKeywords)[0].toLowerCase();
+}
+
+function overview(current, entries) {
+  const fortune = current.category === 'fortune';
+  const question = current.question;
+  const broad = current.timeframe === 'overview' && !fortune;
+  const first = entries[0];
+  const last = entries.at(-1);
+  const middle = entries.slice(1, -1).map(({ card }) => keywordOf(card));
+  const frame = question && exceedsTimeframe(question) ? 'Bring the question back to the timeframe shown above. '
+    : question ? 'Using your question as a focus, notice where this theme relates to something you can observe or influence. ' : '';
+  const bridge = entries.length === 1
+    ? 'Use ' + keywordOf(first.card) + ' as a lens for noticing what matters in this situation.'
+    : 'Start by considering ' + keywordOf(first.card) + ' in “' + current.positions[first.index] +
+      '.” Before acting on “' + current.positions[last.index] + '” through the lens of ' + keywordOf(last.card) +
+      (middle.length ? ', check how ' + middle.join(', ') + ' might affect what is realistic for you.' : ', consider how the current situation could change.');
+  return frame + bridge + ' ' + (broad ? 'Look for recurring themes and values over time. ' : '') +
+    (fortune ? 'Treat each phase as a prompt to revisit, leaving room for changing circumstances. ' : '') +
+    topicPrompts[fortune ? 'General' : current.topic] + ' ' + (boundaries[current.topic] ?? '');
+}
+
+function celestialMark(glyph) {
+  const mark = document.createElement('span');
+  mark.className = 'celestial-mark';
+  mark.setAttribute('aria-hidden', 'true');
+  mark.textContent = glyph;
+  return mark;
+}
+
+function addShareButton(container, entries) {
+  if (!navigator.share && !navigator.clipboard) return;
+  const status = document.createElement('small');
+  status.setAttribute('role', 'status');
+  const button = makeButton(copy('btnShare'), async () => {
+    const cards = entries.map(({ card }) => cardName(card) + ' · ' +
+      copy(card.orientation === 'reversed' ? 'reversed' : 'upright'));
+    const text = ['Mira', ...cards].join('\n');
+    try {
+      if (navigator.share) await navigator.share({ text });
+      else {
+        await navigator.clipboard.writeText(text);
+        status.textContent = t('Reading copied');
+      }
+    } catch (error) {
+      if (error?.name !== 'AbortError') status.textContent = t('Couldn’t share this reading.');
+    }
+  }, 'btn-secondary reading-share');
+  container.append(button, status);
+}
+
+function renderResult(current, refresh = false) {
+  const layout = element('result-layout');
+  const container = element('result-cards-container');
+  layout.replaceChildren();
+  container.replaceChildren();
+  const entries = [...current.selected].sort((a, b) => a.index - b.index);
+  const specific = current.category === 'specific';
+  const topicLabel = specific ? topics[current.topic][0] : fortunes[current.topic][0];
+  const timeframeLabel = specific ? timeframes.find(([value]) => value === current.timeframe)[1] : fortunes[current.topic][1];
+  const context = element('result-context');
+  context.textContent = t(topicLabel) + ' · ' + t(timeframeLabel) + ' · ' + spreadName(current.count);
+  context.tabIndex = -1;
+  const theme = specific ? topics[current.topic][1] : '';
+  for (const { card, index } of entries) {
+    const position = current.positions[index];
+    const reversed = card.orientation === 'reversed';
+    const image = document.createElement('div');
+    image.className = 'position-slot';
+    place(image, spreads[current.count].cells[index]);
+    image.innerHTML = '<div class="result-svg-box ' + (reversed ? 'reversed' : '') + '">' + svgCardFace({ ...card, name: cardName(card) }) + '</div>';
+    layout.append(image);
+    const item = document.createElement('article');
+    item.className = 'result-card-hero';
+    const detail = document.createElement('div');
+    const label = document.createElement('p');
+    label.className = 'result-card-label';
+    const prefix = theme ? theme + ' · ' : '';
+    const positionLabel = prefix && position.startsWith(prefix) ? position.slice(prefix.length) : position;
+    label.append(positionName(positionLabel), celestialMark('✧'), reversed ? copy('reversed') : copy('upright'));
+    const title = document.createElement('h2');
+    title.textContent = cardName(card);
+    const analysis = document.createElement('p');
+    analysis.className = 'card-analysis';
+    detail.append(label, title, analysis);
+    item.append(detail);
+    container.append(item);
+  }
+  const reflection = element('reflection-prompt-box');
+  const heading = document.createElement('h2');
+  const text = document.createElement('p');
+  text.setAttribute('role', 'status');
+  reflection.replaceChildren(heading, text);
+  const analyses = [...container.querySelectorAll('.card-analysis')];
+  if (!refresh) showView('view-result', context);
+
+  if (current.daily || location.protocol === 'file:') {
+    heading.textContent = t(current.daily ? 'Daily Guidance' : 'A Sample Reading');
+    if (current.daily) {
+      text.textContent = locale === 'en' ? overview(current, entries) : t('Local deck guidance');
+    } else {
+      text.append(t('You’re viewing a sample.') + ' ', localhostLink());
+    }
+    analyses.forEach((node, index) => { node.textContent = localizedMeaning(locale, entries[index].card); });
+    addShareButton(reflection, entries);
+    return;
+  }
+
+  heading.textContent = t('Your Reading with Mira');
+  text.textContent = copy('loadingInterpretation');
+  current.languageSettings ??= { outputLanguage: locale, followQuestionLanguage: element('follow-question-language').checked };
+  const input = {
+    ...current.languageSettings,
+    question: current.question,
+    topic: topicLabel,
+    timeframe: timeframeLabel,
+    spreadName: spreads[current.count].name,
+    cards: entries.map(({ card, index }) => ({
+      position: current.positions[index], name: card.name, orientation: card.orientation
+    }))
+  };
+
+  async function loadReading() {
+    const day = new Date().toISOString().slice(0, 10);
+    const encoded = new TextEncoder().encode(JSON.stringify(input));
+    const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', encoded))).join('.');
+    const cached = savedReading();
+    if (!current.testing && cached?.hash === hash) return cached.result;
+
+    const response = await fetch('/api/interpret', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...readingHeaders(current.visitor) },
+      body: JSON.stringify(input)
+    });
+    const result = await response.json().catch(() => null);
+    if (!result) throw { code: 'invalid_response', status: response.status };
+    if (!response.ok) throw { code: result.code, status: response.status, debug: result.debug };
+    if (!Array.isArray(result.cards) || result.cards.length !== entries.length ||
+        ![...result.cards, result.overall, result.advice].every(value => typeof value === 'string' && value.trim())) {
+      throw { code: 'invalid_response', status: response.status };
+    }
+    try {
+      localStorage.setItem('mira-reading-result', JSON.stringify({ day, hash, result, snapshot: {
+        mode: current.mode, category: current.category, topic: current.topic, timeframe: current.timeframe,
+        count: current.count, positions: current.positions, selected: entries
+      } }));
+    } catch {
+      // The server still enforces the daily limit when browser storage is full.
+    }
+    return result;
+  }
+
+  const reading = current.reading ??= loadReading();
+  reading.then(result => {
+    if (session !== current || !heading.isConnected) return;
+    const source = document.createElement('p');
+    source.className = 'reading-source';
+    source.textContent = t('AI-generated reflection') + ' · ' + copy('generatedInLang').trim() + ' ' + lanLabel(result.language ?? (current.languageSettings.followQuestionLanguage ? undefined : current.languageSettings.outputLanguage));
+    for (const content of [text, ...analyses]) content.lang = result.language ?? '';
+    heading.before(source);
+    heading.replaceChildren(celestialMark('✦'), locale === 'en' ? 'The Celestial Synthesis' : copy('overallTitle'));
+    text.textContent = result.overall;
+    analyses.forEach((node, index) => { node.textContent = result.cards[index]; });
+    const adviceHeading = document.createElement('h3');
+    adviceHeading.replaceChildren(celestialMark('☽'), locale === 'en' ? 'Counsel & Direction' : copy('adviceTitle'));
+    const advice = document.createElement('p');
+    advice.textContent = result.advice;
+    advice.lang = result.language ?? '';
+    reflection.append(adviceHeading, advice);
+    addShareButton(reflection, entries);
+    showSavedReadingButton();
+  }).catch(err => {
+    if (session !== current || !heading.isConnected) return;
+    const code = typeof err === 'string' ? err : err?.code;
+    const exhausted = quotaReached(code);
+    heading.textContent = t(exhausted ? 'Daily Limit Reached'
+      : code === 'region_unavailable' ? 'Reading Unavailable in Your Region' : 'Reading Error');
+    if (exhausted) {
+      updateQuota(code);
+      reflection.append(makeButton(t('Draw Today’s Free Guidance (1 Card)'), () => start('daily'), 'btn-secondary'));
+    }
+    text.textContent = typeof code === 'string' && Object.hasOwn(readingMessages, code)
+      ? t(readingMessages[code]) : t(readingMessages.unavailable);
+    if (current.testing || err?.debug) {
+      const debugLine = document.createElement('p');
+      debugLine.className = 'reading-help';
+      debugLine.style.cssText = 'margin-top:8px;font-family:monospace;font-size:12px;';
+      const parts = [err?.status ? `HTTP ${err.status}: ${code || 'unavailable'}` : 'client_request_failed'];
+      if (err?.debug?.upstreamStatus) parts.push(`upstream ${err.debug.upstreamStatus}`);
+      if (err?.debug?.model) parts.push(err.debug.model);
+      if (err?.debug?.upstreamError) parts.push(err.debug.upstreamError);
+      debugLine.textContent = parts.join(' · ');
+      reflection.append(debugLine);
+    }
+    const saved = savedReading();
+    if (saved?.day === new Date().toISOString().slice(0, 10)) reflection.append(savedReadingButton(saved));
+  });
+}
+
+function savedReading() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('mira-reading-result') || 'null');
+    return saved?.snapshot && saved.result ? saved : null;
+  } catch {
+    return null;
+  }
+}
+
+function savedReadingButton(saved) {
+  const today = saved.day === new Date().toISOString().slice(0, 10);
+  return makeButton(t(today ? 'Revisit Today’s Reading' : 'Revisit Your Saved Reading'), () => {
+    session = { ...saved.snapshot, question: '', reading: Promise.resolve({ language: 'en', ...saved.result }) };
+    renderResult(session);
+  }, 'btn-secondary');
+}
+
+function showSavedReadingButton() {
+  const saved = savedReading();
+  if (!saved) return;
+  const button = savedReadingButton(saved);
+  button.id = 'btn-saved-reading';
+  const previous = element('btn-saved-reading');
+  if (previous) previous.replaceWith(button);
+  else element('btn-daily-card').after(button);
+}
+
+function localhostLink() {
+  const link = document.createElement('a');
+  link.href = 'http://localhost:4173/';
+  link.textContent = t('Open Mira for a Personal Reading');
+  return link;
+}
+
+if (location.protocol === 'file:') {
+  const notice = document.createElement('p');
+  notice.className = 'reading-help local-preview-notice';
+  notice.id = 'sample-notice';
+  element('btn-start-draw').before(notice);
+}
+
+const followOption = document.createElement('label');
+followOption.className = 'reading-help language-follow';
+const followInput = document.createElement('input');
+followInput.type = 'checkbox';
+followInput.id = 'follow-question-language';
+const followLabel = document.createElement('span');
+followOption.append(followInput, followLabel);
+element('question-input').after(followOption);
+
+const languageSelect = document.createElement('select');
+languageSelect.id = 'site-language';
+for (const { code, label, htmlLang } of SUPPORTED_LANGUAGES) {
+  const option = new Option(label, code);
+  option.lang = htmlLang;
+  languageSelect.add(option);
+}
+document.querySelector('.header').append(languageSelect);
+
+const copySelectors = {
+  '.badge': 'brandSub',
+  '#view-landing h1': 'heroTitle',
+  '#view-landing > .subtitle': 'heroSub',
+  '#topic-heading': 'categoryLabel',
+  '[data-category="specific"]': 'categorySpecific',
+  '[data-category="fortune"]': 'categoryFortune',
+  'label[for="timeframe"]': 'timeframeLabel',
+  '#timeframe-wrap p': 'timeframeHelp',
+  '#spread-heading': 'spreadLabel',
+  'label[for="question-input"] span:first-child': 'questionLabel',
+  '#btn-start-draw': 'btnStartDraw',
+  '#btn-pick': 'btnPick',
+  '#btn-daily-card': 'btnDaily',
+  '#btn-shuffle': 'btnShuffle',
+  '#btn-back-home': 'btnBackHome',
+  '#btn-result-back-home': 'btnBackHome',
+  '#btn-new-reading': 'btnNewReading'
+};
+const copyNodes = Object.entries(copySelectors).map(([selector, key]) => {
+  const node = document.querySelector(selector);
+  return [node, key, node.textContent];
+});
+const extraNodes = [...document.querySelectorAll('main details summary, main details p:not(:last-child), main details a, .privacy-note, .disclosure, #view-result > div:not([id]) strong')].map(node => [node, node.textContent.trim()]);
+const purchase = document.querySelector('#view-result > div:not([id])');
+const purchaseCopy = [...purchase.childNodes].find(node => node.nodeType === 3 && node.textContent.trim());
+
+function applyLanguage() {
+  document.documentElement.lang = locale;
+  languageSelect.value = locale;
+  languageSelect.setAttribute('aria-label', t('Language'));
+  element('category-group').setAttribute('aria-label', copy('categoryLabel'));
+  followLabel.textContent = copy('followQuestionLang');
+  for (const [node, key, original] of copyNodes) node.textContent = locale === 'en' ? original : copy(key);
+  for (const [node, original] of extraNodes) node.textContent = t(original.replace(/\s+/g, ' '));
+  if (purchaseCopy) purchaseCopy.textContent = t('A glimpse of what’s to come. Nothing to purchase today.');
+  const sample = element('sample-notice');
+  if (sample) sample.replaceChildren(t('You’re browsing a sample of Mira.') + ' ', localhostLink());
+  renderTimeframes();
+  renderChoices();
+  updateQuestion();
+  updatePrimaryAction();
+  showReadingAvailability(availabilityMessage);
+  showSavedReadingButton();
+  if (session && !element('view-pick').classList.contains('hidden')) renderDraw(session, true);
+  if (session && !element('view-result').classList.contains('hidden')) renderResult(session, true);
+}
+
+languageSelect.onchange = () => {
+  locale = languageSelect.value;
+  try {
+    localStorage.setItem(localePreference, locale);
+    if (location.protocol !== 'file:' && linkedLocale) {
+      const url = new URL(location.href);
+      url.searchParams.set('lang', locale);
+      history.replaceState(null, '', url);
+    }
+  } catch {}
+  applyLanguage();
+};
+applyLanguage();
+let homeQuotaRefresh = refreshHomeQuota();
+
+function home() {
+  clearTimeout(resultTimer);
+  session = undefined;
+  questionInput.value = '';
+  updatePrimaryAction();
+  showReadingAvailability(guidanceOnly() ? readingMessages[quotaCode] : '');
+  showSavedReadingButton();
+  updateQuestion();
+  showView('view-landing', element('btn-start-draw'));
+  homeQuotaRefresh = refreshHomeQuota();
+}
+
+element('btn-start-draw').onclick = async () => {
+  await homeQuotaRefresh;
+  if (!element('view-landing').classList.contains('hidden')) {
+    start(guidanceOnly() ? 'daily' : 'reading');
+  }
+};
+element('btn-daily-card').onclick = () => start('daily');
+element('btn-pick').onclick = () => start('pick');
+element('btn-shuffle').onclick = () => start(session.mode, session);
+element('btn-back-home').onclick = home;
+element('btn-result-back-home').onclick = home;
+element('btn-new-reading').onclick = home;
+</script>
+</body>
+</html>

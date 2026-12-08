@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="modern-spiritual">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Tarot — Phase 1 Interactive Visual Prototypes</title>
+  <style>
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --radius: 16px;
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Theme 1: Dark Mystical (深黑紫复古金) */
+    [data-theme="dark-mystical"] {
+      --bg: #0d0a14;
+      --bg-elevated: #171224;
+      --bg-subtle: #211a33;
+      --text: #f4efe6;
+      --text-muted: #b3a8c9;
+      --accent: #d4af37;
+      --accent-soft: rgba(212, 175, 55, 0.14);
+      --accent-text: #120d1d;
+      --border: rgba(212, 175, 55, 0.25);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      --card-back-1: #1b132d;
+      --card-back-2: #0f0a1a;
+      --card-line: #d4af37;
+    }
+
+    /* Theme 2: Ethereal Moonlight (雾蓝淡紫) */
+    [data-theme="ethereal-moonlight"] {
+      --bg: #131b2e;
+      --bg-elevated: #1c2842;
+      --bg-subtle: #263557;
+      --text: #eef2ff;
+      --text-muted: #a5b4cf;
+      --accent: #c4b5fd;
+      --accent-soft: rgba(196, 181, 253, 0.16);
+      --accent-text: #111827;
+      --border: rgba(196, 181, 253, 0.28);
+      --shadow: 0 14px 36px rgba(8, 13, 26, 0.48);
+      --card-back-1: #233252;
+      --card-back-2: #151e34;
+      --card-line: #c4b5fd;
+    }
+
+    [data-theme="modern-spiritual"] {
+      --bg: #1d202d;
+      --bg-elevated: #302833;
+      --bg-subtle: #382f3b;
+      --text: #fff0dd;
+      --text-muted: #d8bfc3;
+      --accent: #e1ad96;
+      --accent-soft: rgba(225, 173, 150, 0.13);
+      --accent-text: #281e27;
+      --border: rgba(225, 173, 150, 0.38);
+      --shadow: 0 12px 30px rgba(16, 13, 23, 0.36);
+      --card-back-1: #51404f;
+      --card-back-2: #292b3d;
+      --card-line: #eac29d;
+    }
+
+    [data-theme="modern-spiritual"] body {
+      background:
+        radial-gradient(ellipse at 10% 58%, rgba(168, 104, 70, 0.24), transparent 46%),
+        radial-gradient(ellipse at 88% 65%, rgba(153, 84, 94, 0.26), transparent 45%),
+        linear-gradient(154deg, #1b2030, #302631 72%, #23212e);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: background var(--transition), color var(--transition);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Prototype Theme Switcher Bar */
+    .proto-bar {
+      width: 100%;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .proto-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .theme-btn {
+      background: var(--bg-subtle);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    /* Mobile-First App Shell */
+    .app-shell {
+      width: 100%;
+      max-width: 430px;
+      padding: 20px 18px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+
+    .card-panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      line-height: 1.22;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .pill-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      flex: 1;
+      min-width: 80px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .pill.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .input-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .input-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 76px;
+      resize: vertical;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      padding: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    textarea::placeholder { color: var(--text-muted); opacity: 0.75; }
+
+    .privacy-note {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Card Selection Fan/Grid */
+    .deck-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 6px 0;
+    }
+
+    .tarot-slot {
+      aspect-ratio: 2 / 3.2;
+      perspective: 900px;
+      cursor: pointer;
+    }
+
+    .tarot-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tarot-slot.flipped .tarot-inner {
+      transform: rotateY(180deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tarot-inner { transition: none; }
+    }
+
+    .tarot-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-subtle);
+    }
+
+    .tarot-front {
+      transform: rotateY(180deg);
+      background: var(--bg-elevated);
+      flex-direction: column;
+      padding: 6px;
+      text-align: center;
+    }
+
+    /* Result View */
+    .result-card-hero {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .result-svg-box {
+      width: 110px;
+      flex-shrink: 0;
+      aspect-ratio: 2 / 3.2;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .result-svg-box.reversed svg {
+      transform: rotate(180deg);
+    }
+
+    .keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .kw {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .reflection-box {
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--accent);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .disclosure {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.45;
+      padding: 0 8px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="proto-bar" role="region" aria-label="Theme Switcher">
+    <span class="proto-label">Phase 1 Themes:</span>
+    <button class="theme-btn" data-set-theme="dark-mystical">Dark Mystical</button>
+    <button class="theme-btn" data-set-theme="ethereal-moonlight">Ethereal Moonlight</button>
+    <button class="theme-btn active" data-set-theme="modern-spiritual">Modern Spiritual</button>
+  </div>
+
+  <main class="app-shell">
+    <header class="header">
+      <div class="brand">Mira · AI Tarot</div>
+      <span class="badge">18+ · AI Reflection</span>
+    </header>
+
+    <!-- STEP 1: LANDING -->
+    <section id="view-landing" class="card-panel">
+      <h1>Quiet clarity for your next step.</h1>
+      <p class="subtitle">
+        Free complete tarot reading with no account required. Calm, structured reflection—never fortune-telling or subscriptions.
+      </p>
+
+      <div>
+        <div class="input-label" style="margin-bottom:6px;"><span>Choose a topic</span></div>
+        <div class="pill-group" id="topic-group">
+          <button class="pill active" data-topic="Love">Love</button>
+          <button class="pill" data-topic="Career">Career</button>
+          <button class="pill" data-topic="Growth">Growth</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="input-label" style="margin-bottom:6px;"><span>Spread</span></div>
+        <div class="pill-group" id="spread-group">
+          <button class="pill active" data-spread="1">1-Card Focus</button>
+          <button class="pill" data-spread="3">3-Card Flow</button>
+        </div>
+      </div>
+
+      <div class="input-wrap">
+        <label class="input-label" for="question-input">
+          <span>Optional question</span>
+          <span id="char-count">0/300</span>
+        </label>
+        <textarea id="question-input" maxlength="300" placeholder="e.g. What should I focus on in my career this week?"></textarea>
+        <span class="privacy-note">Privacy: Avoid real names, birth dates, or sensitive personal info.</span>
+      </div>
+
+      <button id="btn-start-draw" class="btn-primary">Draw Your Card</button>
+      <button id="btn-daily-card" class="btn-secondary">Today's Deterministic Daily Card</button>
+    </section>
+
+    <!-- STEP 2: PICK & FLIP -->
+    <section id="view-pick" class="card-panel hidden">
+      <h1 id="pick-title">Select 1 card</h1>
+      <p class="subtitle" id="pick-subtitle">Tap a card below to reveal your reflection.</p>
+      <div class="deck-grid" id="deck-grid"></div>
+      <button id="btn-back-home" class="btn-secondary">Back to Home</button>
+    </section>
+
+    <!-- STEP 3: RESULT -->
+    <section id="view-result" class="card-panel hidden">
+      <div id="result-cards-container" style="display:flex;flex-direction:column;gap:16px;"></div>
+
+      <div class="reflection-box" id="reflection-prompt-box"></div>
+
+      <div style="padding:12px;border-radius:12px;border:1px dashed var(--border);font-size:12px;color:var(--text-muted);">
+        <strong style="color:var(--text);">Optional Deep Reading ($2.99 one-time)</strong><br/>
+        Preview only — no charge in Phase 1. Real checkout requires separate authorization.
+      </div>
+
+      <button id="btn-new-reading" class="btn-primary">New Reading</button>
+    </section>
+
+    <p class="disclosure">
+      AI-generated reflection for entertainment &amp; self-reflection only (18+). Not medical, legal, or financial advice.
+    </p>
+  </main>
+
+  <script>
+    // Theme Switcher
+    document.querySelectorAll('[data-set-theme]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.documentElement.setAttribute('data-theme', btn.dataset.setTheme);
+        document.querySelectorAll('[data-set-theme]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // State
+    const state = {
+      topic: 'Love',
+      spread: 1,
+      question: '',
+      selected: [],
+      isDaily: false
+    };
+
+    // Sample subset for offline prototype (full 78-card engine lives in core/deck.mjs)
+    const SAMPLE_CARDS = [
+      { id: 'major-00-the-fool', name: 'The Fool', arcana: 'major', num: '0', upright: ['Beginnings', 'Trust', 'Leap'], reversed: ['Hesitation', 'Recklessness'], upText: 'A fresh chapter invites curiosity without over-planning.', revText: 'Pause to check what fear or haste is holding you back.' },
+      { id: 'major-02-the-high-priestess', name: 'The High Priestess', arcana: 'major', num: 'II', upright: ['Intuition', 'Stillness', 'Insight'], reversed: ['Noise', 'Self-doubt'], upText: 'The answer is already quietly forming beneath the surface.', revText: 'Step away from external opinions to hear your own signal.' },
+      { id: 'major-09-the-hermit', name: 'The Hermit', arcana: 'major', num: 'IX', upright: ['Solitude', 'Clarity', 'Wisdom'], reversed: ['Isolation', 'Avoidance'], upText: 'Intentional quiet time will bring the perspective you need.', revText: 'Reaching out to a trusted friend may break the loop.' },
+      { id: 'major-17-the-star', name: 'The Star', arcana: 'major', num: 'XVII', upright: ['Hope', 'Renewal', 'Calm'], reversed: ['Fatigue', 'Discouragement'], upText: 'Steady recovery and gentle optimism are returning.', revText: 'Rest first; clarity follows when your energy is restored.' },
+      { id: 'cups-01-ace', name: 'Ace of Cups', arcana: 'cups', num: 'I', upright: ['Openness', 'Connection', 'Flow'], reversed: ['Guardedness', 'Drain'], upText: 'Emotional clarity and genuine warmth are available now.', revText: 'Protect your bandwidth before pouring into others.' },
+      { id: 'swords-06-six', name: 'Six of Swords', arcana: 'swords', num: 'VI', upright: ['Transition', 'Relief', 'Distance'], reversed: ['Lingering', 'Resistance'], upText: 'You are moving toward calmer waters, even if slowly.', revText: 'Acknowledge what still feels unfinished so you can move on.' },
+      { id: 'pentacles-08-eight', name: 'Eight of Pentacles', arcana: 'pentacles', num: 'VIII', upright: ['Craft', 'Focus', 'Steady'], reversed: ['Perfectionism', 'Burnout'], upText: 'Consistent small efforts are compounding in your favor.', revText: 'Done is better than endlessly tweaking.' }
+    ];
+
+    // Procedural Original SVG Generators (100% original, zero external assets)
+    function svgCardBack() {
+      return `<svg viewBox="0 0 120 192" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--card-back-1)"/>
+            <stop offset="100%" stop-color="var(--card-back-2)"/>
+          </linearGradient>
+        </defs>
+        <rect width="120" height="192" fill="url(#bgGrad)"/>
+        <rect x="8" y="8" width="104" height="176" rx="6" fill="none" stroke="var(--card-line)" stroke-width="1.2" opacity="0.7"/>
+        <circle cx="60" cy="96" r="28" fill="none" stroke="var(--card-line)" stroke-width="1.2" opacity="0.85"/>
+        <polygon points="60,54 72,96 60,138 48,96" fill="none" stroke="var(--card-line)" stroke-width="1.1" opacity="0.8"/>
+        <circle cx="60" cy="96" r="5" fill="var(--card-line)" opacity="0.9"/>
+      </svg>`;
+    }
+
+    function svgCardFace(card) {
+      return `<svg viewBox="0 0 120 192" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <rect width="120" height="192" fill="var(--bg-subtle)"/>
+        <rect x="7" y="7" width="106" height="178" rx="6" fill="none" stroke="var(--accent)" stroke-width="1.3"/>
+        <text x="60" y="26" text-anchor="middle" fill="var(--accent)" font-size="11" font-family="Georgia, serif">${card.num}</text>
+        <circle cx="60" cy="92" r="30" fill="none" stroke="var(--accent)" stroke-width="1.4" opacity="0.85"/>
+        <path d="M60 52 L60 132 M28 92 L92 92" stroke="var(--accent)" stroke-width="1" opacity="0.5"/>
+        <circle cx="60" cy="92" r="10" fill="var(--accent)" opacity="0.25"/>
+        <text x="60" y="168" text-anchor="middle" fill="var(--text)" font-size="9.5" font-family="Georgia, serif">${card.name}</text>
+      </svg>`;
+    }
+
+    // UI Bindings
+    const qInput = document.getElementById('question-input');
+    const charCount = document.getElementById('char-count');
+    qInput.addEventListener('input', () => {
+      state.question = qInput.value;
+      charCount.textContent = `${qInput.value.length}/300`;
+    });
+
+    document.querySelectorAll('#topic-group .pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.topic = btn.dataset.topic;
+        document.querySelectorAll('#topic-group .pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    document.querySelectorAll('#spread-group .pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.spread = Number(btn.dataset.spread);
+        document.querySelectorAll('#spread-group .pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    function showView(id) {
+      ['view-landing', 'view-pick', 'view-result'].forEach(v => {
+        document.getElementById(v).classList.toggle('hidden', v !== id);
+      });
+    }
+
+    function startPick(isDaily) {
+      state.isDaily = isDaily;
+      state.selected = [];
+      const needed = isDaily ? 1 : state.spread;
+      document.getElementById('pick-title').textContent = isDaily ? "Today's Daily Card" : `Select ${needed} card${needed > 1 ? 's' : ''}`;
+      document.getElementById('pick-subtitle').textContent = isDaily ? 'Tap to reveal your deterministic daily reflection.' : 'Tap a card below to flip and reveal.';
+
+      const grid = document.getElementById('deck-grid');
+      grid.innerHTML = '';
+      const pool = [...SAMPLE_CARDS].sort(() => Math.random() - 0.5);
+
+      pool.forEach((card, idx) => {
+        const slot = document.createElement('div');
+        slot.className = 'tarot-slot';
+        slot.setAttribute('tabindex', '0');
+        slot.setAttribute('role', 'button');
+        slot.setAttribute('aria-label', `Tarot card ${idx + 1}`);
+        slot.innerHTML = `
+          <div class="tarot-inner">
+            <div class="tarot-face">${svgCardBack()}</div>
+            <div class="tarot-face tarot-front">${svgCardFace(card)}</div>
+          </div>
+        `;
+        const handlePick = () => {
+          if (slot.classList.contains('flipped') || state.selected.length >= needed) return;
+          slot.classList.add('flipped');
+          const reversed = Math.random() < 0.35;
+          state.selected.push({ card, reversed });
+          if (state.selected.length === needed) {
+            setTimeout(renderResult, 550);
+          }
+        };
+        slot.addEventListener('click', handlePick);
+        slot.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handlePick(); } });
+        grid.appendChild(slot);
+      });
+
+      showView('view-pick');
+    }
+
+    function renderResult() {
+      const container = document.getElementById('result-cards-container');
+      container.innerHTML = '';
+      state.selected.forEach(({ card, reversed }) => {
+        const kws = reversed ? card.reversed : card.upright;
+        const meaning = reversed ? card.revText : card.upText;
+        const el = document.createElement('div');
+        el.className = 'result-card-hero';
+        el.innerHTML = `
+          <div class="result-svg-box ${reversed ? 'reversed' : ''}">${svgCardFace(card)}</div>
+          <div>
+            <div style="font-size:11px;color:var(--accent);font-weight:700;text-transform:uppercase;">${reversed ? 'Reversed' : 'Upright'} · ${state.topic}</div>
+            <h2 style="font-family:var(--font-serif);font-size:20px;margin:2px 0 6px;">${card.name}</h2>
+            <p style="font-size:13px;line-height:1.45;color:var(--text-muted);">${meaning}</p>
+            <div class="keywords">${kws.map(k => `<span class="kw">${k}</span>`).join('')}</div>
+          </div>
+        `;
+        container.appendChild(el);
+      });
+
+      document.getElementById('reflection-prompt-box').innerHTML =
+        `<strong>Reflection Prompt:</strong> What is one small, concrete action you can take today around <em>${state.topic.toLowerCase()}</em> without forcing an immediate outcome?`;
+
+      showView('view-result');
+    }
+
+    document.getElementById('btn-start-draw').addEventListener('click', () => startPick(false));
+    document.getElementById('btn-daily-card').addEventListener('click', () => startPick(true));
+    document.getElementById('btn-back-home').addEventListener('click', () => showView('view-landing'));
+    document.getElementById('btn-new-reading').addEventListener('click', () => showView('view-landing'));
+  </script>
+</body>
+</html>

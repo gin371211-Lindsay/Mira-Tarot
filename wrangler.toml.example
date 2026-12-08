@@ -1,0 +1,11 @@
+name = "mira-tarot-beta"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-11-01"
+
+[vars]
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+
+[[d1_databases]]
+binding = "TAROT_DB"
+database_name = "mira-tarot-beta"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
